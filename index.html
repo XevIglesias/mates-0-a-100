@@ -396,6 +396,22 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .keypad .k-ok{background:var(--accent);color:var(--on-accent);border-color:transparent;font-family:var(--f-ui);font-size:15px;font-weight:600}
 .fld.active input{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .kp #btnCheck,.kp .hint{display:none}
+.goal-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--border);background:var(--subtle)}
+.goal-row.done{background:var(--green-soft)}
+.goal-row .gl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.goal-row .gl b{font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.goal-row .gl span{font-size:12px;color:var(--muted)}
+.goal-row.done .gl b{color:var(--green-text)}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--panel);border:1.5px solid var(--border-strong)}
+.dots i.ok{background:var(--green);border-color:var(--green)}
+.dots i.ko{background:var(--red);border-color:var(--red)}
+.win{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--green);border-radius:10px;padding:10px 12px;font-size:14px}
+.win>.i{color:var(--green-text)}
+.win>span{flex:1 1 200px;min-width:0}
+.wk-goal{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.wk-goal .chips{display:flex;flex-wrap:wrap;gap:6px}
+.wk-goal p{font-size:13px;color:var(--muted)}
 .paper{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;background:var(--accent-soft);color:var(--fg);padding:10px 12px;border-radius:12px}
 .paper>.i{color:var(--accent-text);flex:none}
 .paper>span{flex:1 1 220px;min-width:0}
@@ -539,11 +555,12 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
     <div class="session">
       <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><h3>Repaso · 10 min</h3><p>Cinco ejercicios del tema anterior en Practicar.</p></div>
       <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><h3>Teoría · 15 min</h3><p>La explicación del tema en Aprender y apuntes a mano.</p></div>
-      <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>Ejercicios · 30 min</h3><p>Hasta acertar 8 de 10 seguidos.</p></div>
+      <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>Ejercicios · 30 min</h3><p>Hasta dominar el tema: 8 de los últimos 10 bien.</p></div>
       <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><h3>Errores · 5 min</h3><p>Apunta cada fallo y por qué te equivocaste.</p></div>
     </div>
     <ul class="card rules">
       <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Poco cada día rinde más que mucho un día sí y otro no.</span></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Un tema es suficiente cuando aciertas 8 de los últimos 10. Si en 30 minutos no llegas, para y sigue mañana.</span></li>
       <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Sin calculadora hasta la Fase 3.</span></li>
       <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Escribe todos los pasos. Casi todos los fallos son de signos.</span></li>
       <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>No pases de fase sin aprobar el control. Hay unas 3 semanas de margen antes de octubre.</span></li>
@@ -585,6 +602,7 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
         <div class="card ex-card" id="exCard">
           <div class="ex-head"><div class="l" id="exHeadL"><span class="badge badge-accent" id="exTopic">Elige un tema</span></div><span class="r mono" id="exStats"></span></div>
           <div class="ctrl-prog" id="ctrlBanner" hidden><div class="lbl"><span id="ctrlLbl"></span><span id="ctrlOk"></span></div><div class="bar"><span id="ctrlBar"></span></div></div>
+          <div class="goal-row" id="exGoal" hidden></div>
           <div id="exMain" class="ex-body">
             <div class="stage"><div class="ex-q" id="exQ"></div></div>
             <div class="paper" id="exPaper" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><b>Hazlo en papel.</b> Sigue el método paso a paso y escribe aquí solo el resultado.</span><button type="button" class="btn btn-secondary btn-sm" id="btnPaper">Ver el método</button></div>
@@ -1136,8 +1154,8 @@ function multisetEq(vals,ans){ const rest=ans.slice(); for(const v of vals){ con
 
 /* ---------- Estado ---------- */
 const KEY='mates0a100-v1';
-let S={done:{},stats:{},best:{},last:null};
-try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&typeof o==='object'){ S.done=o.done||{}; S.stats=o.stats||{}; S.best=o.best||{}; S.last=o.last||null; } } }catch(e){}
+let S={done:{},stats:{},best:{},last:null,recent:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&typeof o==='object'){ S.done=o.done||{}; S.stats=o.stats||{}; S.best=o.best||{}; S.last=o.last||null; S.recent=o.recent||{}; } } }catch(e){}
 if(!Object.keys(S.stats).length&&!Object.keys(S.done).length){ S.stats={mul:{n:41,ok:32},neg:{n:5,ok:5}}; S.last=S.last||'mul'; }
 let remoteRef=null, writing=false, again=false, wTimer=null;
 const $=id=>document.getElementById(id);
@@ -1163,6 +1181,8 @@ function mergeIn(o){
   for(const k in st){ const a=S.stats[k], b=st[k]; if(b&&(!a||(+b.n||0)>a.n)) S.stats[k]={n:+b.n||0,ok:+b.ok||0}; }
   for(const k in be) S.best[k]=Math.max(S.best[k]||0,+be[k]||0);
   if(!S.last&&o&&o.last) S.last=o.last;
+  const rc=(o&&o.recent)||{}; if(!S.recent) S.recent={};
+  for(const k in rc){ if(Array.isArray(rc[k])&&(!S.recent[k]||rc[k].length>S.recent[k].length)) S.recent[k]=rc[k].slice(-10); }
   return localExtra;
 }
 async function initRemote(){ try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){} setSave('local'); }
@@ -1197,6 +1217,7 @@ function renderNow(){
     '<div class="today-top"><span class="badge badge-accent">'+ic('cal')+lead+' · semana '+n+' de '+TOTAL+'</span><span class="badge">Fase '+p.id+' · '+p.name+'</span><span class="muted mono" style="font-size:12px">'+fmtD(ws)+' – '+fmtD(we)+'</span></div>'+
     '<h1>'+w.t+'</h1>'+
     '<ul class="tlist">'+w.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+
+    weekGoalHtml(w)+
     (w.note?'<p class="note">'+ic('alert')+w.note+'</p>':'')+
     '<div class="today-actions">'+weekActions(w,true)+'</div>'+
     '<label class="done-row"><input type="checkbox" class="cb" id="now-w'+n+'" data-week="'+n+'">Marcar la semana '+n+' como hecha</label>';
@@ -1263,6 +1284,7 @@ function showTab(name){
   SECTIONS.forEach(s=>{ $('tab-'+s).hidden=VIEWS[name].indexOf(s)<0; });
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));
   if(name==='historial') renderHist();
+  if(name==='inicio'&&$('now').innerHTML){ renderNow(); updateProgress(); }
 }
 function goTab(name){ if(location.hash!=='#'+name) location.hash=name; showTab(name); window.scrollTo({top:0,behavior:'auto'}); }
 window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
@@ -1279,7 +1301,8 @@ function renderTopicList(){
   [0,1,2].forEach(f=>{
     h+='<div class="tgroup"><p class="tg-h">Fase '+f+' · '+PHASES[f].name+'</p><div class="tchips">';
     topicsForFase(f).forEach(k=>{ const s=S.stats[k], p=s&&s.n?Math.round(s.ok/s.n*100):null;
-      h+='<button class="tchip'+(curTopic===k&&!ctrl?' on':'')+'" type="button" data-topic="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp '+lvl(p)+'">'+(p===null?'—':p+'%')+'</span><span class="tbar"><span class="lvl-'+lvl(p)+'" style="width:'+(p===null?0:p)+'%"></span></span></button>'; });
+      const dm=mastery(k).done;
+      h+='<button class="tchip'+(curTopic===k&&!ctrl?' on':'')+'" type="button" data-topic="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp '+(dm?'good':lvl(p))+'">'+(dm?'✓ dominado':(p===null?'—':p+'%'))+'</span><span class="tbar"><span class="lvl-'+lvl(p)+'" style="width:'+(p===null?0:p)+'%"></span></span></button>'; });
     h+='</div></div>';
   });
   h+='<div class="tgroup"><p class="tg-h">Controles de fase</p><div class="tchips">';
@@ -1310,9 +1333,34 @@ function setCtrlBar(){
   $('ctrlOk').textContent=ctrl.ok+' bien · necesitas 17';
   $('ctrlBar').style.width=(ctrl.i/ctrl.total*100)+'%';
 }
+/* Cuándo es suficiente: un tema está dominado con 8 de los últimos 10 bien */
+const GOAL_N=10, GOAL_OK=8;
+function mastery(k){ const r=(S.recent&&S.recent[k])||[]; const ok=r.reduce((a,b)=>a+(b?1:0),0); return {r:r,n:r.length,ok:ok,done:r.length>=GOAL_N&&ok>=GOAL_OK}; }
+function topicOrder(){ const o=[]; WEEKS.forEach(w=>w.gen.forEach(t=>{ if(o.indexOf(t)<0) o.push(t); })); return o; }
+function nextTopicAfter(k){ const o=topicOrder(), i=o.indexOf(k); for(let j=i+1;j<o.length;j++) if(!mastery(o[j]).done) return o[j]; for(let j=0;j<o.length;j++) if(o[j]!==k&&!mastery(o[j]).done) return o[j]; return 'mix'; }
+function renderGoal(){
+  const el=$('exGoal');
+  if(!cur||ctrl){ el.hidden=true; return; }
+  const k=cur.topic, m=mastery(k);
+  let dots=''; for(let i=0;i<GOAL_N;i++){ const v=m.r[i]; dots+='<i class="'+(v===undefined?'':(v?'ok':'ko'))+'"></i>'; }
+  let txt;
+  if(m.done) txt='<b>'+ic('award')+'Tema dominado</b><span>Con este tema ya es suficiente. Pasa al siguiente y repásalo otro día.</span>';
+  else if(m.n<GOAL_N) txt='<b>Objetivo: 8 de los últimos 10 bien</b><span>Llevas '+m.n+' de 10 intentos, '+m.ok+' bien</span>';
+  else txt='<b>Objetivo: 8 de los últimos 10 bien</b><span>Ahora tienes '+m.ok+' de los últimos 10. Sigue hasta llegar a 8.</span>';
+  const nt=m.done?nextTopicAfter(k):null;
+  el.className='goal-row'+(m.done?' done':''); el.hidden=false;
+  el.innerHTML='<span class="gl">'+txt+'</span><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="dots" role="img" aria-label="Últimos intentos: '+m.ok+' bien de '+m.n+'">'+dots+'</span>'+(nt&&nt!==curTopic?'<button class="btn btn-primary btn-sm" type="button" data-topic="'+nt+'">'+(nt==='mix'?'Mezcla de todo':'Siguiente tema')+ic('arrow')+'</button>':'')+'</span>';
+}
+function weekGoalHtml(w){
+  if(!w.gen.length) return '<div class="wk-goal"><p>Esta semana no tiene ejercicios en la app: lee la explicación, pide ejercicios a Claude Code y dala por hecha cuando aciertes 8 de 10.</p></div>';
+  const ms=w.gen.map(t=>mastery(t)), all=ms.every(m=>m.done);
+  return '<div class="wk-goal"><div class="chips">'+w.gen.map((t,i)=>'<span class="badge'+(ms[i].done?' badge-green':'')+'">'+(ms[i].done?ic('check'):'')+TOPICS[t].name+(ms[i].done?'':' · '+ms[i].ok+'/10')+'</span>').join('')+'</div>'+
+    '<p>'+(all?'Has dominado todos los temas de esta semana: márcala como hecha y pasa a la siguiente.':'La semana está hecha cuando domines sus '+w.gen.length+' temas: 8 de los últimos 10 bien en cada uno.')+'</p></div>';
+}
 function renderEx(){
   const ex=cur.ex;
   $('ctrlResult').hidden=true; $('exMain').hidden=false;
+  renderGoal();
   $('exHeadL').innerHTML='<span class="badge badge-accent">'+(ctrl?ic('award')+'Control':(curTopic==='mix'?ic('shuffle')+'Mezcla':'Fase '+TOPICS[cur.topic].fase))+'</span><b style="font-size:14px;font-weight:600">'+TOPICS[cur.topic].name+'</b>';
   $('exStats').textContent = ctrl ? '' : statsLine(cur.topic);
   setCtrlBar();
@@ -1329,6 +1377,10 @@ function fmtAns(ex){
 }
 function record(ok){
   const s=S.stats[cur.topic]||{n:0,ok:0}; s.n++; if(ok) s.ok++; S.stats[cur.topic]=s;
+  if(!S.recent) S.recent={};
+  const was=mastery(cur.topic).done;
+  const r=(S.recent[cur.topic]||[]).slice(); r.push(ok?1:0); while(r.length>GOAL_N) r.shift(); S.recent[cur.topic]=r;
+  cur.justMastered=!was&&mastery(cur.topic).done;
   streak = ok ? streak+1 : 0;
   if(ctrl){ ctrl.i++; if(ok) ctrl.ok++; }
   persist(); renderStats();
@@ -1356,10 +1408,14 @@ function afterAnswer(ok,note,gaveUp){
   if(ok) showFb('ok',streak>2?'¡Bien! Racha de '+streak:'¡Bien!',note+'<details><summary>'+ic('chev')+'Ver la resolución completa</summary><div class="sol sol-box">'+ex.sol+'</div></details>'+nx);
   else showFb('bad',gaveUp?'Solución paso a paso':'No es correcto','<p>La respuesta correcta es <span class="sol">'+fmtAns(ex)+'</span></p><div class="sol sol-box">'+ex.sol+'</div>'+(LESSONS[cur.topic]?'<p class="muted" style="font-size:13px">Repasa el método con el botón «Cómo se hace».</p>':'')+nx);
   $('fbNext').addEventListener('click',()=>nextEx());
+  if(cur.justMastered&&!ctrl){
+    const nt=nextTopicAfter(cur.topic);
+    $('exFb').querySelector('.fb-c').insertAdjacentHTML('afterbegin','<div class="win">'+ic('award')+'<span><b>¡Tema dominado!</b> Has acertado 8 de los últimos 10: con este tema ya es suficiente.</span>'+(nt!==curTopic?'<button class="btn btn-primary btn-sm" type="button" data-topic="'+nt+'">'+(nt==='mix'?'Mezcla de todo':'Siguiente: '+TOPICS[nt].name)+'</button>':'')+'</div>');
+  }
   if(KP) $('exFb').scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'});
   $('btnCheck').hidden=true; $('btnSol').hidden=true;
   $('exStats').textContent = ctrl ? '' : statsLine(cur.topic);
-  setCtrlBar(); renderTopicList();
+  setCtrlBar(); renderGoal(); renderTopicList();
   $('btnNext').focus({preventScroll:true});
 }
 function onGiveUp(){ if(!cur||cur.answered) return; record(false); cur.answered=true; afterAnswer(false,'',true); }

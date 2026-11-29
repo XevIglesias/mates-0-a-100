@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión y se puede instalar en el móvil.
-const CACHE = 'mates-v1';
+const CACHE = 'mates-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
