@@ -412,6 +412,8 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .wk-goal{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
 .wk-goal .chips{display:flex;flex-wrap:wrap;gap:6px}
 .wk-goal p{font-size:13px;color:var(--muted)}
+.lnk{all:unset;cursor:pointer;color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .paper{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;background:var(--accent-soft);color:var(--fg);padding:10px 12px;border-radius:12px}
 .paper>.i{color:var(--accent-text);flex:none}
 .paper>span{flex:1 1 220px;min-width:0}
@@ -807,7 +809,7 @@ const PHASES=[
 ];
 const WEEKS=[
  {t:'Negativos y orden de las operaciones',items:['Sumar y restar con negativos (la recta numérica)','Multiplicar y dividir con signos','Orden de las operaciones y paréntesis'],gen:['neg','mul','jer'],q:'operaciones con numeros enteros jerarquia de operaciones'},
- {t:'Fracciones',items:['Simplificar y mínimo común múltiplo','Sumar y restar fracciones','Multiplicar y dividir fracciones','Comparar fracciones, decimales y negativos'],gen:['fsum','fmul','fdiv','comp'],q:'operaciones con fracciones suma resta multiplicacion division'},
+ {t:'Fracciones',items:['Mínimo común múltiplo (m.c.m.)','Simplificar fracciones','Sumar y restar fracciones','Multiplicar y dividir fracciones','Comparar fracciones, decimales y negativos'],gen:['mcm','simp','fsum','fmul','fdiv','comp'],q:'operaciones con fracciones suma resta multiplicacion division'},
  {t:'Potencias, raíces y porcentajes',items:['Propiedades de las potencias','Exponente 0 y exponente negativo','Raíces cuadradas exactas','Porcentajes, aumentos y descuentos'],gen:['pot','raiz','porc'],q:'propiedades de las potencias exponente negativo'},
  {t:'Expresiones algebraicas',items:['Valor numérico','Monomios y polinomios: sumar, restar y multiplicar','Potencias de x'],gen:['sust','mono'],q:'monomios y polinomios operaciones',note:'Semana de Navidad: si no llegas a todo, haz 3 sesiones.'},
  {t:'Identidades notables y factor común',items:['(a + b)², (a − b)² y (a + b)(a − b)','Sacar factor común'],gen:['idn'],q:'identidades notables'},
@@ -912,10 +914,33 @@ function genJer(){
   const a=R(5,30),b=R(2,5),c=R(1,6),d=R(1,6),s=c+d,t=b*s,r=a-t;
   return {q:a+' − '+b+' · ('+c+' + '+d+')', fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+c+' + '+d+' = '+s+'.<br>Luego la multiplicación: '+b+' · '+s+' = '+t+'.<br>Por último la resta: '+a+' − '+t+' = <b>'+num(r)+'</b>'};
 }
+function multList(a,upTo){ const r=[]; for(let i=1;a*i<=upTo;i++) r.push(a*i); return r; }
+function mcmLine(a,b){
+  const big=Math.max(a,b), small=Math.min(a,b), m=lcm(a,b);
+  if(a===b) return 'son iguales, así que el m.c.m. es <b>'+m+'</b>';
+  return 'múltiplos de '+big+': '+multList(big,m).join(', ')+' → el '+m+' también está en la tabla del '+small+' → <b>'+m+'</b>';
+}
+function genMcm(){
+  let a,b; do{ a=R(2,12); b=R(2,15); }while(a===b);
+  const big=Math.max(a,b), small=Math.min(a,b), m=lcm(a,b);
+  const list=multList(big,m).map(x=>x===m?'<b>'+x+'</b>':String(x)).join(', ');
+  let sol='Escribe la tabla del número más grande, el '+big+': '+list+'<br>Para cada uno, mira si está en la tabla del '+small+'. El primero que sí está es el '+m+', porque '+small+' · '+(m/small)+' = '+m+'.<br>m.c.m.('+a+', '+b+') = <b>'+m+'</b>';
+  if(m===big) sol+='<br>Atajo: el '+small+' cabe exacto en el '+big+', así que el m.c.m. es el grande.';
+  else if(m===a*b) sol+='<br>Atajo: no tienen ningún divisor en común, así que el m.c.m. es '+a+' · '+b+' = '+m+'.';
+  return {q:'m.c.m.('+a+', '+b+')', fields:[{ans:F(m)}], sol};
+}
+function genSimp(){
+  let a,b; do{ a=R(1,9); b=R(2,12); }while(gcd(a,b)!==1||a===b);
+  const k=pick([2,2,3,3,4,5,6,8,9,10,12]), N=a*k, D=b*k;
+  let n=N, d=D; const steps=[];
+  for(const p of [2,3,5,7]){ while(n%p===0&&d%p===0){ steps.push('Los dos se pueden dividir entre '+p+': '+fr(n,d)+' = '+fr(n/p,d/p)); n/=p; d/=p; } }
+  const sol=steps.join('<br>')+'<br>'+n+' y '+d+' ya no tienen ningún divisor en común → <b>'+fr(n,d)+'</b><br>Atajo: si ves que los dos están en la tabla del '+k+', divide directamente entre '+k+'.';
+  return {q:fr(N,D), fields:[{ans:F(n,d)}], simplest:true, sol};
+}
 function genFsum(){
   const b=R(2,9), d=R(2,9), a=R(1,9), c=R(1,9), op=pick(['+','−']);
   const m=lcm(b,d), A=a*m/b, C=c*m/d, N=op==='+'?A+C:A-C, res=F(N,m);
-  let sol='m.c.m.('+b+', '+d+') = '+m+'. Pasa las dos fracciones a denominador '+m+':<br>'+fr(a,b)+' = '+fr(A,m)+' y '+fr(c,d)+' = '+fr(C,m)+'<br>'+fr(A,m)+' '+op+' '+fr(C,m)+' = '+fr(N,m);
+  let sol='m.c.m.('+b+', '+d+'): '+mcmLine(b,d)+'<br>Pasa las dos fracciones a denominador '+m+' (divide '+m+' entre cada denominador y multiplica arriba por lo que salga):<br>'+fr(a,b)+' = '+fr(A,m)+' y '+fr(c,d)+' = '+fr(C,m)+'<br>'+fr(A,m)+' '+op+' '+fr(C,m)+' = '+fr(N,m);
   if(res.d!==m) sol+=' = '+frF(res)+' (simplificada)';
   sol+='<br>Resultado: <b>'+frF(res)+'</b>';
   return {q:fr(a,b)+' '+op+' '+fr(c,d), fields:[{ans:res}], sol};
@@ -1046,6 +1071,8 @@ const TOPICS={
  neg:{name:'Sumas y restas con negativos',fase:0,gen:genNeg},
  mul:{name:'Multiplicar y dividir con signos',fase:0,gen:genMul},
  jer:{name:'Orden de las operaciones',fase:0,gen:genJer},
+ mcm:{name:'Mínimo común múltiplo',fase:0,gen:genMcm},
+ simp:{name:'Simplificar fracciones',fase:0,gen:genSimp},
  fsum:{name:'Sumar y restar fracciones',fase:0,gen:genFsum},
  fmul:{name:'Multiplicar fracciones',fase:0,gen:genFmul},
  fdiv:{name:'Dividir fracciones',fase:0,gen:genFdiv},
@@ -1065,7 +1092,8 @@ function topicsForFase(f){ return Object.keys(TOPICS).filter(k=>TOPICS[k].fase==
 
 /* ---------- Lecciones (explicaciones de cada tema) ---------- */
 // Temas con procedimiento: se hacen en papel y se escribe solo el resultado.
-const PAPER={jer:1,fsum:1,fmul:1,fdiv:1,porc:1,sust:1,idn:1,ec1:1,sis:1,ec2:1};
+const PAPER={jer:1,mcm:1,simp:1,fsum:1,fmul:1,fdiv:1,porc:1,sust:1,idn:1,ec1:1,sis:1,ec2:1};
+const lnk=(k,t)=>'<button class="lnk" type="button" data-learn="'+k+'">'+t+'</button>';
 const mm=s=>'<span class="m">'+s+'</span>';
 const LESSONS={
  neg:{idea:'Piensa en una recta numérica: sumar es avanzar hacia la derecha y restar es ir hacia la izquierda. Los negativos están a la izquierda del 0, como las deudas.',
@@ -1080,12 +1108,20 @@ const LESSONS={
   pasos:['Paréntesis, de dentro hacia fuera.','Potencias y raíces.','Multiplicaciones y divisiones, de izquierda a derecha.','Sumas y restas, de izquierda a derecha.','Copia en cada línea lo que todavía no has calculado.'],
   ej:{q:'(4 − 9) · 3 + 10',pasos:['Paréntesis: 4 − 9 = −5 → (−5) · 3 + 10','Multiplicación: (−5) · 3 = −15 → −15 + 10','Suma: −15 + 10 = <b>−5</b>']},
   mal:'5 + 2 · 3 = 21',bien:'5 + 2 · 3 = 11',por:'La multiplicación va antes que la suma: 2 · 3 = 6 y después 5 + 6.'},
+ mcm:{idea:'El mínimo común múltiplo (m.c.m.) de dos números es el número más pequeño que está en la tabla de multiplicar de los dos. Lo necesitas para sumar y restar fracciones.',
+  pasos:['Escribe la tabla de multiplicar del número más grande: ese número por 1, por 2, por 3…','Para cada resultado, mira si también está en la tabla del otro número, es decir, si se puede dividir exacto entre él.','El primero que esté en las dos tablas es el m.c.m. Ya puedes parar.','Atajo 1: si el pequeño cabe exacto en el grande (3 y 12), el m.c.m. es el grande: 12.','Atajo 2: si no tienen ningún divisor en común (4 y 9), el m.c.m. es multiplicarlos: 4 · 9 = 36.'],
+  ej:{q:'m.c.m.(6, 8)',pasos:['Tabla del 8: 8, 16, 24, 32…','¿8 está en la tabla del 6? No. ¿16? No. ¿24? Sí: 6 · 4 = 24','m.c.m.(6, 8) = <b>24</b>']},
+  mal:'m.c.m.(6, 8) = 48',bien:'m.c.m.(6, 8) = 24',por:'6 · 8 = 48 está en las dos tablas, pero no es el más pequeño. Si usas 48 te saldrá bien igual, pero tendrás que simplificar más al final.'},
+ simp:{idea:'Simplificar es dividir el de arriba y el de abajo entre el mismo número. La fracción vale lo mismo, pero con números más pequeños: 6/8 = 3/4.',
+  pasos:['Busca un número que divida exacto al de arriba y al de abajo.','Prueba en este orden: el 2 (si los dos son pares), el 3 (si las cifras de cada uno suman 3, 6, 9, 12…) y el 5 (si los dos acaban en 0 o en 5).','Divide los dos entre ese número y escribe la fracción nueva.','Repite con la fracción nueva hasta que ningún número divida a los dos. Entonces está simplificada del todo.'],
+  ej:{q:fr(18,24),pasos:['Los dos son pares: ÷2 → '+fr(9,12),'9 y 12 están en la tabla del 3: ÷3 → '+fr(3,4),'3 y 4 ya no tienen divisor común → <b>'+fr(3,4)+'</b>']},
+  mal:'18/24 = 9/12 (y parar)',bien:'18/24 = 3/4',por:'9/12 no está mal, pero todavía se puede simplificar. Hay que seguir hasta el final.'},
  fsum:{idea:'Solo se pueden sumar o restar fracciones que tengan el mismo denominador (el número de abajo).',
-  pasos:['Calcula el mínimo común múltiplo (m.c.m.) de los denominadores: el número más pequeño que está en la tabla de multiplicar de los dos.','Pasa cada fracción a ese denominador: divide el m.c.m. entre su denominador y multiplica el numerador por lo que salga.','Suma o resta los numeradores y deja el denominador igual.','Simplifica: divide arriba y abajo por el mismo número mientras puedas.'],
+  pasos:['Calcula el mínimo común múltiplo (m.c.m.) de los denominadores: el número más pequeño que está en la tabla de multiplicar de los dos. Si no te acuerdas de cómo se hace: '+lnk('mcm','lección del m.c.m.')+'.','Pasa cada fracción a ese denominador: divide el m.c.m. entre su denominador y multiplica el numerador por lo que salga.','Suma o resta los numeradores y deja el denominador igual.','Simplifica el resultado: '+lnk('simp','cómo simplificar')+'.'],
   ej:{q:fr(5,6)+' − '+fr(1,4),pasos:['m.c.m.(6, 4) = 12','12 : 6 = 2 → '+fr(5,6)+' = '+fr(10,12)+' &nbsp; · &nbsp; 12 : 4 = 3 → '+fr(1,4)+' = '+fr(3,12),fr(10,12)+' − '+fr(3,12)+' = <b>'+fr(7,12)+'</b> (no se puede simplificar)']},
   mal:'1/2 + 1/3 = 2/5',bien:'1/2 + 1/3 = 5/6',por:'Los denominadores nunca se suman.'},
  fmul:{idea:'Es la operación más fácil con fracciones: en recto, arriba con arriba y abajo con abajo.',
-  pasos:['Multiplica los numeradores.','Multiplica los denominadores.','Simplifica: divide arriba y abajo por el mismo número.','Truco: si antes de multiplicar un número de arriba y uno de abajo tienen divisor común, simplifícalos ya.'],
+  pasos:['Multiplica los numeradores.','Multiplica los denominadores.','Simplifica: divide arriba y abajo por el mismo número ('+lnk('simp','cómo simplificar')+').','Truco: si antes de multiplicar un número de arriba y uno de abajo tienen divisor común, simplifícalos ya.'],
   ej:{q:fr(3,4)+' · '+fr(2,9),pasos:['3 · 2 = 6 y 4 · 9 = 36 → '+fr(6,36),'Divide arriba y abajo entre 6 → <b>'+fr(1,6)+'</b>']},
   mal:'2 · 3/5 = 6/10',bien:'2 · 3/5 = 6/5',por:'Un número entero es una fracción con un 1 abajo: 2/1 · 3/5 = 6/5.'},
  fdiv:{idea:'Dividir entre una fracción es multiplicar por esa fracción dada la vuelta.',
@@ -1397,16 +1433,21 @@ function onCheck(e){
   const ex=cur.ex;
   const vals=ex.fields.map((f,i)=>parseQ($('ans-'+i).value));
   if(vals.some(v=>v===null)){ showFb('warn','Falta un número','<p>Escribe un número en cada casilla. Ejemplos: 5, -3, 3/4, 0,25.</p>'); return; }
-  const ok = ex.unordered ? multisetEq(vals,ex.fields.map(f=>f.ans)) : vals.every((v,i)=>eqQ(v,ex.fields[i].ans));
+  let ok = ex.unordered ? multisetEq(vals,ex.fields.map(f=>f.ans)) : vals.every((v,i)=>eqQ(v,ex.fields[i].ans));
   let note='';
-  if(ok && vals.some(v=>v.raw&&(gcd(v.n,v.d)!==1||v.d<0))) note='<p>Bien, pero simplifica la fracción hasta el final: '+ex.fields.map(f=>frTxt(f.ans)).join(', ')+'.</p>';
+  if(ok && ex.simplest){
+    const v=vals[0];
+    if(!v.raw && ex.fields[0].ans.d!==1){ ok=false; note='<p>El valor es correcto, pero aquí hay que escribirlo como fracción, por ejemplo 3/4.</p>'; }
+    else if(v.raw && (gcd(v.n,v.d)!==1||v.d<0)){ ok=false; note='<p>Es equivalente, pero todavía se puede simplificar más.</p>'; }
+  }
+  else if(ok && vals.some(v=>v.raw&&(gcd(v.n,v.d)!==1||v.d<0))) note='<p>Bien, pero simplifica la fracción hasta el final: '+ex.fields.map(f=>frTxt(f.ans)).join(', ')+'.</p>';
   record(ok); cur.answered=true; afterAnswer(ok,note,false);
 }
 function afterAnswer(ok,note,gaveUp){
   const ex=cur.ex;
   const nx='<div><button class="btn btn-primary btn-sm" type="button" id="fbNext">Siguiente'+ic('arrow')+'</button></div>';
   if(ok) showFb('ok',streak>2?'¡Bien! Racha de '+streak:'¡Bien!',note+'<details><summary>'+ic('chev')+'Ver la resolución completa</summary><div class="sol sol-box">'+ex.sol+'</div></details>'+nx);
-  else showFb('bad',gaveUp?'Solución paso a paso':'No es correcto','<p>La respuesta correcta es <span class="sol">'+fmtAns(ex)+'</span></p><div class="sol sol-box">'+ex.sol+'</div>'+(LESSONS[cur.topic]?'<p class="muted" style="font-size:13px">Repasa el método con el botón «Cómo se hace».</p>':'')+nx);
+  else showFb('bad',gaveUp?'Solución paso a paso':'No es correcto',note+'<p>La respuesta correcta es <span class="sol">'+fmtAns(ex)+'</span></p><div class="sol sol-box">'+ex.sol+'</div>'+(LESSONS[cur.topic]?'<p class="muted" style="font-size:13px">Repasa el método con el botón «Cómo se hace».</p>':'')+nx);
   $('fbNext').addEventListener('click',()=>nextEx());
   if(cur.justMastered&&!ctrl){
     const nt=nextTopicAfter(cur.topic);
