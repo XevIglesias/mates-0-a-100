@@ -1,0 +1,208 @@
+[
+  {
+    "id": "2026-11-29-diagnostico",
+    "creado": 1795950000000,
+    "ejercicios": [
+      {
+        "acierto": true,
+        "correcta": "−4",
+        "enunciado": "−7 + 3",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que la sabes",
+        "tema": "Sumas y restas con negativos"
+      },
+      {
+        "acierto": true,
+        "correcta": "5",
+        "enunciado": "−4 − (−9)",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que la sabes",
+        "tema": "Sumas y restas con negativos"
+      },
+      {
+        "acierto": true,
+        "correcta": "15 y −3",
+        "enunciado": "(−3) · (−5) y (−12) : 4",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que la sabes, con poca práctica",
+        "tema": "Multiplicar y dividir con signos"
+      },
+      {
+        "acierto": true,
+        "correcta": "11",
+        "enunciado": "2 + 3 · 4 − 6 : 2",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que la sabes, con poca práctica",
+        "tema": "Orden de las operaciones"
+      },
+      {
+        "acierto": true,
+        "correcta": "No: −2² = −4 y (−2)² = 4",
+        "enunciado": "¿Es lo mismo −2² que (−2)²?",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que la sabes",
+        "tema": "Potencias"
+      },
+      {
+        "acierto": true,
+        "correcta": "5/6",
+        "enunciado": "1/2 + 1/3",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que la sabes, con mucha falta de práctica",
+        "tema": "Sumar y restar fracciones"
+      },
+      {
+        "acierto": true,
+        "correcta": "1/6",
+        "enunciado": "3/4 · 2/9",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que la sabes",
+        "tema": "Multiplicar fracciones"
+      },
+      {
+        "acierto": false,
+        "correcta": "5/6",
+        "enunciado": "(2/3) : (4/5)",
+        "error": "Concepto olvidado",
+        "nota": "Dividir es multiplicar por la fracción dada la vuelta: 2/3 · 5/4 = 10/12 = 5/6.",
+        "respuesta": "No la sé",
+        "tema": "Dividir fracciones"
+      },
+      {
+        "acierto": false,
+        "correcta": "2⁷; 5⁰ = 1; 2⁻¹ = 1/2",
+        "enunciado": "2³ · 2⁴ = 2^?   y   5⁰, 2⁻¹",
+        "error": "Concepto olvidado",
+        "nota": "Misma base multiplicando: se suman los exponentes.",
+        "respuesta": "No la sé",
+        "tema": "Potencias"
+      },
+      {
+        "acierto": false,
+        "correcta": "7 y 12",
+        "enunciado": "√49   y   √(9 · 16)",
+        "error": "Concepto olvidado",
+        "respuesta": "No la sé",
+        "tema": "Raíces"
+      },
+      {
+        "acierto": true,
+        "correcta": "30",
+        "enunciado": "El 20 % de 150",
+        "nota": "Autoevaluado",
+        "respuesta": "Dijiste que te acuerdas, pero necesitas práctica con casos más complejos",
+        "tema": "Porcentajes"
+      },
+      {
+        "acierto": false,
+        "correcta": "−3 < −1/2 < −0,25 < 0,5 < 2",
+        "enunciado": "Ordena de menor a mayor: −3, 0,5, −1/2, 2, −0,25",
+        "error": "Concepto olvidado",
+        "nota": "Con negativos, el mayor es el que está más cerca del 0.",
+        "respuesta": "No me acuerdo",
+        "tema": "Comparar números"
+      },
+      {
+        "acierto": true,
+        "correcta": "11",
+        "enunciado": "Si x = 3, ¿cuánto vale 2x + 5?",
+        "respuesta": "2 · 3 = 6, más 5 son 11",
+        "tema": "Valor numérico"
+      },
+      {
+        "acierto": true,
+        "correcta": "4x",
+        "enunciado": "Simplifica: 3x + 2x − x",
+        "respuesta": "4x (no estabas seguro)",
+        "tema": "Monomios y potencias de x"
+      },
+      {
+        "acierto": true,
+        "correcta": "−x + 8",
+        "enunciado": "Simplifica: 2(x + 4) − 3x",
+        "respuesta": "2x + 8 − 3x = −x + 8",
+        "tema": "Monomios y potencias de x"
+      },
+      {
+        "acierto": true,
+        "correcta": "x = 5",
+        "enunciado": "Resuelve: x + 7 = 12",
+        "respuesta": "x = 12 − 7 = 5",
+        "tema": "Ecuaciones de primer grado"
+      },
+      {
+        "acierto": false,
+        "correcta": "x = 5",
+        "enunciado": "Resuelve: 3x − 5 = 10",
+        "error": "Despeje",
+        "nota": "Primero pasa el −5 sumando (3x = 15) y luego el 3 dividiendo.",
+        "respuesta": "No me acuerdo del todo",
+        "tema": "Ecuaciones de primer grado"
+      },
+      {
+        "acierto": false,
+        "correcta": "x = 6",
+        "enunciado": "Resuelve: 2(x − 1) = x + 4",
+        "error": "Paréntesis",
+        "nota": "El 2 multiplica a los dos términos: 2(x − 1) = 2x − 2, no 2x − 3.",
+        "respuesta": "2x − 3 = x + 4 …",
+        "tema": "Ecuaciones de primer grado"
+      },
+      {
+        "acierto": false,
+        "correcta": "x = 6",
+        "enunciado": "Resuelve: x/2 + 1 = 4",
+        "error": "Despeje",
+        "nota": "Pasa el 1 restando (x/2 = 3) y el 2 multiplicando.",
+        "respuesta": "No me acuerdo mucho",
+        "tema": "Ecuaciones de primer grado"
+      },
+      {
+        "acierto": false,
+        "correcta": "x² + 6x + 9",
+        "enunciado": "Desarrolla: (x + 3)²",
+        "error": "Término del medio olvidado",
+        "nota": "(x + 3)² = (x + 3)(x + 3): falta el 2 · x · 3 = 6x.",
+        "respuesta": "x² y 3²",
+        "tema": "Identidades notables"
+      },
+      {
+        "acierto": false,
+        "correcta": "x = 5 y x = −5",
+        "enunciado": "Resuelve: x² = 25",
+        "error": "Concepto olvidado",
+        "respuesta": "No lo sé",
+        "tema": "Ecuaciones de segundo grado"
+      },
+      {
+        "acierto": false,
+        "correcta": "x = 6, y = 4",
+        "enunciado": "Resuelve el sistema: x + y = 10 y x − y = 2",
+        "error": "Concepto olvidado",
+        "respuesta": "No lo sé",
+        "tema": "Sistemas de ecuaciones"
+      },
+      {
+        "acierto": false,
+        "correcta": "x⁴",
+        "enunciado": "Simplifica: (x² · x³) / x",
+        "error": "Concepto olvidado",
+        "respuesta": "No lo sé",
+        "tema": "Monomios y potencias de x"
+      },
+      {
+        "acierto": false,
+        "correcta": "x = 2 y x = 3",
+        "enunciado": "Resuelve: x² − 5x + 6 = 0",
+        "error": "Concepto olvidado",
+        "respuesta": "No lo sé",
+        "tema": "Ecuaciones de segundo grado"
+      }
+    ],
+    "fecha": "2026-11-29",
+    "origen": "Claude Code",
+    "resumen": "24 preguntas para ver tu punto de partida: 12 de números y fracciones y 12 de álgebra. En el bloque 1, las que marcaste como «la sé» cuentan como acierto aunque no escribiste el resultado. Nivel estimado: 1.º–2.º de ESO.",
+    "semana": 0,
+    "titulo": "Diagnóstico inicial"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "Mates de 0 a 100",
+  "short_name": "Mates 0-100",
+  "description": "Plan de matemáticas de la ESO a Matemáticas II para Ingeniería Electrónica Industrial y Automática.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBFCFD",
+  "theme_color": "#3E63DD",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

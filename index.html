@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mates de 0 a 100</title>
+<meta name="description" content="Plan de matemáticas de la ESO a Matemáticas II para Ingeniería Electrónica Industrial y Automática.">
+<meta name="theme-color" content="#3E63DD">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mates 0-100">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=STIX+Two+Text:wght@400;600&display=swap">
+<style>
+html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+textarea{font-family:var(--f-mono);font-size:13px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel);color:var(--fg);resize:vertical}
+@media (max-width:640px){textarea{font-size:16px}}
+/* Layout: app de estudio estilo shadcn/ui. Barra superior fija con pestañas segmentadas; tarjetas con bordes finos; paleta Radix (slate + indigo); Geist para la interfaz, STIX para las fórmulas. */
+:root{
+  --bg:#FBFCFD; --panel:#FFFFFF; --subtle:#F8F9FA; --muted-bg:#F1F3F5; --hover:#ECEEF0;
+  --border:#E6E8EB; --border-strong:#D7DBDF;
+  --fg:#11181C; --muted:#687076; --faint:#889096;
+  --accent:#3E63DD; --accent-hover:#3358D4; --accent-soft:#EDF2FE; --accent-text:#3A5BC7; --on-accent:#FFFFFF;
+  --green:#30A46C; --green-soft:#E9F9EE; --green-text:#18794E;
+  --red:#E5484D; --red-soft:#FFEFEF; --red-text:#CD2B31;
+  --amber:#FFB224; --amber-soft:#FFF8E5; --amber-text:#AD5700;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);
+  --shadow-lg:0 12px 32px -12px rgba(16,24,40,.18);
+  --glass:rgba(251,252,253,.82);
+  --f-ui:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f-math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111113; --panel:#18191B; --subtle:#1B1C1F; --muted-bg:#212225; --hover:#272A2D;
+    --border:#2B2D31; --border-strong:#363A3F;
+    --fg:#EDEEF0; --muted:#A0A7B4; --faint:#7B818C;
+    --accent:#3E63DD; --accent-hover:#5472E4; --accent-soft:#182449; --accent-text:#9EB1FF; --on-accent:#FFFFFF;
+    --green:#30A46C; --green-soft:#132D21; --green-text:#3DD68C;
+    --red:#E5484D; --red-soft:#3B1219; --red-text:#FF9592;
+    --amber:#FFB224; --amber-soft:#302008; --amber-text:#FFCA16;
+    --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-lg:0 12px 32px -12px rgba(0,0,0,.6);
+    --glass:rgba(17,17,19,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111113; --panel:#18191B; --subtle:#1B1C1F; --muted-bg:#212225; --hover:#272A2D;
+  --border:#2B2D31; --border-strong:#363A3F;
+  --fg:#EDEEF0; --muted:#A0A7B4; --faint:#7B818C;
+  --accent:#3E63DD; --accent-hover:#5472E4; --accent-soft:#182449; --accent-text:#9EB1FF; --on-accent:#FFFFFF;
+  --green:#30A46C; --green-soft:#132D21; --green-text:#3DD68C;
+  --red:#E5484D; --red-soft:#3B1219; --red-text:#FF9592;
+  --amber:#FFB224; --amber-soft:#302008; --amber-text:#FFCA16;
+  --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-lg:0 12px 32px -12px rgba(0,0,0,.6);
+  --glass:rgba(17,17,19,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--glass)}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent-text);text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.kicker{font-size:12px;font-weight:500;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Barra superior */
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--glass);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--border)}
+.appbar-in,.tabs-in,.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.appbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-family:var(--f-math);font-size:20px;font-weight:600;flex:none}
+.brand b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.brand small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
+.save .dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.save.on .dot{background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.tabs-in{padding-block:0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--muted-bg);border-radius:11px;border:1px solid var(--border)}
+.seg button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--muted);font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-selected="true"]{background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
+@media (max-width:560px){.save span:last-child{display:none}.seg button{padding:6px 10px}.seg button .lbl-long{display:none}}
+
+.wrap{padding-block:24px 80px;display:flex;flex-direction:column;gap:20px}
+.panel{display:flex;flex-direction:column;gap:20px}
+
+/* Componentes base */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.card-pad{padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .05s;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 2px rgba(62,99,221,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-secondary{background:var(--panel);color:var(--fg);border-color:var(--border-strong);box-shadow:var(--shadow)}
+.btn-secondary:hover{background:var(--subtle)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{background:var(--muted-bg);color:var(--fg)}
+.btn-sm{height:32px;padding:0 11px;font-size:13px;border-radius:8px;gap:6px}
+.btn-sm .i{width:14px;height:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:500;background:var(--muted-bg);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+.badge-accent{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
+.badge-green{background:var(--green-soft);color:var(--green-text);border-color:transparent}
+.badge-amber{background:var(--amber-soft);color:var(--amber-text);border-color:transparent}
+.badge-red{background:var(--red-soft);color:var(--red-text);border-color:transparent}
+.kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--border-strong);background:var(--subtle);color:var(--muted)}
+.cb{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border-radius:50%;border:1.5px solid var(--border-strong);background:var(--panel);cursor:pointer;display:inline-grid;place-items:center;flex:none;transition:background .15s,border-color .15s}
+.cb:hover{border-color:var(--green)}
+.cb:checked{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--green)}
+.note{display:flex;gap:8px;align-items:flex-start;font-size:13px;background:var(--amber-soft);color:var(--amber-text);padding:8px 12px;border-radius:10px}
+.callout{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);color:var(--fg);border-radius:12px;padding:14px 16px;font-size:14px}
+.callout .i{color:var(--accent-text);margin-top:2px}
+.section-h{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-h h2{font-size:18px}
+.section-h p{font-size:13.5px;color:var(--muted)}
+
+/* Inicio */
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}
+.today{padding:24px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.today::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent-soft),transparent 70%);pointer-events:none}
+.today-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:1}
+.today h1{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.03em;position:relative;z-index:1}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tlist li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.tlist li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px;flex:none}
+.today-actions{display:flex;flex-wrap:wrap;gap:8px}
+.done-row{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--border);font-size:14px;font-weight:500;cursor:pointer}
+.prog-card{padding:20px;display:flex;flex-direction:column;gap:18px}
+.ring-row{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:116px;height:116px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .trk{stroke:var(--muted-bg)}
+.ring .val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-lbl b{font-family:var(--f-mono);font-size:24px;font-weight:600;letter-spacing:-.03em}
+.ring-lbl span{font-size:11px;color:var(--muted)}
+.ring-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ring-meta .big{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--subtle);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-family:var(--f-mono);font-size:19px;font-weight:600;letter-spacing:-.02em}
+.stat span{font-size:11.5px;color:var(--muted);line-height:1.3}
+.stepper{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.step{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--panel);box-shadow:var(--shadow);min-width:0;transition:border-color .15s}
+.step:hover{border-color:var(--border-strong)}
+.step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step .s-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
+.step .s-name{font-size:13.5px;font-weight:600;line-height:1.25}
+.step .s-bar{height:4px;border-radius:9px;background:var(--muted-bg);overflow:hidden}
+.step .s-bar span{display:block;height:100%;background:var(--green);border-radius:9px}
+.step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.step.cur .s-top b{color:var(--accent-text)}
+.session{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sess{padding:16px;display:flex;flex-direction:column;gap:8px}
+.sess .s-ic{width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.sess h3{font-size:14.5px}
+.sess p{font-size:13px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;padding:18px 20px;margin:0;list-style:none}
+.rules li{display:flex;gap:10px;font-size:13.5px}
+.rules li .i{color:var(--green);margin-top:3px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.stepper{grid-template-columns:repeat(3,minmax(0,1fr))}.session{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}.session{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.today{padding:18px}.ring{width:96px;height:96px}}
+
+/* Ruta */
+.phase{overflow:hidden}
+.phase>summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.phase>summary::-webkit-details-marker{display:none}
+.ph-num{width:40px;height:40px;border-radius:11px;background:var(--muted-bg);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:16px;color:var(--fg)}
+.phase.cur .ph-num{background:var(--accent);color:var(--on-accent)}
+.phase.full .ph-num{background:var(--green);color:#fff}
+.ph-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ph-txt h3{font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ph-txt p{font-size:12.5px;color:var(--muted)}
+.ph-right{display:flex;align-items:center;gap:12px}
+.ph-prog{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12px;color:var(--muted)}
+.ph-prog .bar{width:84px;height:4px;border-radius:9px;background:var(--muted-bg);overflow:hidden}
+.ph-prog .bar span{display:block;height:100%;background:var(--green)}
+.chev{color:var(--faint);transition:transform .2s}
+.phase[open] .chev{transform:rotate(180deg)}
+.phase[open]>summary{border-bottom:1px solid var(--border)}
+.ph-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.goal{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500}
+.goal .i{color:var(--accent-text);margin-top:3px}
+.weeks{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.week{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 16px;border-top:1px solid var(--border);background:var(--panel)}
+.week:first-child{border-top:0}
+.week.current{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.week .cb{margin-top:1px}
+.wk-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wk-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wk-head h4{font-size:14.5px;font-weight:600}
+.wk-date{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.week.done h4{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--green);text-decoration-thickness:1.5px}
+.wk-items{font-size:13px;color:var(--muted)}
+.wk-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;border:1px dashed var(--border-strong);background:var(--subtle)}
+.ctrl-txt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;max-width:62ch}
+.ctrl-txt .i{color:var(--amber-text);margin-top:3px}
+.uses{font-size:13px;color:var(--muted)}
+.uses b{color:var(--fg);font-weight:600}
+@media (max-width:560px){.ph-prog .bar{width:56px}.phase>summary{gap:10px;padding:14px}.ph-body{padding:14px}}
+
+/* Practicar */
+.prac{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 118px);padding:10px;display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 140px);overflow:auto}
+.tg-h{font-size:11.5px;font-weight:500;color:var(--faint);padding:10px 10px 4px}
+.tchips{display:flex;flex-direction:column;gap:2px}
+.tchip{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:9px;font-size:13.5px;color:var(--fg);width:100%}
+.tchip:hover{background:var(--muted-bg)}
+.tchip:focus-visible{outline:2px solid var(--accent)}
+.tchip.on{background:var(--accent-soft);color:var(--accent-text);font-weight:500}
+.tchip .tp{font-family:var(--f-mono);font-size:11.5px;color:var(--faint)}
+.tchip .tbar{grid-column:1/-1;height:3px;border-radius:9px;background:var(--muted-bg);overflow:hidden}
+.tchip .tbar span{display:block;height:100%}
+.tchip.mixb{border:1px solid var(--border);margin-bottom:4px;font-weight:500}
+.lvl-good{background:var(--green)} .lvl-mid{background:var(--amber)} .lvl-low{background:var(--red)}
+.tp.good{color:var(--green-text)} .tp.mid{color:var(--amber-text)} .tp.low{color:var(--red-text)}
+.ex-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ex-card{padding:0;overflow:hidden}
+.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--border)}
+.ex-head .l{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.ex-head .r{font-size:12.5px;color:var(--muted)}
+.ctrl-prog{padding:12px 18px 0;display:flex;flex-direction:column;gap:6px}
+.ctrl-prog .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.ctrl-prog .bar{height:6px;border-radius:9px;background:var(--muted-bg);overflow:hidden}
+.ctrl-prog .bar span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.ex-body{padding:18px;display:flex;flex-direction:column;gap:16px}
+.stage{border-radius:14px;background-color:var(--subtle);background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--border);min-height:150px;display:flex;align-items:center;justify-content:center;padding:22px 16px;overflow-x:auto}
+.ex-q{font-family:var(--f-math);font-size:clamp(26px,4.6vw,38px);line-height:1.5;text-align:center;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2em}
+.ex-q.text{font-family:var(--f-ui);font-size:clamp(17px,2.6vw,21px);font-weight:500;letter-spacing:-.01em;max-width:44ch}
+.ans-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500;flex:1 1 140px;max-width:220px}
+.fld input{font-family:var(--f-math);font-size:22px;height:52px;width:100%;padding:0 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--panel);color:var(--fg);box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.fld input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.ans-row .btn-primary{height:52px;padding:0 22px;border-radius:12px;font-size:15px}
+.ex-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.ex-foot .l{display:flex;gap:6px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--faint);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fb{border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;border:1px solid transparent}
+.fb .fb-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.fb .fb-ic .i{width:15px;height:15px;stroke-width:3}
+.fb .fb-c{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.fb-h{font-weight:600;font-size:15px}
+.fb.ok{background:var(--green-soft)} .fb.ok .fb-ic{background:var(--green)} .fb.ok .fb-h{color:var(--green-text)}
+.fb.bad{background:var(--red-soft)} .fb.bad .fb-ic{background:var(--red)} .fb.bad .fb-h{color:var(--red-text)}
+.fb.warn{background:var(--amber-soft)} .fb.warn .fb-ic{background:var(--amber);color:#111} .fb.warn .fb-h{color:var(--amber-text)}
+.sol{font-family:var(--f-math);font-size:17px;line-height:1.8;overflow-x:auto}
+.sol-box{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.fb details>summary{font-size:13px;font-weight:500;color:var(--fg);cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center}
+.fb details>summary::-webkit-details-marker{display:none}
+.fb details[open]>summary{margin-bottom:8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;font-size:.82em;line-height:1.15}
+.fr>span{display:block;padding:0 .18em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.rad{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
+.blank{display:inline-block;min-width:1.4em;border-bottom:2.5px solid var(--accent);color:var(--accent-text);text-align:center;font-size:.78em;line-height:1.2;border-radius:2px}
+sup .blank{min-width:1em}
+.sys{display:inline-flex;flex-direction:column;border-left:2px solid currentColor;padding-left:.45em;gap:.1em;line-height:1.35;text-align:left}
+.result{padding:28px 18px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.result .big{font-family:var(--f-mono);font-size:52px;font-weight:600;letter-spacing:-.04em}
+.result .ex-foot{justify-content:center}
+.claude-card{padding:20px;display:flex;flex-direction:column;gap:14px}
+.cc-head{display:flex;gap:12px;align-items:flex-start}
+.cc-ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;flex:none}
+.cc-head h3{font-size:16px}
+.cc-head p{font-size:13px;color:var(--muted);margin-top:3px}
+.cl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.cl-row label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:var(--muted);min-width:0}
+.cl-row .wk-sel{flex:1 1 260px}
+select{font:inherit;font-size:14px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel);color:var(--fg);box-shadow:var(--shadow);max-width:100%;width:100%}
+.dif{display:inline-flex;padding:3px;gap:2px;background:var(--muted-bg);border:1px solid var(--border);border-radius:10px;height:40px}
+.dif button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:500;padding:0 12px;border-radius:7px;cursor:pointer}
+.dif button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
+.cl-status{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--border-strong);border-top-color:var(--accent);animation:sp 0.8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:cl}
+.cl-list li{counter-increment:cl;border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--panel)}
+.cl-list li::before{content:counter(cl);width:26px;height:26px;border-radius:8px;background:var(--muted-bg);display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--muted)}
+.cl-q{font-family:var(--f-math);font-size:17px;line-height:1.55;white-space:pre-wrap}
+.cl-list details{margin-top:8px}
+.cl-list summary{font-size:13px;font-weight:500;color:var(--accent-text);cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center}
+.cl-list summary::-webkit-details-marker{display:none}
+.cl-sol{font-family:var(--f-math);font-size:16px;line-height:1.65;margin-top:8px;padding:10px 12px;background:var(--subtle);border:1px solid var(--border);border-radius:10px;white-space:pre-wrap}
+.cl-res{font-weight:600;margin-top:8px;font-size:14px}
+@media (max-width:860px){
+  .prac{grid-template-columns:1fr}
+  .side{position:static;max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:8px;gap:6px}
+  .side .tg-h{display:none}
+  .tgroup,.tchips{display:contents}
+  .tchip{width:auto;white-space:nowrap;border:1px solid var(--border);grid-template-columns:auto auto;padding:7px 11px;flex:none}
+  .tchip .tbar{display:none}
+  .tchip.mixb{margin:0}
+}
+
+/* Diagnóstico */
+.lvl-hero{padding:22px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.lvl-hero .big{font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.04em}
+.lvl-scale{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap}
+.lvl-scale span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted);width:58px}
+.lvl-scale i{display:block;width:100%;height:8px;border-radius:9px;background:var(--muted-bg)}
+.lvl-scale .here i{background:var(--accent)}
+.lvl-scale .here{color:var(--accent-text);font-weight:600}
+.lvl-scale .goal i{background:var(--green)}
+.diag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dcol{padding:18px;display:flex;flex-direction:column;gap:12px}
+.dcol h3{font-size:15px;display:flex;gap:8px;align-items:center}
+.dcol h3 .dt{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.dcol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+.dcol li{display:flex;gap:8px;align-items:flex-start}
+.dcol li .i{color:var(--c);margin-top:3px;width:14px;height:14px}
+.dcol.g{--c:var(--green)} .dcol.a{--c:var(--amber)} .dcol.r{--c:var(--red)}
+.m{font-family:var(--f-math);font-size:1.08em;white-space:nowrap}
+.errs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.err{padding:16px;display:flex;flex-direction:column;gap:10px}
+.err .row{display:flex;gap:8px;align-items:center;font-family:var(--f-math);font-size:19px;padding:8px 12px;border-radius:10px}
+.err .row .i{width:15px;height:15px}
+.err .no{background:var(--red-soft);color:var(--red-text)}
+.err .no span{text-decoration:line-through}
+.err .yes{background:var(--green-soft);color:var(--green-text)}
+.err p{font-size:13px;color:var(--muted)}
+@media (max-width:860px){.diag,.errs{grid-template-columns:1fr}}
+
+/* Carrera */
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:13.5px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--muted);background:var(--subtle)}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.src{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.src a{display:inline-flex;gap:4px;align-items:center}
+.src a .i{width:12px;height:12px}
+
+/* Recursos */
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res a.card{padding:16px;display:flex;flex-direction:column;gap:10px;color:var(--fg);transition:border-color .15s,transform .15s,box-shadow .15s}
+.res a.card:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.res .r-top{display:flex;justify-content:space-between;align-items:center}
+.res .av{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:600;font-size:15px;background:var(--muted-bg);color:var(--fg)}
+.res .r-top .i{color:var(--faint)}
+.res b{font-size:14.5px;font-weight:600}
+.res span.d{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.res{grid-template-columns:1fr}}
+/* Aprender */
+.lesson{padding:22px;display:flex;flex-direction:column;gap:20px}
+.ls-head{display:flex;flex-direction:column;gap:10px}
+.ls-head h2{font-size:clamp(22px,3vw,27px);letter-spacing:-.03em}
+.ls-sec{display:flex;flex-direction:column;gap:10px}
+.ls-sec h3{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ls-sec>p{font-size:15px;max-width:64ch}
+.ls-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.ls-steps li{counter-increment:st;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px}
+.ls-steps li::before{content:counter(st);width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:600}
+.ls-steps .m{font-family:var(--f-math);font-size:1.1em;white-space:nowrap}
+.stage.sm{min-height:96px;padding:16px}
+.stage.sm .ex-q{font-size:clamp(22px,4vw,30px)}
+.ls-work{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-family:var(--f-math);font-size:17.5px;line-height:1.6}
+.ls-work li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
+.ls-work li::before{content:"→";color:var(--accent-text);font-family:var(--f-ui);font-size:14px}
+.err-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.err-pair .row{display:flex;gap:8px;align-items:center;font-family:var(--f-math);font-size:17px;padding:8px 12px;border-radius:10px;min-width:0}
+.err-pair .row .i{width:15px;height:15px;flex:none}
+.err-pair .no{background:var(--red-soft);color:var(--red-text)}
+.err-pair .no span{text-decoration:line-through}
+.err-pair .yes{background:var(--green-soft);color:var(--green-text)}
+.ex-help{border:1px solid var(--border);border-radius:12px;background:var(--subtle);padding:16px;display:flex;flex-direction:column;gap:16px}
+.ex-help .stage{background-color:var(--panel)}
+.explain-out{white-space:pre-wrap;font-size:14.5px;line-height:1.75;background:var(--subtle);border:1px solid var(--border);border-radius:12px;padding:16px}
+@media (max-width:560px){.err-pair{grid-template-columns:1fr}.lesson{padding:18px}}
+
+/* Teclado numérico (móvil) */
+.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.keypad button{height:52px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--fg);font-family:var(--f-math);font-size:22px;box-shadow:var(--shadow);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:grid;place-items:center}
+.keypad button:active{background:var(--muted-bg)}
+.keypad button:disabled{opacity:.4}
+.keypad .k-fn{font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--muted);background:var(--subtle)}
+.keypad .k-ok{background:var(--accent);color:var(--on-accent);border-color:transparent;font-family:var(--f-ui);font-size:15px;font-weight:600}
+.fld.active input{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.kp #btnCheck,.kp .hint{display:none}
+.paper{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;background:var(--accent-soft);color:var(--fg);padding:10px 12px;border-radius:12px}
+.paper>.i{color:var(--accent-text);flex:none}
+.paper>span{flex:1 1 220px;min-width:0}
+.ls-paper{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;background:var(--accent-soft);padding:10px 12px;border-radius:12px}
+.ls-paper .i{color:var(--accent-text);margin-top:2px;flex:none}
+
+/* Navegación inferior (móvil) */
+.bnav{display:none}
+.info-btn{display:none}
+@media (max-width:640px){
+  .tabs-in{display:none}
+  .info-btn{display:inline-flex}
+  .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--glass);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--border);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:var(--muted);padding:6px 0;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bnav button .i{width:21px;height:21px}
+  .bnav button[aria-selected="true"]{color:var(--accent-text)}
+  .bnav button[aria-selected="true"] .i{stroke-width:2.4}
+  .wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .appbar-in{padding-block:10px}
+  .btn{height:44px}
+  .btn-sm{height:38px}
+  select{font-size:16px}
+  .hint{display:none}
+  .fld{max-width:none}
+  .ans-row .btn-primary{flex:1 1 100%}
+}
+
+/* Historial */
+.h-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.h-tile{padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.h-tile b{font-family:var(--f-mono);font-size:24px;font-weight:600;letter-spacing:-.03em}
+.h-tile b.txt{font-family:var(--f-ui);font-size:16px;letter-spacing:-.01em;line-height:1.3}
+.h-tile span{font-size:12.5px;color:var(--muted)}
+.h-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.h-card{padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.h-card h3{font-size:15px}
+.h-card .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.blist{display:flex;flex-direction:column;gap:10px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1fr) auto;gap:12px;align-items:center;font-size:13.5px}
+.brow .bn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{height:8px;border-radius:4px;background:var(--muted-bg);overflow:hidden}
+.btrack span{display:block;height:100%;border-radius:4px}
+.bv{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap;text-align:right;min-width:76px}
+.fill-acc{background:var(--accent)}
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-wrap .grid{stroke:var(--border);stroke-width:1}
+.chart-wrap .axis-t{fill:var(--muted);font-size:11px;font-family:var(--f-mono)}
+.chart-wrap .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart-wrap .pt{fill:var(--accent);stroke:var(--panel);stroke-width:2}
+.chart-wrap .hit{fill:transparent;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));box-shadow:var(--shadow-lg);z-index:2}
+.sess-list{display:flex;flex-direction:column;gap:10px}
+.hs{overflow:hidden}
+.hs>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.hs>summary::-webkit-details-marker{display:none}
+.hs[open]>summary{border-bottom:1px solid var(--border)}
+.hs[open] .chev{transform:rotate(180deg)}
+.hs-score{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:14px;background:var(--muted-bg);color:var(--fg)}
+.sc-good{background:var(--green-soft);color:var(--green-text)} .sc-mid{background:var(--amber-soft);color:var(--amber-text)} .sc-low{background:var(--red-soft);color:var(--red-text)}
+.hs-t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.hs-t b{font-size:14.5px;font-weight:600}
+.hs-t span{font-size:12.5px;color:var(--muted)}
+.hs-sum{padding:12px 16px 0;font-size:13.5px;color:var(--muted)}
+.exl{list-style:none;margin:0;padding:6px 16px 14px;display:flex;flex-direction:column}
+.exr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.exr:first-child{border-top:0}
+.exr .mk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:2px}
+.exr .mk .i{width:13px;height:13px;stroke-width:3}
+.exr.ok .mk{background:var(--green)} .exr.ko .mk{background:var(--red)}
+.exr .q{font-family:var(--f-math);font-size:16.5px;line-height:1.5;white-space:pre-wrap}
+.exr .ans{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:4px}
+.exr .ans b{font-weight:600}
+.exr .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.exr .nt{font-size:13px;color:var(--muted);margin-top:4px}
+.h-empty{padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+@media (max-width:900px){.h-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.h-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand"><span class="logo" aria-hidden="true">∑</span><span><b>Mates de 0 a 100</b><small>Ingeniería Electrónica Industrial y Automática · UNIR</small></span></div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div class="save" id="save"><span class="dot"></span><span id="saveStatus">Guardado en este dispositivo</span></div>
+      <button class="btn btn-ghost btn-sm info-btn" type="button" data-tab="info" aria-label="Carrera y recursos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg></button>
+    </div>
+  </div>
+  <div class="tabs-in">
+    <div class="seg" role="tablist" aria-label="Secciones">
+      <button role="tab" data-tab="inicio" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Inicio</button>
+      <button role="tab" data-tab="ruta" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Ruta</button>
+      <button role="tab" data-tab="aprender" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Aprender</button>
+      <button role="tab" data-tab="practicar" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Practicar</button>
+      <button role="tab" data-tab="historial" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Historial</button>
+      <button role="tab" data-tab="info" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Progreso y recursos</button>
+    </div>
+  </div>
+</header>
+
+<nav class="bnav" aria-label="Secciones">
+  <button type="button" data-tab="inicio" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Inicio</span></button>
+  <button type="button" data-tab="ruta" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Ruta</span></button>
+  <button type="button" data-tab="aprender" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><span>Aprender</span></button>
+  <button type="button" data-tab="practicar" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Practicar</span></button>
+  <button type="button" data-tab="historial" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Historial</span></button>
+</nav>
+
+<main class="wrap">
+
+  <!-- INICIO -->
+  <section class="panel" id="tab-inicio" role="tabpanel">
+    <div class="hero">
+      <article class="card today" id="now" aria-label="Esta semana"></article>
+      <aside class="card prog-card" aria-label="Tu progreso">
+        <div class="ring-row">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" id="ringVal" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+            <div class="ring-lbl"><b id="ringPct">0%</b><span>del plan</span></div>
+          </div>
+          <div class="ring-meta">
+            <span class="kicker">Semanas hechas</span>
+            <span class="big mono" id="barTxt">0 / 41</span>
+            <span class="muted" style="font-size:13px" id="phaseTxt">Fase 0 · Números</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="stN">0</b><span>ejercicios hechos</span></div>
+          <div class="stat"><b id="stPct">—</b><span>de aciertos</span></div>
+          <div class="stat"><b id="stCtrl">0/2</b><span>controles aprobados</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="section-h"><h2>Las 6 fases</h2><p>Del 30 de noviembre de 2026 al 12 de septiembre de 2027</p></div>
+    <div class="stepper" id="stepper"></div>
+
+    <div class="section-h"><h2>Cómo es una sesión</h2><p>5 sesiones de unos 60 minutos a la semana</p></div>
+    <div class="session">
+      <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><h3>Repaso · 10 min</h3><p>Cinco ejercicios del tema anterior en Practicar.</p></div>
+      <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><h3>Teoría · 15 min</h3><p>La explicación del tema en Aprender y apuntes a mano.</p></div>
+      <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>Ejercicios · 30 min</h3><p>Hasta acertar 8 de 10 seguidos.</p></div>
+      <div class="card sess"><span class="s-ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><h3>Errores · 5 min</h3><p>Apunta cada fallo y por qué te equivocaste.</p></div>
+    </div>
+    <ul class="card rules">
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Poco cada día rinde más que mucho un día sí y otro no.</span></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Sin calculadora hasta la Fase 3.</span></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Escribe todos los pasos. Casi todos los fallos son de signos.</span></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>No pases de fase sin aprobar el control. Hay unas 3 semanas de margen antes de octubre.</span></li>
+    </ul>
+  </section>
+
+  <!-- RUTA -->
+  <section class="panel" id="tab-ruta" role="tabpanel" hidden>
+    <div class="section-h"><h2>La ruta completa</h2><p>Marca cada semana cuando la termines</p></div>
+    <div id="phases" style="display:flex;flex-direction:column;gap:12px"></div>
+  </section>
+
+  <!-- APRENDER -->
+  <section class="panel" id="tab-aprender" role="tabpanel" hidden>
+    <div class="prac">
+      <aside class="card side" id="lessonList" aria-label="Lecciones"></aside>
+      <div class="ex-col">
+        <article class="card lesson" id="lessonCard"></article>
+        <div class="card claude-card" id="explainBox">
+          <div class="cc-head"><span class="cc-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+            <div><h3>Explicación de cualquier semana con Claude</h3><p>Para los temas de la Fase 2 en adelante, que no tienen lección escrita. Copia la petición y pégala en Claude Code: te lo explico con el método completo para hacerlo en papel.</p></div></div>
+          <div class="cl-row">
+            <label class="wk-sel" for="xpWeek">Semana<select id="xpWeek"></select></label>
+            <button class="btn btn-primary" id="xpGo" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Explícamelo</button>
+            <button class="btn btn-secondary" id="xpStop" type="button" hidden>Parar</button>
+          </div>
+          <p class="cl-status" id="xpStatus" aria-live="polite">Conectando con Claude…</p>
+          <div class="explain-out" id="xpOut" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICAR -->
+  <section class="panel" id="tab-practicar" role="tabpanel" hidden>
+    <div class="prac">
+      <aside class="card side" id="topicList" aria-label="Temas"></aside>
+      <div class="ex-col">
+        <div class="card ex-card" id="exCard">
+          <div class="ex-head"><div class="l" id="exHeadL"><span class="badge badge-accent" id="exTopic">Elige un tema</span></div><span class="r mono" id="exStats"></span></div>
+          <div class="ctrl-prog" id="ctrlBanner" hidden><div class="lbl"><span id="ctrlLbl"></span><span id="ctrlOk"></span></div><div class="bar"><span id="ctrlBar"></span></div></div>
+          <div id="exMain" class="ex-body">
+            <div class="stage"><div class="ex-q" id="exQ"></div></div>
+            <div class="paper" id="exPaper" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><b>Hazlo en papel.</b> Sigue el método paso a paso y escribe aquí solo el resultado.</span><button type="button" class="btn btn-secondary btn-sm" id="btnPaper">Ver el método</button></div>
+            <form id="exForm" autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
+              <div class="ans-row"><div id="exFields" style="display:contents"></div><button type="submit" class="btn btn-primary" id="btnCheck">Comprobar</button></div>
+              <div class="keypad" id="keypad" hidden>
+                <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="k-fn" data-k="del" aria-label="Borrar">⌫</button>
+                <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="−" aria-label="Menos">−</button>
+                <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="/" aria-label="Fracción">/</button>
+                <button type="button" data-k="0">0</button><button type="button" data-k="," aria-label="Coma decimal">,</button><button type="button" class="k-fn" data-k="tab" id="kpTab">Casilla ⇥</button><button type="button" class="k-ok" data-k="ok">OK</button>
+              </div>
+              <div class="ex-foot">
+                <div class="l">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnHelp" aria-expanded="false" aria-controls="exHelp"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Cómo se hace</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnSol"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Ver solución</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnNext">Siguiente<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                </div>
+                <p class="hint"><span class="kbd">Intro</span> comprueba y pasa al siguiente · fracciones como <span class="kbd">3/4</span> · negativos <span class="kbd">-5</span></p>
+              </div>
+            </form>
+            <div class="ex-help" id="exHelp" hidden></div>
+            <div class="fb" id="exFb" hidden aria-live="polite"></div>
+          </div>
+          <div class="result" id="ctrlResult" hidden></div>
+        </div>
+
+        <div class="card claude-card" id="claudeBox">
+          <div class="cc-head"><span class="cc-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+            <div><h3>Ejercicios de cualquier semana con Claude</h3><p>Para los temas que el generador no cubre (de la Fase 2 en adelante). Copia la petición y pégala en Claude Code: te pongo los ejercicios, te los corrijo y los guardo en tu historial.</p></div></div>
+          <div class="cl-row">
+            <label class="wk-sel" for="clWeek">Semana<select id="clWeek"></select></label>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:var(--muted)">Dificultad
+              <div class="dif" id="clDif" role="group" aria-label="Dificultad"><button type="button" data-dif="fácil" aria-pressed="false">Fácil</button><button type="button" data-dif="media" aria-pressed="true">Media</button><button type="button" data-dif="difícil" aria-pressed="false">Difícil</button></div>
+            </div>
+            <button class="btn btn-primary" id="clGo" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Crear 6 ejercicios</button>
+            <button class="btn btn-secondary" id="clStop" type="button" hidden>Parar</button>
+          </div>
+          <p class="cl-status" id="clStatus" aria-live="polite">Conectando con Claude…</p>
+          <ol class="cl-list" id="clList"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section class="panel" id="tab-historial" role="tabpanel" hidden>
+    <div class="section-h"><h2>Tu historial</h2><p>Sesiones con Claude Code y práctica de esta página</p></div>
+    <div class="h-tiles" id="hTiles"></div>
+    <div class="h-grid">
+      <div class="card h-card"><div><h3>Dónde fallas más</h3><p class="sub">Temas de peor a mejor porcentaje de aciertos</p></div><div class="blist" id="hTopics"></div></div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="card h-card"><div><h3>Tipos de error</h3><p class="sub">Por qué fallas, en los ejercicios corregidos por Claude</p></div><div class="blist" id="hErrors"></div></div>
+        <div class="card h-card"><div><h3>Evolución</h3><p class="sub">Porcentaje de aciertos de cada sesión con Claude</p></div><div class="chart-wrap" id="hChart"></div></div>
+      </div>
+    </div>
+    <div class="section-h"><h2>Sesiones</h2><p id="hCount"></p></div>
+    <div class="sess-list" id="hSessions"></div>
+  </section>
+
+  <!-- DIAGNÓSTICO -->
+  <section class="panel" id="tab-diagnostico" role="tabpanel" hidden>
+    <div class="section-h"><h2>Tu punto de partida</h2><p>Diagnóstico del 29 de noviembre de 2026</p></div>
+    <div class="card lvl-hero">
+      <div style="display:flex;flex-direction:column;gap:4px"><span class="kicker">Nivel de partida estimado</span><span class="big">1.º–2.º de ESO</span><span class="muted" style="font-size:13px">24 preguntas del diagnóstico del 29 de noviembre de 2026</span></div>
+      <div class="lvl-scale" aria-label="Escala de niveles">
+        <span class="here"><i></i>1.º–2.º ESO</span><span><i></i>3.º ESO</span><span><i></i>4.º ESO</span><span><i></i>1.º Bach</span><span class="goal"><i></i>2.º Bach</span>
+      </div>
+    </div>
+    <div class="diag">
+      <div class="card dcol g"><h3><span class="dt"></span>Ya lo tienes</h3><ul>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Sumar, restar y multiplicar con negativos</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Orden de las operaciones</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Sumar y multiplicar fracciones</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Porcentajes sencillos</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Sustituir x por un número</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Agrupar términos: <span class="m">3x + 2x − x = 4x</span></span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Quitar un paréntesis: <span class="m">2(x + 4) − 3x = −x + 8</span></span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Ecuaciones de un paso: <span class="m">x + 7 = 12</span></span></li>
+      </ul></div>
+      <div class="card dcol a"><h3><span class="dt"></span>A reforzar</h3><ul>
+        <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>Ecuaciones de dos pasos: <span class="m">3x − 5 = 10</span></span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>Multiplicar un paréntesis con resta: <span class="m">2(x − 1)</span></span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>Ecuaciones con fracciones: <span class="m">x/2 + 1 = 4</span></span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>Soltura: tú mismo dices que te falta práctica en casi todo lo verde</span></li>
+      </ul></div>
+      <div class="card dcol r"><h3><span class="dt"></span>Por aprender</h3><ul>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Dividir fracciones</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Potencias y sus propiedades</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Raíces</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Ordenar negativos y decimales</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Identidades notables</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Sistemas de ecuaciones</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Ecuaciones de segundo grado</span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Todo el bachillerato: trigonometría, logaritmos, complejos, derivadas, integrales y matrices</span></li>
+      </ul></div>
+    </div>
+    <div class="section-h"><h2>Dos errores tuyos que conviene vigilar</h2></div>
+    <div class="errs">
+      <div class="card err">
+        <div class="row no"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><span>2(x − 1) = 2x − 3</span></div>
+        <div class="row yes"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>2(x − 1) = 2x − 2</div>
+        <p>El 2 multiplica a cada término del paréntesis: 2 · x y 2 · 1.</p>
+      </div>
+      <div class="card err">
+        <div class="row no"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><span>(x + 3)² = x² + 3²</span></div>
+        <div class="row yes"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>(x + 3)² = x² + 6x + 9</div>
+        <p>(x + 3)² es (x + 3)(x + 3): cuatro productos, x², 3x, 3x y 9. Es el error más común de toda la ESO.</p>
+      </div>
+    </div>
+    <div class="callout"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span>A tu favor: ya viste estos temas una vez, hasta las integrales, y reaprender va más rápido que aprender desde cero. Y el grado superior te da acceso directo, así que todo el esfuerzo puede ir a las matemáticas.</span></div>
+  </section>
+
+  <!-- COPIA DEL PROGRESO -->
+  <section class="panel" id="tab-copia" role="tabpanel" hidden>
+    <div class="section-h"><h2>Tu progreso</h2><p>Se guarda en este dispositivo</p></div>
+    <div class="card claude-card">
+      <p style="font-size:14px">Las semanas hechas y tus aciertos se guardan en el navegador de este dispositivo, aunque cierres la app. Para pasarlos del ordenador al móvil (o al revés), copia tu código aquí y pégalo allí, en esta misma pantalla.</p>
+      <p class="muted" style="font-size:13px">Si borras los datos del navegador se pierde. Copia tu código de vez en cuando y guárdalo, por ejemplo, en una nota.</p>
+      <div class="cl-row"><button class="btn btn-primary" id="bkCopy" type="button">Copiar mi código</button></div>
+      <label for="bkIn" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:var(--muted)">Pegar un código de otro dispositivo<textarea id="bkIn" rows="3" spellcheck="false" autocomplete="off"></textarea></label>
+      <div class="cl-row"><button class="btn btn-secondary" id="bkLoad" type="button">Cargar código</button></div>
+      <p class="cl-status" id="bkMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- CARRERA -->
+  <section class="panel" id="tab-carrera" role="tabpanel" hidden>
+    <div class="section-h"><h2>Para qué sirve en la carrera</h2><p>Asignaturas de UNIR con matemáticas</p></div>
+    <div class="callout"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>Las matemáticas del grado empiezan el primer día: Álgebra Lineal y Fundamentos de Física son del primer cuatrimestre. Cada asignatura tiene un examen final obligatorio que vale el 60 % de la nota, y hay que aprobarlo para que cuente la evaluación continua.</span></div>
+    <div class="card tbl-wrap">
+      <table>
+        <thead><tr><th>Asignatura</th><th>Qué matemáticas usa</th><th>Lo preparas en</th></tr></thead>
+        <tbody>
+          <tr><td><b>Álgebra Lineal</b><span class="when">1.º curso · 1.er cuatrimestre</span></td><td>Números complejos, sistemas de ecuaciones, matrices y determinantes, espacios vectoriales, autovalores, cónicas y curvas</td><td><span class="badge badge-accent">Fases 3, 4 y 5</span></td></tr>
+          <tr><td><b>Fundamentos de Física</b><span class="when">1.º curso · 1.er cuatrimestre</span></td><td>Vectores, trigonometría, derivadas para los movimientos, electromagnetismo</td><td><span class="badge badge-accent">Fases 2, 3 y 5</span></td></tr>
+          <tr><td><b>Cálculo</b><span class="when">1.º curso · 2.º cuatrimestre</span></td><td>Límites, sucesiones y series, derivadas e integrales de una y de varias variables, software de cálculo</td><td><span class="badge badge-accent">Fases 3 y 4</span></td></tr>
+          <tr><td><b>Fundamentos de Estadística</b><span class="when">1.º curso · 2.º cuatrimestre</span></td><td>Probabilidad, distribuciones binomial, de Poisson y normal, intervalos de confianza y contrastes de hipótesis</td><td><span class="badge badge-accent">Fase 4</span></td></tr>
+          <tr><td><b>Ecuaciones Diferenciales y Optimización</b><span class="when">2.º curso · 1.er cuatrimestre</span></td><td>Ecuaciones diferenciales de primer orden, optimización y MATLAB. Necesita derivadas e integrales con soltura</td><td><span class="badge badge-accent">Fases 4 y 5</span></td></tr>
+          <tr><td><b>Introducción al Control Automático</b><span class="when">3.º curso</span></td><td>Transformada de Laplace, función de transferencia y números complejos. Laplace se aprende en la propia asignatura</td><td><span class="badge badge-accent">Fase 3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Fuentes, guías docentes de UNIR:
+      <a href="https://www.unir.net/ingenieria/grado-ingenieria-electronica-industrial-automatica/plan-de-estudios/" target="_blank" rel="noopener">Plan de estudios<svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      <a href="https://cms.unir.net/gine01_algebra_lineal" target="_blank" rel="noopener">Álgebra Lineal</a>
+      <a href="https://cms.unir.net/gine02_fundamentos_fisica" target="_blank" rel="noopener">Física</a>
+      <a href="https://cms.unir.net/gine06_calculo" target="_blank" rel="noopener">Cálculo</a>
+      <a href="https://cms.unir.net/gine08_fundamentos_estadistica" target="_blank" rel="noopener">Estadística</a>
+      <a href="https://cms.unir.net/gine12_ecuaciones_diferenciales_optimizacion" target="_blank" rel="noopener">Ecuaciones Diferenciales</a>
+      <a href="https://cms.unir.net/gine24_introduccion_control_automatico_procesos" target="_blank" rel="noopener">Control Automático</a>
+    </p>
+  </section>
+
+  <!-- RECURSOS -->
+  <section class="panel" id="tab-recursos" role="tabpanel" hidden>
+    <div class="section-h"><h2>Recursos</h2><p>Gratis y en español</p></div>
+    <div class="res" id="resList"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Iconos ---------- */
+const IC={
+  play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>'
+};
+const ic=(n,cls)=>'<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
+
+/* ---------- Fechas ---------- */
+const TOTAL=41;
+const START=new Date(2026,10,30);
+function weekStart(n){ return new Date(2026,10,30+(n-1)*7); }
+function fmtD(d){ return d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.',''); }
+const today=new Date();
+const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const diffDays=Math.round((t0-START)/864e5);
+const curWeek=diffDays<0?0:Math.floor(diffDays/7)+1;
+
+/* ---------- Datos del plan ---------- */
+const PHASES=[
+ {id:0,name:'Números',short:'Números',level:'1.º–2.º ESO',from:1,to:3,goal:'Operar sin dudar con negativos, fracciones, potencias y raíces.',control:'20 ejercicios mezclados de esta fase con al menos 17 bien (85 %).',uses:'en todo. Cada ejercicio de la carrera acaba en una cuenta con fracciones, potencias o signos.'},
+ {id:1,name:'Álgebra básica',short:'Álgebra',level:'2.º–3.º ESO',from:4,to:8,goal:'Resolver cualquier ecuación de primer y segundo grado y sistemas de dos ecuaciones.',control:'20 ejercicios mezclados de esta fase con al menos 17 bien (85 %).',uses:'para despejar fórmulas en Física y Electrónica (ley de Ohm, potencias, circuitos) y en toda el Álgebra Lineal.'},
+ {id:2,name:'4.º de ESO de ciencias',short:'4.º ESO',level:'4.º ESO',from:9,to:14,goal:'Tener todas las herramientas que el bachillerato da por sabidas.',control:'Un examen de 4.º de ESO de Matemáticas Académicas (o Matemáticas B) con un 7 o más. Puedes pedir ejercicios a Claude en Practicar.',uses:'para simplificar en Cálculo. Los logaritmos salen en Electrónica (decibelios) y en Control.'},
+ {id:3,name:'Matemáticas I',short:'Mates I',level:'1.º bachillerato',from:15,to:24,goal:'Dominar la trigonometría, los números complejos, los vectores, las funciones y las derivadas.',control:'Un examen final de Matemáticas I de 1.º de bachillerato con un 7 o más.',uses:'en el tema 1 de Álgebra Lineal (números complejos), en los circuitos de corriente alterna y en Física y Cálculo (derivadas).'},
+ {id:4,name:'Matemáticas II',short:'Mates II',level:'2.º bachillerato',from:25,to:36,goal:'Llegar al nivel que UNIR da por hecho el primer día.',control:'Un examen de selectividad (EBAU o PAU) de Matemáticas II con un 6 o más.',uses:'en Álgebra Lineal (matrices y sistemas), Cálculo y Ecuaciones Diferenciales (integrales) y Fundamentos de Estadística (probabilidad).'},
+ {id:5,name:'Puente a la carrera',short:'Puente',level:'Inicio del grado',from:37,to:41,goal:'Llegar con ventaja a Álgebra Lineal y a Física, que empiezan el primer día.',control:'Dos simulacros de selectividad de Matemáticas II aprobados y el cuaderno de errores repasado.',uses:'en el primer cuatrimestre de UNIR. MATLAB se usa en Cálculo y en Ecuaciones Diferenciales.'}
+];
+const WEEKS=[
+ {t:'Negativos y orden de las operaciones',items:['Sumar y restar con negativos (la recta numérica)','Multiplicar y dividir con signos','Orden de las operaciones y paréntesis'],gen:['neg','mul','jer'],q:'operaciones con numeros enteros jerarquia de operaciones'},
+ {t:'Fracciones',items:['Simplificar y mínimo común múltiplo','Sumar y restar fracciones','Multiplicar y dividir fracciones','Comparar fracciones, decimales y negativos'],gen:['fsum','fmul','fdiv','comp'],q:'operaciones con fracciones suma resta multiplicacion division'},
+ {t:'Potencias, raíces y porcentajes',items:['Propiedades de las potencias','Exponente 0 y exponente negativo','Raíces cuadradas exactas','Porcentajes, aumentos y descuentos'],gen:['pot','raiz','porc'],q:'propiedades de las potencias exponente negativo'},
+ {t:'Expresiones algebraicas',items:['Valor numérico','Monomios y polinomios: sumar, restar y multiplicar','Potencias de x'],gen:['sust','mono'],q:'monomios y polinomios operaciones',note:'Semana de Navidad: si no llegas a todo, haz 3 sesiones.'},
+ {t:'Identidades notables y factor común',items:['(a + b)², (a − b)² y (a + b)(a − b)','Sacar factor común'],gen:['idn'],q:'identidades notables'},
+ {t:'Ecuaciones de primer grado',items:['Con paréntesis','Con denominadores','Problemas que se resuelven con una ecuación'],gen:['ec1'],q:'ecuaciones de primer grado con parentesis y denominadores'},
+ {t:'Sistemas de dos ecuaciones',items:['Sustitución, igualación y reducción','Problemas con sistemas'],gen:['sis'],q:'sistemas de ecuaciones sustitucion igualacion reduccion'},
+ {t:'Ecuaciones de segundo grado',items:['Completas: la fórmula','Incompletas','Problemas'],gen:['ec2'],q:'ecuaciones de segundo grado completas e incompletas'},
+ {t:'Polinomios',items:['División de polinomios','Regla de Ruffini y teorema del resto','Factorizar polinomios'],gen:[],q:'regla de ruffini factorizar polinomios'},
+ {t:'Fracciones algebraicas',items:['Simplificar','Sumar y restar','Multiplicar y dividir'],gen:[],q:'fracciones algebraicas simplificar sumar restar'},
+ {t:'Radicales y más ecuaciones',items:['Propiedades de los radicales','Racionalizar','Ecuaciones bicuadradas, con radicales y con x en el denominador'],gen:[],q:'radicales racionalizar ecuaciones bicuadradas'},
+ {t:'Inecuaciones y logaritmos',items:['Inecuaciones de primer y segundo grado','Logaritmos: definición y propiedades'],gen:['log'],q:'logaritmos definicion propiedades'},
+ {t:'Trigonometría básica',items:['Grados y radianes','Seno, coseno y tangente en el triángulo rectángulo','Resolver triángulos rectángulos'],gen:[],q:'razones trigonometricas 4 eso triangulo rectangulo'},
+ {t:'Funciones',items:['Dominio, recorrido y lectura de gráficas','Rectas y parábolas','Funciones exponencial y logarítmica'],gen:[],q:'funciones lineales y cuadraticas 4 eso'},
+ {t:'Números reales y ecuaciones exponenciales',items:['Valor absoluto e intervalos','Ecuaciones exponenciales','Ecuaciones logarítmicas'],gen:[],q:'ecuaciones exponenciales y logaritmicas'},
+ {t:'Trigonometría I',items:['Circunferencia unidad','Razones de cualquier ángulo','Fórmulas de la suma y del ángulo doble'],gen:[],q:'razones trigonometricas de cualquier angulo circunferencia goniometrica'},
+ {t:'Trigonometría II',items:['Ecuaciones trigonométricas','Teoremas del seno y del coseno'],gen:[],q:'ecuaciones trigonometricas teorema del seno y del coseno',note:'Semana Santa (21–28 de marzo): puede ser una semana más ligera.'},
+ {t:'Números complejos',items:['Forma binómica y operaciones','Forma polar','Multiplicar, dividir y potencias en forma polar'],gen:[],q:'numeros complejos forma binomica y polar'},
+ {t:'Vectores y rectas en el plano',items:['Operaciones con vectores y producto escalar','Ecuaciones de la recta','Posiciones relativas, ángulos y distancias'],gen:[],q:'geometria analitica plano ecuaciones de la recta vectores'},
+ {t:'Cónicas',items:['Circunferencia y elipse','Hipérbola y parábola'],gen:[],q:'conicas circunferencia elipse hiperbola parabola'},
+ {t:'Funciones elementales',items:['Tipos de funciones y sus gráficas','Transformaciones de gráficas','Composición y función inversa'],gen:[],q:'funciones elementales 1 bachillerato composicion inversa'},
+ {t:'Límites y continuidad',items:['Límites e indeterminaciones','Continuidad','Asíntotas'],gen:[],q:'limites de funciones indeterminaciones asintotas'},
+ {t:'Derivadas',items:['Definición de derivada','Reglas de derivación','Regla de la cadena'],gen:[],q:'derivadas reglas de derivacion regla de la cadena'},
+ {t:'Aplicaciones de la derivada',items:['Recta tangente','Crecimiento y decrecimiento','Máximos y mínimos'],gen:[],q:'aplicaciones de la derivada maximos y minimos'},
+ {t:'Matrices',items:['Tipos de matrices y operaciones','Matriz inversa'],gen:[],q:'matrices operaciones matriz inversa'},
+ {t:'Determinantes y rango',items:['Determinantes 2×2 y 3×3 (regla de Sarrus)','Propiedades','Rango de una matriz'],gen:[],q:'determinantes sarrus rango de una matriz'},
+ {t:'Sistemas con matrices',items:['Método de Gauss','Teorema de Rouché-Frobenius','Regla de Cramer y sistemas con parámetro'],gen:[],q:'rouche frobenius discutir sistema con parametro'},
+ {t:'Vectores en el espacio',items:['Producto escalar','Producto vectorial','Producto mixto'],gen:[],q:'producto escalar vectorial y mixto'},
+ {t:'Rectas y planos en el espacio',items:['Ecuaciones de rectas y planos','Posiciones relativas','Ángulos y distancias'],gen:[],q:'rectas y planos en el espacio posiciones relativas'},
+ {t:'Límites y continuidad, nivel II',items:['Indeterminaciones y regla de L’Hôpital','Teoremas de Bolzano y de Rolle'],gen:[],q:'regla de l hopital teorema de bolzano'},
+ {t:'Derivadas y optimización',items:['Derivadas de todo tipo','Problemas de optimización'],gen:[],q:'problemas de optimizacion derivadas 2 bachillerato'},
+ {t:'Representación de funciones',items:['Estudio completo de una función','Dibujar la gráfica'],gen:[],q:'representacion grafica de funciones estudio completo'},
+ {t:'Integrales I',items:['Primitivas e integrales inmediatas','Cambio de variable'],gen:[],q:'integrales inmediatas cambio de variable'},
+ {t:'Integrales II',items:['Integración por partes','Integrales racionales'],gen:[],q:'integracion por partes integrales racionales'},
+ {t:'Integral definida',items:['Regla de Barrow','Área entre curvas'],gen:[],q:'integral definida regla de barrow area entre curvas'},
+ {t:'Probabilidad',items:['Probabilidad condicionada y teorema de Bayes','Distribución binomial','Distribución normal'],gen:[],q:'distribucion binomial y normal 2 bachillerato'},
+ {t:'Simulacros de selectividad',items:['Dos exámenes completos de Matemáticas II con el tiempo real','Repasar cada fallo'],gen:[],q:'examen ebau matematicas ii resuelto'},
+ {t:'Adelanto de Álgebra Lineal I',items:['Espacios vectoriales','Independencia lineal y bases'],gen:[],q:'espacios vectoriales independencia lineal base'},
+ {t:'Adelanto de Álgebra Lineal II',items:['Aplicaciones lineales','Autovalores y autovectores (introducción)'],gen:[],q:'autovalores y autovectores diagonalizacion'},
+ {t:'Física con matemáticas',items:['Vectores y movimientos con derivadas','Fuerzas y leyes de Newton','Repaso de la física de 1.º de bachillerato'],gen:[],q:'cinematica con derivadas fisica 1 bachillerato'},
+ {t:'MATLAB u Octave y repaso final',items:['Primeros pasos con MATLAB Onramp u Octave','Repaso del cuaderno de errores'],gen:[],q:'matlab desde cero tutorial español'}
+];
+WEEKS.forEach((w,i)=>{ w.n=i+1; });
+const RESOURCES=[
+ ['M','Libros gratis','Apuntes Marea Verde','Libros libres de ESO y bachillerato con ejercicios. Úsalos como libro de cada fase.','https://www.apuntesmareaverde.org.es'],
+ ['K','Vídeos y ejercicios','Khan Academy en español','Vídeos cortos y ejercicios que se corrigen solos, de la aritmética al cálculo.','https://es.khanacademy.org/math'],
+ ['A','Vídeos','Matemáticas profe Alex','Explica desde cero y despacio. Ideal para las fases 0 a 2.','https://www.youtube.com/results?search_query=matematicas+profe+alex'],
+ ['U','Vídeos','unicoos','Ejercicios resueltos de ESO y bachillerato. Bueno para las fases 3 y 4.','https://www.youtube.com/results?search_query=unicoos+matematicas+bachillerato'],
+ ['F','Ejercicios resueltos','Matesfacil','Ejercicios resueltos paso a paso, ordenados por tema.','https://www.matesfacil.com'],
+ ['V','Teoría y ejercicios','Vitutor','Teoría breve y ejercicios de ESO y bachillerato.','https://www.vitutor.com'],
+ ['G','Herramienta','GeoGebra','Dibuja funciones y comprueba resultados. Muy útil desde la Fase 2.','https://www.geogebra.org/calculator'],
+ ['E','Exámenes','Selectividad resuelta','Para el control de la Fase 4 y los simulacros de la Fase 5. Busca los de tu comunidad.','https://www.google.com/search?q=examenes+EBAU+matematicas+II+resueltos'],
+ ['O','Software','MATLAB Onramp','Curso gratuito de unas 2 horas. Cálculo y Ecuaciones Diferenciales usan MATLAB.','https://matlabacademy.mathworks.com']
+];
+function phaseOf(n){ return PHASES.find(p=>n>=p.from&&n<=p.to)||PHASES[0]; }
+function ytUrl(q){ return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q); }
+
+/* ---------- Utilidades matemáticas ---------- */
+const M='−';
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const RNZ=(a,b)=>{let v;do{v=R(a,b)}while(v===0);return v;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;};
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+function F(n,d){ if(d===undefined) d=1; if(d<0){n=-n;d=-d;} const g=gcd(n,d); return {n:n/g,d:d/g}; }
+function num(n){ return n<0 ? M+String(Math.abs(n)) : String(n); }
+function pn(n){ return n<0 ? '('+M+Math.abs(n)+')' : String(n); }
+function st(c){ return (c<0?' '+M+' ':' + ')+Math.abs(c); }
+function stv(c,v){ const a=Math.abs(c); return (c<0?' '+M+' ':' + ')+(a===1?'':a)+v; }
+function decStr(x){ const r=Math.round(x*100)/100; return (r<0?M:'')+String(Math.abs(r)).replace('.',','); }
+function frH(top,bot){ return '<span class="fr"><span>'+top+'</span><span>'+bot+'</span></span>'; }
+function fr(n,d){ const neg=(n<0)!==(d<0); n=Math.abs(n); d=Math.abs(d); if(d===1) return (neg?M:'')+n; return (neg&&n!==0?M:'')+frH(n,d); }
+function frF(f){ return fr(f.n,f.d); }
+function frTxt(f){ return f.d===1 ? num(f.n) : num(f.n)+'/'+f.d; }
+function rad(x){ return '√<span class="rad">'+x+'</span>'; }
+function sysH(a,b){ return '<span class="sys"><span>'+a+'</span><span>'+b+'</span></span>'; }
+function blank(){ return '<span class="blank">?</span>'; }
+function chk(s){ return '<br><span class="muted" style="font-family:var(--f-ui);font-size:13px">Comprobación: '+s+' ✓</span>'; }
+function lin(terms){ let s=''; for(const [c,v] of terms){ if(c===0) continue; const a=Math.abs(c); const body=v?((a===1?'':a)+v):String(a); if(s==='') s=(c<0?M:'')+body; else s+=' '+(c<0?M:'+')+' '+body; } return s||'0'; }
+function poly(coefs){ const deg=coefs.length-1; let s=''; coefs.forEach((c,i)=>{ const p=deg-i; if(c===0) return; const a=Math.abs(c); const body=p===0?String(a):((a===1?'':a)+'x'+(p>1?'<sup>'+p+'</sup>':'')); if(s==='') s=(c<0?M:'')+body; else s+=' '+(c<0?M:'+')+' '+body; }); return s||'0'; }
+
+/* ---------- Generadores ---------- */
+function genNeg(){
+  const a=RNZ(-15,15), b=RNZ(-15,15), op=pick(['+','−']);
+  const res= op==='+' ? a+b : a-b;
+  let tip;
+  if(op==='−'&&b<0) tip='Restar un negativo es sumar: '+num(a)+' − ('+M+(-b)+') = '+num(a)+' + '+(-b)+'.';
+  else if(op==='+'&&b<0) tip='Sumar un negativo es restar: '+num(a)+' + ('+M+(-b)+') = '+num(a)+' − '+(-b)+'.';
+  else tip='En la recta numérica: empiezas en '+num(a)+' y te mueves '+Math.abs(b)+' hacia la '+(op==='+'?'derecha':'izquierda')+'.';
+  return {q:num(a)+' '+op+' '+pn(b), fields:[{ans:F(res)}], sol:tip+'<br>Resultado: <b>'+num(res)+'</b>'};
+}
+function signTip(a,b){ return ((a<0)===(b<0)) ? 'Mismo signo: el resultado es positivo.' : 'Signos distintos: el resultado es negativo.'; }
+function genMul(){
+  const b=RNZ(-12,12);
+  if(Math.random()<.5){ const a=RNZ(-12,12), r=a*b; return {q:num(a)+' · '+pn(b), fields:[{ans:F(r)}], sol:signTip(a,b)+'<br>'+Math.abs(a)+' · '+Math.abs(b)+' = '+Math.abs(r)+' → <b>'+num(r)+'</b>'}; }
+  const k=RNZ(-12,12), a=b*k; return {q:num(a)+' : '+pn(b), fields:[{ans:F(k)}], sol:signTip(a,b)+'<br>'+Math.abs(a)+' : '+Math.abs(b)+' = '+Math.abs(k)+' → <b>'+num(k)+'</b>'};
+}
+function genJer(){
+  const v=R(1,3);
+  if(v===1){ const a=R(1,12),b=R(2,9),c=R(2,9),e=R(2,6),k=R(1,9),d=e*k,p=b*c,r=a+p-k;
+    return {q:a+' + '+b+' · '+c+' − '+d+' : '+e, fields:[{ans:F(r)}], sol:'Primero multiplicaciones y divisiones: '+b+' · '+c+' = '+p+' y '+d+' : '+e+' = '+k+'.<br>Después sumas y restas, de izquierda a derecha: '+a+' + '+p+' − '+k+' = <b>'+num(r)+'</b>'}; }
+  if(v===2){ const a=R(1,12),b=R(1,15),c=RNZ(-6,6),d=R(1,10),s=a-b,t=s*c,r=t+d;
+    return {q:'('+a+' − '+b+') · '+pn(c)+' + '+d, fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+a+' − '+b+' = '+num(s)+'.<br>Luego la multiplicación: '+pn(s)+' · '+pn(c)+' = '+num(t)+'.<br>Por último la suma: '+num(t)+' + '+d+' = <b>'+num(r)+'</b>'}; }
+  const a=R(5,30),b=R(2,5),c=R(1,6),d=R(1,6),s=c+d,t=b*s,r=a-t;
+  return {q:a+' − '+b+' · ('+c+' + '+d+')', fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+c+' + '+d+' = '+s+'.<br>Luego la multiplicación: '+b+' · '+s+' = '+t+'.<br>Por último la resta: '+a+' − '+t+' = <b>'+num(r)+'</b>'};
+}
+function genFsum(){
+  const b=R(2,9), d=R(2,9), a=R(1,9), c=R(1,9), op=pick(['+','−']);
+  const m=lcm(b,d), A=a*m/b, C=c*m/d, N=op==='+'?A+C:A-C, res=F(N,m);
+  let sol='m.c.m.('+b+', '+d+') = '+m+'. Pasa las dos fracciones a denominador '+m+':<br>'+fr(a,b)+' = '+fr(A,m)+' y '+fr(c,d)+' = '+fr(C,m)+'<br>'+fr(A,m)+' '+op+' '+fr(C,m)+' = '+fr(N,m);
+  if(res.d!==m) sol+=' = '+frF(res)+' (simplificada)';
+  sol+='<br>Resultado: <b>'+frF(res)+'</b>';
+  return {q:fr(a,b)+' '+op+' '+fr(c,d), fields:[{ans:res}], sol};
+}
+function genFmul(){
+  const a=RNZ(-9,9), b=R(2,9), c=R(1,9), d=R(2,9), N=a*c, D=b*d, res=F(N,D);
+  let sol='Numerador por numerador y denominador por denominador:<br>'+fr(a,b)+' · '+fr(c,d)+' = '+fr(N,D);
+  if(res.d!==D) sol+=' = '+frF(res)+' (simplificada)';
+  sol+='<br>Resultado: <b>'+frF(res)+'</b>';
+  return {q:fr(a,b)+' · '+fr(c,d), fields:[{ans:res}], sol};
+}
+function genFdiv(){
+  const a=R(1,9), b=R(2,9), c=R(1,9), d=R(2,9), N=a*d, D=b*c, res=F(N,D);
+  let sol='Dividir es multiplicar por la segunda fracción dada la vuelta:<br>'+fr(a,b)+' : '+fr(c,d)+' = '+fr(a,b)+' · '+fr(d,c)+' = '+fr(N,D);
+  if(res.d!==D || res.n!==N) sol+=' = '+frF(res)+' (simplificada)';
+  sol+='<br>Atajo: en cruz. '+a+' · '+d+' arriba y '+b+' · '+c+' abajo.<br>Resultado: <b>'+frF(res)+'</b>';
+  return {q:fr(a,b)+' : '+fr(c,d), fields:[{ans:res}], sol};
+}
+function randVal(){
+  const t=R(0,2);
+  if(t===0){ const n=R(-10,10); return {f:F(n),html:num(n),dec:n}; }
+  if(t===1){ const n=RNZ(-50,50); return {f:F(n,10),html:decStr(n/10),dec:n/10}; }
+  const q=pick([2,4,5]), p=RNZ(-2*q,2*q), f=F(p,q); return {f,html:frF(f),dec:p/q};
+}
+function genComp(){
+  let A,B; do{ A=randVal(); B=randVal(); }while(A.dec===B.dec);
+  const big=A.dec>B.dec?A:B;
+  let sol='';
+  if(A.f.d!==1||B.f.d!==1) sol+='Pásalos a decimal: '+A.html+' = '+decStr(A.dec)+' y '+B.html+' = '+decStr(B.dec)+'.<br>';
+  if(A.dec<0&&B.dec<0) sol+='Los dos son negativos: es mayor el que está más cerca del 0.<br>';
+  else if(A.dec<0||B.dec<0) sol+='Un negativo siempre es menor que un positivo o que el 0.<br>';
+  sol+='Mayor: <b>'+big.html+'</b>';
+  return {q:'¿Cuál es mayor, '+A.html+' o '+B.html+'?', text:true, fields:[{label:'El mayor es',ans:big.f}], sol};
+}
+function genPot(){
+  const v=R(1,5), a=R(2,7), m=R(2,6), n=R(2,5);
+  if(v===1) return {q:a+'<sup>'+m+'</sup> · '+a+'<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m+n)}], sol:'Misma base multiplicando: se suman los exponentes. '+m+' + '+n+' = <b>'+(m+n)+'</b>'};
+  if(v===2) return {q:a+'<sup>'+(m+n)+'</sup> : '+a+'<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m)}], sol:'Misma base dividiendo: se restan los exponentes. '+(m+n)+' − '+n+' = <b>'+m+'</b>'};
+  if(v===3) return {q:'('+a+'<sup>'+m+'</sup>)<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m*n)}], sol:'Potencia de una potencia: se multiplican los exponentes. '+m+' · '+n+' = <b>'+(m*n)+'</b>'};
+  if(v===4){ const e=pick([0,-1,-2]), b=R(2,5);
+    if(e===0) return {q:b+'<sup>0</sup>', fields:[{ans:F(1)}], sol:'Cualquier número distinto de 0 elevado a 0 vale <b>1</b>.'};
+    const D=Math.pow(b,-e);
+    return {q:b+'<sup>'+M+(-e)+'</sup>', fields:[{ans:F(1,D)}], sol:'Exponente negativo: se da la vuelta y el exponente pasa a positivo.<br>'+b+'<sup>'+M+(-e)+'</sup> = '+frH(1,b+(e===-2?'<sup>2</sup>':''))+' = <b>'+fr(1,D)+'</b>'}; }
+  const b=R(2,5), e=pick([2,3]), neg=Math.random()<.5;
+  const val= neg ? -Math.pow(b,e) : Math.pow(-b,e);
+  if(neg) return {q:M+b+'<sup>'+e+'</sup>', fields:[{ans:F(val)}], sol:'Sin paréntesis, la potencia solo afecta al '+b+'; el signo menos se queda fuera: '+M+'('+b+'<sup>'+e+'</sup>) = '+M+Math.pow(b,e)+'<br>Resultado: <b>'+num(val)+'</b>'};
+  return {q:'('+M+b+')<sup>'+e+'</sup>', fields:[{ans:F(val)}], sol:'Con paréntesis se multiplica el número con su signo '+e+' veces. '+(e===2?'Menos por menos da más.':'Tres negativos multiplicados dan negativo.')+'<br>Resultado: <b>'+num(val)+'</b>'};
+}
+function genRaiz(){
+  const v=R(1,3);
+  if(v===1){ const k=R(2,15); return {q:rad(k*k), fields:[{ans:F(k)}], sol:'Busca el número que multiplicado por sí mismo da '+(k*k)+': '+k+' · '+k+' = '+(k*k)+'.<br>Resultado: <b>'+k+'</b>'}; }
+  if(v===2){ const a=R(2,6), b=R(2,6); return {q:rad(a*a+' · '+b*b), fields:[{ans:F(a*b)}], sol:'La raíz de un producto es el producto de las raíces: '+rad(a*a)+' · '+rad(b*b)+' = '+a+' · '+b+' = <b>'+(a*b)+'</b>'}; }
+  let a=R(1,9), b=R(2,10); while(gcd(a,b)!==1){ a=R(1,9); b=R(2,10); }
+  return {q:rad(fr(a*a,b*b)), fields:[{ans:F(a,b)}], sol:'Raíz de arriba entre raíz de abajo: '+frH(rad(a*a),rad(b*b))+' = <b>'+fr(a,b)+'</b>'};
+}
+function genPorc(){
+  const v=R(1,3);
+  if(v===1){ const p=pick([5,10,15,20,25,30,40,50,75]), N=20*R(1,25), part=N*p/100;
+    return {q:'El '+p+' % de '+N, text:true, fields:[{ans:F(part)}], sol:p+' % significa '+fr(p,100)+'. Multiplica y divide: '+N+' · '+p+' : 100 = <b>'+part+'</b>'}; }
+  if(v===2){ const p=pick([10,15,20,25,30,40,50]), N=20*R(1,25), part=N*p/100;
+    return {q:'Algo cuesta '+N+' € y tiene un '+p+' % de descuento. ¿Cuánto pagas?', text:true, fields:[{label:'Euros',ans:F(N-part)}], sol:'Descuento: el '+p+' % de '+N+' = '+part+' €. Pagas '+N+' − '+part+' = <b>'+(N-part)+' €</b>.<br>Atajo: pagas el '+(100-p)+' %, o sea '+N+' · '+decStr((100-p)/100)+'.'}; }
+  const p=pick([2,3,4,5,10,15,20]), N=100*R(8,25), part=N*p/100;
+  return {q:'Un sueldo de '+N+' € sube un '+p+' %. ¿Cuál es el sueldo nuevo?', text:true, fields:[{label:'Euros',ans:F(N+part)}], sol:'Subida: el '+p+' % de '+N+' = '+part+' €. Sueldo nuevo: '+N+' + '+part+' = <b>'+(N+part)+' €</b>.<br>Atajo: '+N+' · '+decStr((100+p)/100)+'.'};
+}
+function genSust(){
+  const x=RNZ(-5,5);
+  if(Math.random()<.6){ const b=RNZ(-4,4), c=RNZ(-6,6), d=R(-9,9), r=b*x*x+c*x+d;
+    return {q:'Si x = '+num(x)+', ¿cuánto vale '+poly([b,c,d])+'?', text:true, fields:[{ans:F(r)}], sol:'Cambia cada x por '+pn(x)+', siempre con paréntesis si es negativo:<br>'+num(b)+' · '+pn(x)+'<sup>2</sup> = '+num(b)+' · '+(x*x)+' = '+num(b*x*x)+'<br>'+num(c)+' · '+pn(x)+' = '+num(c*x)+'<br>Suma todo: '+num(b*x*x)+st(c*x)+st(d)+' = <b>'+num(r)+'</b>'+(x<0?'<br>Ojo: '+pn(x)+'<sup>2</sup> = '+(x*x)+', positivo.':'')}; }
+  const a=RNZ(-5,5), c=RNZ(-6,6), r=a*(x+c);
+  return {q:'Si x = '+num(x)+', ¿cuánto vale '+num(a)+'('+lin([[1,'x'],[c,'']])+')?', text:true, fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+num(x)+st(c)+' = '+num(x+c)+'.<br>Luego multiplica: '+num(a)+' · '+pn(x+c)+' = <b>'+num(r)+'</b>'};
+}
+function genMono(){
+  const v=R(1,4);
+  if(v===1){ const a=R(2,7), b=R(2,7); return {q:'x<sup>'+a+'</sup> · x<sup>'+b+'</sup> = x<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(a+b)}], sol:'Misma base multiplicando: se suman los exponentes. '+a+' + '+b+' = <b>'+(a+b)+'</b>'}; }
+  if(v===2){ const a=R(2,6), b=R(2,6), c=R(1,a+b-1); return {q:frH('x<sup>'+a+'</sup> · x<sup>'+b+'</sup>','x<sup>'+c+'</sup>')+' = x<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(a+b-c)}], sol:'Arriba se suman: x<sup>'+(a+b)+'</sup>. Al dividir se restan: '+(a+b)+' − '+c+' = <b>'+(a+b-c)+'</b>'}; }
+  if(v===3){ const a=R(2,5), b=R(2,4); return {q:'(x<sup>'+a+'</sup>)<sup>'+b+'</sup> = x<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(a*b)}], sol:'Potencia de una potencia: se multiplican. '+a+' · '+b+' = <b>'+(a*b)+'</b>'}; }
+  const k1=RNZ(-6,6), k2=R(2,7), a=R(2,5), b=R(2,5);
+  return {q:'('+num(k1)+'x<sup>'+a+'</sup>) · ('+k2+'x<sup>'+b+'</sup>) = '+blank()+'x<sup>'+blank()+'</sup>', fields:[{label:'Número',ans:F(k1*k2)},{label:'Exponente',ans:F(a+b)}], sol:'Los números se multiplican: '+num(k1)+' · '+k2+' = '+num(k1*k2)+'. Las x suman exponentes: '+a+' + '+b+' = '+(a+b)+'.<br>Resultado: <b>'+num(k1*k2)+'x<sup>'+(a+b)+'</sup></b>'};
+}
+function genIdn(){
+  const v=R(1,4), a=R(1,9);
+  const warn='<br>Error típico: olvidar el término del medio.';
+  if(v===1) return {q:'(x + '+a+')<sup>2</sup> = x<sup>2</sup> + '+blank()+'x + '+blank(), fields:[{label:'Hueco 1',ans:F(2*a)},{label:'Hueco 2',ans:F(a*a)}], sol:'(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>, con a = x y b = '+a+':<br>x<sup>2</sup> + 2·x·'+a+' + '+a+'<sup>2</sup> = <b>x<sup>2</sup> + '+(2*a)+'x + '+(a*a)+'</b>'+warn};
+  if(v===2) return {q:'(x − '+a+')<sup>2</sup> = x<sup>2</sup> − '+blank()+'x + '+blank(), fields:[{label:'Hueco 1',ans:F(2*a)},{label:'Hueco 2',ans:F(a*a)}], sol:'(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>:<br>x<sup>2</sup> − 2·x·'+a+' + '+a+'<sup>2</sup> = <b>x<sup>2</sup> − '+(2*a)+'x + '+(a*a)+'</b><br>El último término siempre es positivo: '+pn(-a)+'<sup>2</sup> = '+(a*a)+'.'};
+  if(v===3) return {q:'(x + '+a+')(x − '+a+') = x<sup>2</sup> − '+blank(), fields:[{label:'Hueco',ans:F(a*a)}], sol:'Suma por diferencia = diferencia de cuadrados: (a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup><br>Resultado: <b>x<sup>2</sup> − '+(a*a)+'</b>. Los términos del medio se anulan: +'+a+'x − '+a+'x = 0.'};
+  const k=pick([2,3]);
+  return {q:'('+k+'x + '+a+')<sup>2</sup> = '+blank()+'x<sup>2</sup> + '+blank()+'x + '+blank(), fields:[{label:'Hueco 1',ans:F(k*k)},{label:'Hueco 2',ans:F(2*k*a)},{label:'Hueco 3',ans:F(a*a)}], sol:'(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>, con a = '+k+'x y b = '+a+':<br>('+k+'x)<sup>2</sup> + 2·'+k+'x·'+a+' + '+a+'<sup>2</sup> = <b>'+(k*k)+'x<sup>2</sup> + '+(2*k*a)+'x + '+(a*a)+'</b><br>Ojo: ('+k+'x)<sup>2</sup> = '+(k*k)+'x<sup>2</sup>, el '+k+' también se eleva.'};
+}
+function genEc1(){
+  const v=R(1,4), x0=R(-9,9), X=[{label:'x =',ans:F(x0)}];
+  if(v===1){ const a=pick([2,3,4,5,6,7,8,9,-2,-3,-4,-5]), b=RNZ(-15,15), c=a*x0+b, rhs=c-b;
+    return {q:lin([[a,'x'],[b,'']])+' = '+num(c), fields:X, sol:'El '+num(b)+' pasa al otro lado cambiando de signo: '+num(a)+'x = '+num(c)+st(-b)+' = '+num(rhs)+'<br>El '+num(a)+' está multiplicando, pasa dividiendo: x = '+num(rhs)+' : '+pn(a)+' = <b>'+num(x0)+'</b>'+chk(num(a)+' · '+pn(x0)+st(b)+' = '+num(c))}; }
+  if(v===2){ const a=R(2,5), b=RNZ(-6,6); let c; do{c=R(1,5);}while(c===a); const d=a*(x0+b)-c*x0, ab=a*b;
+    return {q:a+'('+lin([[1,'x'],[b,'']])+') = '+lin([[c,'x'],[d,'']]), fields:X, sol:'Quita el paréntesis: el '+a+' multiplica a los dos términos → '+lin([[a,'x'],[ab,'']])+' = '+lin([[c,'x'],[d,'']])+'<br>Las x a la izquierda y los números a la derecha, cambiando de signo lo que pasa: '+a+'x'+stv(-c,'x')+' = '+num(d)+st(-ab)+'<br>'+num(a-c)+'x = '+num(d-ab)+' → x = '+num(d-ab)+' : '+pn(a-c)+' = <b>'+num(x0)+'</b>'}; }
+  if(v===3){ const a=R(2,6), k=R(-6,6), b=RNZ(-9,9), x=a*k, c=k+b;
+    return {q:frH('x',a)+st(b)+' = '+num(c), fields:[{label:'x =',ans:F(x)}], sol:'Pasa el '+num(b)+' al otro lado: '+frH('x',a)+' = '+num(c)+st(-b)+' = '+num(k)+'<br>El '+a+' está dividiendo, pasa multiplicando: x = '+pn(k)+' · '+a+' = <b>'+num(x)+'</b>'}; }
+  const a=RNZ(-6,9); let c; do{c=RNZ(-6,6);}while(c===a); const b=R(-12,12), d=(a-c)*x0+b;
+  return {q:lin([[a,'x'],[b,'']])+' = '+lin([[c,'x'],[d,'']]), fields:X, sol:'Las x a un lado y los números al otro, cambiando de signo lo que pasa: '+lin([[a,'x']])+stv(-c,'x')+' = '+num(d)+st(-b)+'<br>'+num(a-c)+'x = '+num(d-b)+' → x = '+num(d-b)+' : '+pn(a-c)+' = <b>'+num(x0)+'</b>'};
+}
+function genSis(){
+  const x0=R(-6,6), y0=R(-6,6), X=[{label:'x =',ans:F(x0)},{label:'y =',ans:F(y0)}];
+  if(Math.random()<.4){ const s=x0+y0, d=x0-y0;
+    return {q:sysH('x + y = '+num(s),'x − y = '+num(d)), fields:X, sol:'Reducción: suma las dos ecuaciones y la y desaparece.<br>2x = '+num(s)+st(d)+' = '+num(2*x0)+' → x = <b>'+num(x0)+'</b><br>Sustituye en la primera: '+pn(x0)+' + y = '+num(s)+' → y = '+num(s)+st(-x0)+' = <b>'+num(y0)+'</b>'}; }
+  const b1=RNZ(-4,4), a2=RNZ(-4,4); let b2; do{b2=RNZ(-5,5);}while(b2-a2*b1===0);
+  const c1=x0+b1*y0, c2=a2*x0+b2*y0, K=b2-a2*b1, Rr=c2-a2*c1, xe=lin([[c1,''],[-b1,'y']]);
+  return {q:sysH(lin([[1,'x'],[b1,'y']])+' = '+num(c1), lin([[a2,'x'],[b2,'y']])+' = '+num(c2)), fields:X,
+    sol:'Sustitución. Despeja x de la primera: x = '+xe+'<br>Sustituye en la segunda: '+num(a2)+'·('+xe+')'+stv(b2,'y')+' = '+num(c2)+'<br>Quita el paréntesis y agrupa: '+num(K)+'y = '+num(Rr)+' → y = <b>'+num(y0)+'</b><br>Vuelve a x = '+xe+' con y = '+pn(y0)+': x = <b>'+num(x0)+'</b>'};
+}
+function genEc2(){
+  const v=R(1,4);
+  if(v===1){ const k=R(1,12), form=Math.random()<.5;
+    return {q:form?'x<sup>2</sup> = '+(k*k):'x<sup>2</sup> − '+(k*k)+' = 0', fields:[{label:'x₁ =',ans:F(k)},{label:'x₂ =',ans:F(-k)}], unordered:true,
+      sol:(form?'':'Pasa el '+(k*k)+' al otro lado: x<sup>2</sup> = '+(k*k)+'<br>')+'x = ±'+rad(k*k)+' = ±'+k+' → <b>x₁ = '+k+', x₂ = '+M+k+'</b><br>Hay dos soluciones porque ('+M+k+')<sup>2</sup> también da '+(k*k)+'.'}; }
+  if(v===2){ const a=R(1,4), r=RNZ(-6,6), b=-a*r, inner=lin([[a,'x'],[b,'']]);
+    return {q:poly([a,b,0])+' = 0', fields:[{label:'x₁ =',ans:F(0)},{label:'x₂ =',ans:F(r)}], unordered:true,
+      sol:'No hay número suelto: saca x factor común → x('+inner+') = 0<br>Un producto vale 0 si uno de los factores vale 0: x = 0, o bien '+inner+' = 0 → x = '+num(-b)+' : '+pn(a)+' = '+num(r)+'<br><b>x₁ = 0, x₂ = '+num(r)+'</b>'}; }
+  const r1=R(-7,7); let r2; do{r2=R(-7,7);}while(r2===r1);
+  const a=v===4?pick([2,3]):1, b=-a*(r1+r2), c=a*r1*r2, D=b*b-4*a*c, sq=Math.round(Math.sqrt(D)), fac=4*a*c;
+  return {q:poly([a,b,c])+' = 0', fields:[{label:'x₁ =',ans:F(r1)},{label:'x₂ =',ans:F(r2)}], unordered:true,
+    sol:'Fórmula: x = '+frH(M+'b ± '+rad('b<sup>2</sup> − 4ac'),'2a')+'<br>a = '+num(a)+', b = '+num(b)+', c = '+num(c)+'<br>b<sup>2</sup> − 4ac = '+pn(b)+'<sup>2</sup> − 4·'+pn(a)+'·'+pn(c)+' = '+(b*b)+(fac>=0?' − '+fac:' + '+(-fac))+' = '+D+' → '+rad(D)+' = '+sq+'<br>x = '+frH(num(-b)+' ± '+sq, 2*a)+' → <b>x₁ = '+num(Math.max(r1,r2))+', x₂ = '+num(Math.min(r1,r2))+'</b>'};
+}
+function genLog(){
+  const b=pick([2,3,5,10]), maxk=b===2?6:(b===3?4:3), k=R(-2,maxk);
+  const N=k>=0?F(Math.pow(b,k)):F(1,Math.pow(b,-k));
+  return {q:'log<sub>'+b+'</sub> '+(N.d===1?String(N.n):'('+frF(N)+')'), fields:[{ans:F(k)}], sol:'log<sub>'+b+'</sub> N = k significa '+b+'<sup>k</sup> = N.<br>Como '+b+'<sup>'+num(k)+'</sup> = '+frF(N)+', el resultado es <b>'+num(k)+'</b>.'+(k<0?'<br>Exponente negativo = fracción: '+b+'<sup>'+num(k)+'</sup> = '+frH(1,b+'<sup>'+(-k)+'</sup>')+'.':'')};
+}
+const TOPICS={
+ neg:{name:'Sumas y restas con negativos',fase:0,gen:genNeg},
+ mul:{name:'Multiplicar y dividir con signos',fase:0,gen:genMul},
+ jer:{name:'Orden de las operaciones',fase:0,gen:genJer},
+ fsum:{name:'Sumar y restar fracciones',fase:0,gen:genFsum},
+ fmul:{name:'Multiplicar fracciones',fase:0,gen:genFmul},
+ fdiv:{name:'Dividir fracciones',fase:0,gen:genFdiv},
+ comp:{name:'Comparar números',fase:0,gen:genComp},
+ pot:{name:'Potencias',fase:0,gen:genPot},
+ raiz:{name:'Raíces',fase:0,gen:genRaiz},
+ porc:{name:'Porcentajes',fase:0,gen:genPorc},
+ sust:{name:'Valor numérico',fase:1,gen:genSust},
+ mono:{name:'Monomios y potencias de x',fase:1,gen:genMono},
+ idn:{name:'Identidades notables',fase:1,gen:genIdn},
+ ec1:{name:'Ecuaciones de primer grado',fase:1,gen:genEc1},
+ sis:{name:'Sistemas de ecuaciones',fase:1,gen:genSis},
+ ec2:{name:'Ecuaciones de segundo grado',fase:1,gen:genEc2},
+ log:{name:'Logaritmos',fase:2,gen:genLog}
+};
+function topicsForFase(f){ return Object.keys(TOPICS).filter(k=>TOPICS[k].fase===f); }
+
+/* ---------- Lecciones (explicaciones de cada tema) ---------- */
+// Temas con procedimiento: se hacen en papel y se escribe solo el resultado.
+const PAPER={jer:1,fsum:1,fmul:1,fdiv:1,porc:1,sust:1,idn:1,ec1:1,sis:1,ec2:1};
+const mm=s=>'<span class="m">'+s+'</span>';
+const LESSONS={
+ neg:{idea:'Piensa en una recta numérica: sumar es avanzar hacia la derecha y restar es ir hacia la izquierda. Los negativos están a la izquierda del 0, como las deudas.',
+  pasos:['Junta los signos que van pegados: '+mm('+ (−)')+' se convierte en '+mm('−')+' y '+mm('− (−)')+' en '+mm('+')+'.','Si los dos números tienen el <b>mismo signo</b>, súmalos y deja ese signo.','Si tienen <b>signos distintos</b>, resta el pequeño al grande y pon el signo del más grande.'],
+  ej:{q:'−8 + 5',pasos:['Signos distintos: 8 − 5 = 3','Gana el 8, que es negativo → <b>−3</b>']},
+  mal:'−3 − 7 = 4',bien:'−3 − 7 = −10',por:'Los dos son negativos: es como deber 3 € y luego deber 7 € más. Debes 10 €.'},
+ mul:{idea:'Haz primero la cuenta sin signos y decide el signo al final.',
+  pasos:['Multiplica o divide los números como si no tuvieran signo.','Mismo signo → resultado <b>positivo</b>. Signos distintos → resultado <b>negativo</b>.','Con más de dos números, cuenta los negativos: si hay un número par, positivo; si es impar, negativo.'],
+  ej:{q:'(−20) : (−5)',pasos:['20 : 5 = 4','Dos negativos, mismo signo → <b>4</b>']},
+  mal:'(−7) · (−3) = −21',bien:'(−7) · (−3) = 21',por:'Menos por menos da más.'},
+ jer:{idea:'Una cuenta larga se resuelve por capas, siempre en el mismo orden. Escribe una línea nueva por cada capa.',
+  pasos:['Paréntesis, de dentro hacia fuera.','Potencias y raíces.','Multiplicaciones y divisiones, de izquierda a derecha.','Sumas y restas, de izquierda a derecha.','Copia en cada línea lo que todavía no has calculado.'],
+  ej:{q:'(4 − 9) · 3 + 10',pasos:['Paréntesis: 4 − 9 = −5 → (−5) · 3 + 10','Multiplicación: (−5) · 3 = −15 → −15 + 10','Suma: −15 + 10 = <b>−5</b>']},
+  mal:'5 + 2 · 3 = 21',bien:'5 + 2 · 3 = 11',por:'La multiplicación va antes que la suma: 2 · 3 = 6 y después 5 + 6.'},
+ fsum:{idea:'Solo se pueden sumar o restar fracciones que tengan el mismo denominador (el número de abajo).',
+  pasos:['Calcula el mínimo común múltiplo (m.c.m.) de los denominadores: el número más pequeño que está en la tabla de multiplicar de los dos.','Pasa cada fracción a ese denominador: divide el m.c.m. entre su denominador y multiplica el numerador por lo que salga.','Suma o resta los numeradores y deja el denominador igual.','Simplifica: divide arriba y abajo por el mismo número mientras puedas.'],
+  ej:{q:fr(5,6)+' − '+fr(1,4),pasos:['m.c.m.(6, 4) = 12','12 : 6 = 2 → '+fr(5,6)+' = '+fr(10,12)+' &nbsp; · &nbsp; 12 : 4 = 3 → '+fr(1,4)+' = '+fr(3,12),fr(10,12)+' − '+fr(3,12)+' = <b>'+fr(7,12)+'</b> (no se puede simplificar)']},
+  mal:'1/2 + 1/3 = 2/5',bien:'1/2 + 1/3 = 5/6',por:'Los denominadores nunca se suman.'},
+ fmul:{idea:'Es la operación más fácil con fracciones: en recto, arriba con arriba y abajo con abajo.',
+  pasos:['Multiplica los numeradores.','Multiplica los denominadores.','Simplifica: divide arriba y abajo por el mismo número.','Truco: si antes de multiplicar un número de arriba y uno de abajo tienen divisor común, simplifícalos ya.'],
+  ej:{q:fr(3,4)+' · '+fr(2,9),pasos:['3 · 2 = 6 y 4 · 9 = 36 → '+fr(6,36),'Divide arriba y abajo entre 6 → <b>'+fr(1,6)+'</b>']},
+  mal:'2 · 3/5 = 6/10',bien:'2 · 3/5 = 6/5',por:'Un número entero es una fracción con un 1 abajo: 2/1 · 3/5 = 6/5.'},
+ fdiv:{idea:'Dividir entre una fracción es multiplicar por esa fracción dada la vuelta.',
+  pasos:['Deja la primera fracción igual.','Da la vuelta a la segunda: el de abajo sube y el de arriba baja.','Multiplica en recto y simplifica.','Atajo: en cruz. Arriba, el primero por el último; abajo, los dos del medio.'],
+  ej:{q:fr(2,3)+' : '+fr(4,5),pasos:[fr(2,3)+' · '+fr(5,4)+' = '+fr(10,12),'Divide arriba y abajo entre 2 → <b>'+fr(5,6)+'</b>']},
+  mal:'2/3 : 4/5 = 3/2 · 4/5',bien:'2/3 : 4/5 = 2/3 · 5/4',por:'Solo se da la vuelta a la segunda fracción.'},
+ comp:{idea:'En la recta numérica, el número que está más a la derecha es el mayor.',
+  pasos:['Pasa todo a decimal: una fracción es dividir el de arriba entre el de abajo.','Cualquier positivo es mayor que cualquier negativo y que el 0.','Entre dos negativos, es mayor el que está más cerca del 0.'],
+  ej:{q:M+fr(1,2)+' &nbsp;o&nbsp; −0,25',pasos:[M+fr(1,2)+' = −0,5','−0,25 está más cerca del 0 → el mayor es <b>−0,25</b>']},
+  mal:'−5 > −2',bien:'−2 > −5',por:'Deber 2 € es mejor que deber 5 €.'},
+ pot:{idea:'Una potencia es una multiplicación repetida: 2<sup>3</sup> = 2 · 2 · 2 = 8.',
+  pasos:['Misma base multiplicando: se suman los exponentes. '+mm('a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>'),'Misma base dividiendo: se restan. '+mm('a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup>'),'Potencia de una potencia: se multiplican. '+mm('(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup>'),'Cualquier número elevado a 0 vale 1. Exponente negativo: se da la vuelta, '+mm('a<sup>−n</sup> = '+frH(1,'a<sup>n</sup>'))+'.','Ojo con el signo: '+mm('(−2)<sup>2</sup> = 4')+', pero '+mm('−2<sup>2</sup> = −4')+'.'],
+  ej:{q:'2<sup>3</sup> · 2<sup>4</sup>',pasos:['Misma base: 3 + 4 = 7 → 2<sup>7</sup>','2<sup>7</sup> = <b>128</b>']},
+  mal:'2³ = 6',bien:'2³ = 8',por:'No es 2 · 3: es 2 · 2 · 2.'},
+ raiz:{idea:'La raíz cuadrada es lo contrario de elevar al cuadrado: √49 = 7 porque 7 · 7 = 49.',
+  pasos:['Busca qué número multiplicado por sí mismo da el de dentro.','Raíz de un producto = producto de raíces: '+mm(rad('a · b')+' = '+rad('a')+' · '+rad('b'))+'.','Raíz de una fracción = raíz de arriba entre raíz de abajo.','Apréndete los cuadrados del 1 al 15: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.'],
+  ej:{q:rad('9 · 16'),pasos:[rad('9')+' · '+rad('16')+' = 3 · 4','= <b>12</b>']},
+  mal:'√(9 + 16) = 3 + 4',bien:'√(9 + 16) = √25 = 5',por:'Con una suma dentro no se puede separar la raíz.'},
+ porc:{idea:'«Por ciento» significa «de cada 100»: 20 % = '+fr(20,100)+' = 0,20.',
+  pasos:['El p % de N: multiplica N por p y divide entre 100.','Descuento del p %: pagas el (100 − p) %. Un 25 % de descuento es pagar el 75 %, o sea, multiplicar por 0,75.','Subida del p %: multiplica por 1 + p/100. Subir un 15 % es multiplicar por 1,15.'],
+  ej:{q:'80 € con un 25 % de descuento',pasos:['Pagas el 100 − 25 = 75 %','80 · 75 : 100 = 6000 : 100','= <b>60 €</b>']},
+  mal:'+10 % y luego −10 % = igual',bien:'100 → 110 → 99',por:'El segundo 10 % se calcula sobre 110, no sobre 100.'},
+ sust:{idea:'Calcular el valor numérico es cambiar cada x por su número y hacer la cuenta.',
+  pasos:['Copia la expresión cambiando cada x por el número, siempre entre paréntesis.','Calcula primero las potencias.','Luego las multiplicaciones.','Por último suma y resta.'],
+  ej:{q:'3x<sup>2</sup> − x + 1 &nbsp;con x = −2',pasos:['3 · (−2)<sup>2</sup> − (−2) + 1','Potencia: (−2)<sup>2</sup> = 4 → 3 · 4 − (−2) + 1','12 + 2 + 1 = <b>15</b>']},
+  mal:'x = −3 → x² = −9',bien:'(−3)² = 9',por:'Sin paréntesis estarías elevando solo el 3.'},
+ mono:{idea:'Un monomio es un número por una letra con exponente, como 5x<sup>3</sup>. Solo se suman los que tienen exactamente la misma letra y el mismo exponente.',
+  pasos:['Sumar y restar: solo términos semejantes. 3x + 2x = 5x, pero 3x + 2x<sup>2</sup> no se puede juntar.','Multiplicar: números con números, y las x suman exponentes: '+mm('3x<sup>2</sup> · 4x<sup>3</sup> = 12x<sup>5</sup>')+'.','Dividir: números entre números, y las x restan exponentes.'],
+  ej:{q:'2(x + 4) − 3x',pasos:['Quita el paréntesis: 2x + 8 − 3x','Junta las x: 2x − 3x = −x','= <b>−x + 8</b>']},
+  mal:'x² · x³ = x⁶',bien:'x² · x³ = x⁵',por:'Al multiplicar se suman los exponentes, no se multiplican.'},
+ idn:{idea:'Tres fórmulas que salen constantemente. Apréndelas de memoria y te ahorrarás muchas cuentas.',
+  pasos:[mm('(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>'),mm('(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>'),mm('(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>'),'En papel: escribe quién es a y quién es b, y sustituye en la fórmula término a término.'],
+  ej:{q:'(2x − 5)<sup>2</sup>',pasos:['a = 2x y b = 5 → fórmula (a − b)<sup>2</sup>','(2x)<sup>2</sup> − 2 · 2x · 5 + 5<sup>2</sup>','= <b>4x<sup>2</sup> − 20x + 25</b>']},
+  mal:'(x + 3)² = x² + 9',bien:'(x + 3)² = x² + 6x + 9',por:'Falta el doble producto: 2 · x · 3 = 6x.'},
+ ec1:{idea:'Una ecuación es una balanza: lo que haces en un lado lo haces en el otro. El objetivo es dejar la x sola.',
+  pasos:['Quita los paréntesis multiplicando a todo lo de dentro.','Si hay denominadores, multiplica todos los términos por su m.c.m. para quitarlos.','Pasa las x a un lado y los números al otro: lo que suma pasa restando y lo que resta pasa sumando.','Junta términos y lo que multiplica a la x pasa dividiendo.','Comprueba: sustituye tu resultado en la ecuación original.'],
+  ej:{q:'2(x − 1) = x + 4',pasos:['Paréntesis: 2x − 2 = x + 4','x a la izquierda, números a la derecha: 2x − x = 4 + 2','x = <b>6</b> &nbsp;(comprueba: 2 · 5 = 10 y 6 + 4 = 10 ✓)']},
+  mal:'2(x − 1) = 2x − 1',bien:'2(x − 1) = 2x − 2',por:'El 2 multiplica también al 1.'},
+ sis:{idea:'Dos ecuaciones con dos incógnitas: buscas los valores de x e y que cumplen las dos a la vez.',
+  pasos:['Reducción: si una letra tiene números opuestos en las dos ecuaciones (como +y y −y), súmalas y esa letra desaparece.','Si no los tiene, multiplica una ecuación por un número para conseguirlo.','Resuelve la ecuación de una sola letra que queda.','Sustituye ese valor en una de las ecuaciones para sacar la otra letra.','Sustitución: despeja una letra en una ecuación y métela en la otra.'],
+  ej:{q:sysH('x + 2y = 7','3x − 2y = 5'),pasos:['+2y y −2y son opuestos: suma las ecuaciones → 4x = 12','x = 12 : 4 = 3','3 + 2y = 7 → 2y = 4 → y = 2 &nbsp;→&nbsp; <b>x = 3, y = 2</b>']},
+  mal:'Sustituir en la misma ecuación',bien:'Sustituir en la otra ecuación',por:'Si sustituyes en la ecuación de la que despejaste, llegas a 0 = 0 y no sacas nada.'},
+ ec2:{idea:'Son las ecuaciones con x<sup>2</sup>. Normalmente tienen dos soluciones.',
+  pasos:['Pásalo todo a un lado hasta tener ax<sup>2</sup> + bx + c = 0 y apunta a, b y c con su signo.','Si falta el número suelto (c = 0): saca factor común x. Una solución es x = 0.','Si falta la x sola (b = 0): despeja x<sup>2</sup> y haz la raíz con ±.','Si está completa, usa la fórmula: '+mm('x = '+frH('−b ± '+rad('b<sup>2</sup> − 4ac'),'2a'))+'.','Calcula primero lo de dentro de la raíz. Si sale negativo, no tiene solución.'],
+  ej:{q:'x<sup>2</sup> − 5x + 6 = 0',pasos:['a = 1, b = −5, c = 6','b<sup>2</sup> − 4ac = 25 − 24 = 1 → '+rad('1')+' = 1','x = '+frH('5 ± 1','2')+' → <b>x = 3 y x = 2</b>']},
+  mal:'x² = 25 → x = 5',bien:'x² = 25 → x = 5 y x = −5',por:'(−5)² también da 25.'},
+ log:{idea:'El logaritmo responde a una pregunta: ¿a qué número hay que elevar la base para obtener N?',
+  pasos:[mm('log<sub>b</sub> N = k')+' significa '+mm('b<sup>k</sup> = N')+'.','Escribe N como potencia de la base.','El exponente es la respuesta.','Siempre: log<sub>b</sub> 1 = 0 y log<sub>b</sub> b = 1.'],
+  ej:{q:'log<sub>2</sub> 8',pasos:['8 = 2 · 2 · 2 = 2<sup>3</sup>','→ <b>3</b>']},
+  mal:'log₂ 8 = 4',bien:'log₂ 8 = 3',por:'No se divide 8 entre 2: se busca el exponente.'}
+};
+
+/* ---------- Respuestas ---------- */
+function parseQ(s){
+  if(s==null) return null;
+  s=String(s).trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(',', '.');
+  if(s==='') return null;
+  let m=s.match(/^([+-]?\d+)\/([+-]?\d+)$/);
+  if(m){ const d=parseInt(m[2],10); if(d===0) return null; return {n:parseInt(m[1],10),d:d,raw:true}; }
+  m=s.match(/^([+-]?)(\d*)(?:\.(\d*))?$/);
+  if(m&&((m[2]||'')+(m[3]||'')).length){ const dec=m[3]||''; const n=parseInt((m[2]||'0')+dec,10)*(m[1]==='-'?-1:1); return {n:n,d:Math.pow(10,dec.length),raw:false}; }
+  return null;
+}
+const eqQ=(a,b)=>a.n*b.d===b.n*a.d;
+function multisetEq(vals,ans){ const rest=ans.slice(); for(const v of vals){ const i=rest.findIndex(a=>eqQ(v,a)); if(i<0) return false; rest.splice(i,1); } return rest.length===0; }
+
+/* ---------- Estado ---------- */
+const KEY='mates0a100-v1';
+let S={done:{},stats:{},best:{},last:null};
+try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&typeof o==='object'){ S.done=o.done||{}; S.stats=o.stats||{}; S.best=o.best||{}; S.last=o.last||null; } } }catch(e){}
+if(!Object.keys(S.stats).length&&!Object.keys(S.done).length){ S.stats={mul:{n:41,ok:32},neg:{n:5,ok:5}}; S.last=S.last||'mul'; }
+let remoteRef=null, writing=false, again=false, wTimer=null;
+const $=id=>document.getElementById(id);
+function setSave(mode){ const on=mode==='cuenta'; $('save').classList.toggle('on',on); $('saveStatus').textContent = on ? 'Guardado en tu cuenta' : 'Guardado en este dispositivo'; }
+function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} if(remoteRef){ clearTimeout(wTimer); wTimer=setTimeout(flush,1200); } }
+async function flush(){
+  if(!remoteRef) return;
+  if(writing){ again=true; return; }
+  writing=true;
+  try{ await remoteRef.set(JSON.parse(JSON.stringify(S))); setSave('cuenta'); }
+  catch(e){ setSave('local'); const c=e&&e.code; if(c==='invalid_argument'||c==='revoked'||c==='not_granted'||c==='capability_disabled') remoteRef=null; }
+  writing=false;
+  if(again){ again=false; flush(); }
+}
+function hasData(){ return Object.keys(S.done).length||Object.keys(S.stats).length||Object.keys(S.best).length; }
+function mergeIn(o){
+  let localExtra=false;
+  const d=(o&&o.done)||{}, st=(o&&o.stats)||{}, be=(o&&o.best)||{};
+  for(const k in S.done) if(S.done[k]&&!d[k]) localExtra=true;
+  for(const k in S.stats){ const b=st[k]; if(!b||(S.stats[k].n>(+b.n||0))) localExtra=true; }
+  for(const k in S.best){ if((S.best[k]||0)>(+be[k]||0)) localExtra=true; }
+  for(const k in d) if(d[k]) S.done[k]=true;
+  for(const k in st){ const a=S.stats[k], b=st[k]; if(b&&(!a||(+b.n||0)>a.n)) S.stats[k]={n:+b.n||0,ok:+b.ok||0}; }
+  for(const k in be) S.best[k]=Math.max(S.best[k]||0,+be[k]||0);
+  if(!S.last&&o&&o.last) S.last=o.last;
+  return localExtra;
+}
+async function initRemote(){ try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){} setSave('local'); }
+
+/* ---------- Render: inicio y ruta ---------- */
+function doneCount(){ let n=0; for(let i=1;i<=TOTAL;i++) if(S.done['w'+i]) n++; return n; }
+function phaseDone(p){ let d=0; for(let i=p.from;i<=p.to;i++) if(S.done['w'+i]) d++; return d; }
+function curPhaseId(){ return curWeek===0?0:(curWeek>TOTAL?5:phaseOf(curWeek).id); }
+function weekActions(w,big){
+  const g=w.gen||[];
+  const learn=g.length?'data-learn="'+g[0]+'"':'data-explain="'+w.n+'"';
+  let h='';
+  if(big){
+    h+='<button class="btn btn-primary" type="button" '+learn+'>'+ic('bulb')+(g.length?'Ver la explicación':'Explicación con Claude')+'</button>';
+    if(g.length) h+='<button class="btn btn-secondary" type="button" data-practice="'+g[0]+'">'+ic('pen')+'Practicar</button>';
+    else h+='<button class="btn btn-secondary" type="button" data-claude="'+w.n+'">'+ic('spark')+'Ejercicios con Claude</button>';
+    h+='<a class="btn btn-ghost" href="'+ytUrl(w.q)+'" target="_blank" rel="noopener">'+ic('play')+'Vídeos</a>';
+    return h;
+  }
+  h+='<button class="btn btn-sm btn-secondary" type="button" '+learn+'>'+ic('bulb')+'Teoría</button>';
+  g.forEach(t=>{ h+='<button class="btn btn-sm btn-secondary" type="button" data-practice="'+t+'">'+ic('pen')+TOPICS[t].name+'</button>'; });
+  h+='<a class="btn btn-sm btn-ghost" href="'+ytUrl(w.q)+'" target="_blank" rel="noopener">'+ic('play')+'Vídeos</a>';
+  h+='<button class="btn btn-sm btn-ghost" type="button" data-claude="'+w.n+'">'+ic('spark')+'Ejercicios con Claude</button>';
+  return h;
+}
+function renderNow(){
+  const box=$('now');
+  if(curWeek>TOTAL){ box.innerHTML='<div class="today-top"><span class="badge badge-green">'+ic('award')+'Plan terminado</span></div><h1>Has llegado al final del plan</h1><p class="muted">Toca empezar la carrera. Repasa el cuaderno de errores la semana antes de que empiece Álgebra Lineal.</p>'; return; }
+  const n=Math.max(1,curWeek), w=WEEKS[n-1], p=phaseOf(n), ws=weekStart(n), we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+6);
+  const lead = curWeek===0 ? (diffDays===-1?'Empiezas mañana':'Empiezas el 30 de noviembre') : 'Esta semana';
+  box.innerHTML=
+    '<div class="today-top"><span class="badge badge-accent">'+ic('cal')+lead+' · semana '+n+' de '+TOTAL+'</span><span class="badge">Fase '+p.id+' · '+p.name+'</span><span class="muted mono" style="font-size:12px">'+fmtD(ws)+' – '+fmtD(we)+'</span></div>'+
+    '<h1>'+w.t+'</h1>'+
+    '<ul class="tlist">'+w.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+
+    (w.note?'<p class="note">'+ic('alert')+w.note+'</p>':'')+
+    '<div class="today-actions">'+weekActions(w,true)+'</div>'+
+    '<label class="done-row"><input type="checkbox" class="cb" id="now-w'+n+'" data-week="'+n+'">Marcar la semana '+n+' como hecha</label>';
+}
+function renderStepper(){
+  const cp=curPhaseId();
+  $('stepper').innerHTML=PHASES.map(p=>{ const tot=p.to-p.from+1, d=phaseDone(p);
+    return '<button class="step'+(p.id===cp?' cur':'')+'" type="button" data-phase="'+p.id+'"><span class="s-top"><b>Fase '+p.id+'</b><span class="mono">'+d+'/'+tot+'</span></span><span class="s-name">'+p.short+'</span><span class="s-bar"><span style="width:'+(d/tot*100)+'%"></span></span></button>'; }).join('');
+}
+function renderStats(){
+  const n=doneCount(), pct=Math.round(n/TOTAL*100), C=326.73;
+  $('ringVal').setAttribute('stroke-dashoffset',String(C*(1-n/TOTAL)));
+  $('ringPct').textContent=pct+'%';
+  $('barTxt').textContent=n+' / '+TOTAL;
+  const p=PHASES[curPhaseId()]; $('phaseTxt').textContent='Ahora: Fase '+p.id+' · '+p.name;
+  let tn=0,tok=0; for(const k in S.stats){ tn+=S.stats[k].n||0; tok+=S.stats[k].ok||0; }
+  $('stN').textContent=String(tn);
+  $('stPct').textContent=tn?Math.round(tok/tn*100)+'%':'—';
+  let cp=0; ['f0','f1'].forEach(k=>{ if((S.best[k]||0)>=17) cp++; }); $('stCtrl').textContent=cp+'/2';
+}
+function renderPhases(){
+  const cp=curPhaseId();
+  let h='';
+  PHASES.forEach(p=>{
+    const s=weekStart(p.from), e=weekStart(p.to), ee=new Date(e.getFullYear(),e.getMonth(),e.getDate()+6), tot=p.to-p.from+1;
+    let rows='';
+    for(let n=p.from;n<=p.to;n++){
+      const w=WEEKS[n-1], isCur=n===curWeek;
+      rows+='<li class="week'+(isCur?' current':'')+'"><input type="checkbox" class="cb" id="w-'+n+'" data-week="'+n+'" aria-label="Semana '+n+' hecha">'+
+        '<div class="wk-body"><div class="wk-head"><span class="wk-date">S'+n+' · '+fmtD(weekStart(n))+'</span><h4>'+w.t+'</h4>'+(isCur?'<span class="badge badge-accent">Ahora</span>':'')+'</div>'+
+        '<p class="wk-items">'+w.items.join(' · ')+'</p>'+
+        (w.note?'<p class="note">'+ic('alert')+w.note+'</p>':'')+
+        '<div class="wk-actions">'+weekActions(w,false)+'</div></div></li>';
+    }
+    let ctrl='<div class="ctrl"><p class="ctrl-txt">'+ic('award')+'<span><b>Control de fase.</b> '+p.control+'</span></p>';
+    if(p.id<=1){ const b=S.best['f'+p.id]; ctrl+='<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+(b?'<span class="badge '+(b>=17?'badge-green':'badge-red')+'">Mejor: '+b+'/20</span>':'')+'<button class="btn btn-primary btn-sm" type="button" data-control="'+p.id+'">Hacer el control</button></span>'; }
+    ctrl+='</div>';
+    h+='<details class="card phase'+(p.id===cp?' cur':'')+'" id="ph-'+p.id+'"'+(p.id===cp?' open':'')+'><summary><span class="ph-num">'+p.id+'</span>'+
+      '<span class="ph-txt"><h3>'+p.name+' <span class="badge">'+p.level+'</span></h3><p>Semanas '+p.from+'–'+p.to+' · '+fmtD(s)+' – '+fmtD(ee)+'</p></span>'+
+      '<span class="ph-right"><span class="ph-prog"><span class="mono" id="pc-'+p.id+'">0/'+tot+'</span><span class="bar"><span id="pb-'+p.id+'"></span></span></span>'+ic('chev','chev')+'</span></summary>'+
+      '<div class="ph-body"><p class="goal">'+ic('target')+'<span>'+p.goal+'</span></p><ol class="weeks">'+rows+'</ol>'+ctrl+'<p class="uses"><b>En la carrera lo usarás</b> '+p.uses+'</p></div></details>';
+  });
+  $('phases').innerHTML=h;
+}
+function updateProgress(){
+  document.querySelectorAll('input[data-week]').forEach(cb=>{ cb.checked=!!S.done['w'+cb.dataset.week]; const li=cb.closest('.week'); if(li) li.classList.toggle('done',cb.checked); });
+  PHASES.forEach(p=>{ const tot=p.to-p.from+1, d=phaseDone(p); const c=$('pc-'+p.id), b=$('pb-'+p.id), el=$('ph-'+p.id);
+    if(c) c.textContent=d+'/'+tot; if(b) b.style.width=(d/tot*100)+'%'; if(el) el.classList.toggle('full',d===tot); });
+  renderStats(); renderStepper();
+}
+function renderResources(){
+  $('resList').innerHTML=RESOURCES.map(r=>'<a class="card" href="'+r[4]+'" target="_blank" rel="noopener"><span class="r-top"><span class="av">'+r[0]+'</span>'+ic('ext')+'</span><span style="display:flex;flex-direction:column;gap:4px"><span class="kicker">'+r[1]+'</span><b>'+r[2]+'</b><span class="d">'+r[3]+'</span></span></a>').join('');
+}
+
+/* ---------- Pestañas ---------- */
+const VIEWS={inicio:['inicio'],ruta:['ruta'],aprender:['aprender'],practicar:['practicar'],historial:['historial','diagnostico'],info:['copia','carrera','recursos']};
+const ALIAS={diagnostico:'historial',carrera:'info',recursos:'info'};
+const SECTIONS=['inicio','ruta','aprender','practicar','historial','diagnostico','copia','carrera','recursos'];
+let activeTab='inicio';
+function showTab(name){
+  name=ALIAS[name]||name;
+  if(!VIEWS[name]) name='inicio';
+  activeTab=name;
+  SECTIONS.forEach(s=>{ $('tab-'+s).hidden=VIEWS[name].indexOf(s)<0; });
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));
+  if(name==='historial') renderHist();
+}
+function goTab(name){ if(location.hash!=='#'+name) location.hash=name; showTab(name); window.scrollTo({top:0,behavior:'auto'}); }
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scrollToEl(el){ if(!el) return; const y=el.getBoundingClientRect().top+window.scrollY-130; window.scrollTo({top:Math.max(0,y),behavior:reduceMotion?'auto':'smooth'}); }
+
+/* ---------- Práctica ---------- */
+let curTopic=null, cur=null, ctrl=null, streak=0;
+function mixPool(){ const lim=Math.min(curPhaseId(),2); const pool=Object.keys(TOPICS).filter(k=>TOPICS[k].fase<=lim); return pool.length?pool:topicsForFase(0); }
+function lvl(p){ return p===null?'':(p>=85?'good':(p>=60?'mid':'low')); }
+function renderTopicList(){
+  let h='<button class="tchip mixb'+(curTopic==='mix'&&!ctrl?' on':'')+'" type="button" data-topic="mix"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('shuffle')+'Mezcla de lo que llevas</span></button>';
+  [0,1,2].forEach(f=>{
+    h+='<div class="tgroup"><p class="tg-h">Fase '+f+' · '+PHASES[f].name+'</p><div class="tchips">';
+    topicsForFase(f).forEach(k=>{ const s=S.stats[k], p=s&&s.n?Math.round(s.ok/s.n*100):null;
+      h+='<button class="tchip'+(curTopic===k&&!ctrl?' on':'')+'" type="button" data-topic="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp '+lvl(p)+'">'+(p===null?'—':p+'%')+'</span><span class="tbar"><span class="lvl-'+lvl(p)+'" style="width:'+(p===null?0:p)+'%"></span></span></button>'; });
+    h+='</div></div>';
+  });
+  h+='<div class="tgroup"><p class="tg-h">Controles de fase</p><div class="tchips">';
+  [0,1].forEach(f=>{ const b=S.best['f'+f]; h+='<button class="tchip'+(ctrl&&ctrl.fase===f?' on':'')+'" type="button" data-control="'+f+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('award')+'Control Fase '+f+'</span><span class="tp '+(b?(b>=17?'good':'low'):'')+'">'+(b?b+'/20':'—')+'</span></button>'; });
+  h+='</div></div>';
+  $('topicList').innerHTML=h;
+}
+function statsLine(t){
+  const s=S.stats[t]||{n:0,ok:0};
+  return s.n?(s.ok+'/'+s.n+' bien · '+Math.round(s.ok/s.n*100)+'%'+(streak>1?' · racha '+streak:'')):'sin intentos';
+}
+function startTopic(t){ ctrl=null; curTopic=t; S.last=t; nextEx(); renderTopicList(); }
+function startControl(f){ ctrl={fase:f,i:0,ok:0,total:20}; curTopic=null; nextEx(); renderTopicList(); }
+function nextEx(){
+  if(ctrl&&ctrl.i>=ctrl.total){ endControl(); return; }
+  let t;
+  if(ctrl) t=pick(topicsForFase(ctrl.fase));
+  else if(curTopic==='mix') t=pick(mixPool());
+  else t=curTopic||'neg';
+  cur={topic:t, ex:TOPICS[t].gen(), answered:false};
+  renderEx();
+}
+function setCtrlBar(){
+  const cb=$('ctrlBanner');
+  if(!ctrl){ cb.hidden=true; return; }
+  cb.hidden=false;
+  $('ctrlLbl').textContent='Control de la Fase '+ctrl.fase+' · pregunta '+Math.min(ctrl.i+(cur&&cur.answered?0:1),ctrl.total)+' de '+ctrl.total;
+  $('ctrlOk').textContent=ctrl.ok+' bien · necesitas 17';
+  $('ctrlBar').style.width=(ctrl.i/ctrl.total*100)+'%';
+}
+function renderEx(){
+  const ex=cur.ex;
+  $('ctrlResult').hidden=true; $('exMain').hidden=false;
+  $('exHeadL').innerHTML='<span class="badge badge-accent">'+(ctrl?ic('award')+'Control':(curTopic==='mix'?ic('shuffle')+'Mezcla':'Fase '+TOPICS[cur.topic].fase))+'</span><b style="font-size:14px;font-weight:600">'+TOPICS[cur.topic].name+'</b>';
+  $('exStats').textContent = ctrl ? '' : statsLine(cur.topic);
+  setCtrlBar();
+  const q=$('exQ'); q.innerHTML=ex.q; q.classList.toggle('text',!!ex.text);
+  $('exFields').innerHTML=ex.fields.map((f,i)=>'<label class="fld'+(KP&&i===0?' active':'')+'" for="ans-'+i+'"><span>'+(f.label||'Tu respuesta')+'</span><input id="ans-'+i+'" type="text" inputmode="'+(KP?'none':'text')+'" autocomplete="off" spellcheck="false" placeholder="?"></label>').join('');
+  kpIdx=0; $('kpTab').disabled=ex.fields.length<2;
+  $('exFb').hidden=true; $('btnCheck').hidden=false; $('btnSol').hidden=false;
+  $('exHelp').hidden=true; $('btnHelp').setAttribute('aria-expanded','false'); $('btnHelp').hidden=!LESSONS[cur.topic];
+  $('exPaper').hidden=!PAPER[cur.topic];
+  if(activeTab==='practicar'){ const i0=$('ans-0'); if(i0) i0.focus({preventScroll:true}); }
+}
+function fmtAns(ex){
+  return ex.fields.map(f=>{ const l=f.label||''; if(!l) return frF(f.ans); return /=$/.test(l)? l+' '+frF(f.ans) : l+': '+frF(f.ans); }).join(' &nbsp; ');
+}
+function record(ok){
+  const s=S.stats[cur.topic]||{n:0,ok:0}; s.n++; if(ok) s.ok++; S.stats[cur.topic]=s;
+  streak = ok ? streak+1 : 0;
+  if(ctrl){ ctrl.i++; if(ok) ctrl.ok++; }
+  persist(); renderStats();
+}
+function showFb(kind,head,body){
+  const fb=$('exFb'); fb.className='fb '+kind; fb.hidden=false;
+  const icn=kind==='ok'?'check':(kind==='bad'?'x':'alert');
+  fb.innerHTML='<span class="fb-ic">'+ic(icn)+'</span><div class="fb-c"><p class="fb-h">'+head+'</p>'+(body||'')+'</div>';
+}
+function onCheck(e){
+  e.preventDefault();
+  if(!cur) return;
+  if(cur.answered){ nextEx(); return; }
+  const ex=cur.ex;
+  const vals=ex.fields.map((f,i)=>parseQ($('ans-'+i).value));
+  if(vals.some(v=>v===null)){ showFb('warn','Falta un número','<p>Escribe un número en cada casilla. Ejemplos: 5, -3, 3/4, 0,25.</p>'); return; }
+  const ok = ex.unordered ? multisetEq(vals,ex.fields.map(f=>f.ans)) : vals.every((v,i)=>eqQ(v,ex.fields[i].ans));
+  let note='';
+  if(ok && vals.some(v=>v.raw&&(gcd(v.n,v.d)!==1||v.d<0))) note='<p>Bien, pero simplifica la fracción hasta el final: '+ex.fields.map(f=>frTxt(f.ans)).join(', ')+'.</p>';
+  record(ok); cur.answered=true; afterAnswer(ok,note,false);
+}
+function afterAnswer(ok,note,gaveUp){
+  const ex=cur.ex;
+  const nx='<div><button class="btn btn-primary btn-sm" type="button" id="fbNext">Siguiente'+ic('arrow')+'</button></div>';
+  if(ok) showFb('ok',streak>2?'¡Bien! Racha de '+streak:'¡Bien!',note+'<details><summary>'+ic('chev')+'Ver la resolución completa</summary><div class="sol sol-box">'+ex.sol+'</div></details>'+nx);
+  else showFb('bad',gaveUp?'Solución paso a paso':'No es correcto','<p>La respuesta correcta es <span class="sol">'+fmtAns(ex)+'</span></p><div class="sol sol-box">'+ex.sol+'</div>'+(LESSONS[cur.topic]?'<p class="muted" style="font-size:13px">Repasa el método con el botón «Cómo se hace».</p>':'')+nx);
+  $('fbNext').addEventListener('click',()=>nextEx());
+  if(KP) $('exFb').scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'});
+  $('btnCheck').hidden=true; $('btnSol').hidden=true;
+  $('exStats').textContent = ctrl ? '' : statsLine(cur.topic);
+  setCtrlBar(); renderTopicList();
+  $('btnNext').focus({preventScroll:true});
+}
+function onGiveUp(){ if(!cur||cur.answered) return; record(false); cur.answered=true; afterAnswer(false,'',true); }
+function endControl(){
+  const f=ctrl.fase, ok=ctrl.ok, pass=ok>=17;
+  S.best['f'+f]=Math.max(S.best['f'+f]||0,ok); persist();
+  $('exMain').hidden=true; $('ctrlBanner').hidden=true;
+  $('exHeadL').innerHTML='<span class="badge badge-accent">'+ic('award')+'Control</span><b style="font-size:14px;font-weight:600">Fase '+f+' · '+PHASES[f].name+'</b>'; $('exStats').textContent='';
+  const r=$('ctrlResult'); r.hidden=false;
+  r.innerHTML='<span class="badge '+(pass?'badge-green':'badge-red')+'">'+(pass?ic('check')+'Aprobado':ic('x')+'Todavía no')+'</span><p class="big">'+ok+'<span class="muted" style="font-size:28px">/20</span></p>'+
+    '<p class="muted" style="max-width:46ch">'+(pass?'Puedes pasar a la fase siguiente. Sigue haciendo 5 ejercicios de repaso de esta fase al empezar cada sesión.':'Necesitas 17. Mira en la lista los temas con el porcentaje más bajo, practícalos unos días y repite el control.')+'</p>'+
+    '<div class="ex-foot"><button class="btn btn-primary" type="button" data-control="'+f+'">Repetir el control</button><button class="btn btn-secondary" type="button" data-topic="mix">Práctica libre</button></div>';
+  ctrl=null; renderTopicList(); renderPhases(); updateProgress();
+}
+$('exForm').addEventListener('submit',onCheck);
+$('btnSol').addEventListener('click',onGiveUp);
+$('btnNext').addEventListener('click',()=>nextEx());
+
+/* ---------- Claude ---------- */
+let sampleFn=null, clCtl=null, clDif='media';
+function fillWeekSelect(){
+  const sel=$('clWeek');
+  sel.innerHTML=WEEKS.map(w=>'<option value="'+w.n+'">Semana '+w.n+' · '+w.t+'</option>').join('');
+  sel.value=String(Math.min(Math.max(curWeek,1),TOTAL));
+}
+function clMsg(t,busy){ const el=$('clStatus'); el.textContent=''; if(busy){ const s=document.createElement('span'); s.className='spin'; el.append(s); } el.append(document.createTextNode(t)); }
+function clUnavailable(msg){ const t=msg||'Esta parte solo funciona al abrir la página dentro de Claude.'; $('clGo').disabled=true; clMsg(t); $('xpGo').disabled=true; xpMsg(t); }
+async function initSample(){
+  sampleFn=null;
+  $('clGo').disabled=false; $('clGo').innerHTML=ic('spark')+'Copiar petición';
+  $('xpGo').disabled=false; $('xpGo').innerHTML=ic('bulb')+'Copiar petición';
+  clMsg('Copia la petición y pégala en Claude Code.');
+  xpMsg('Copia la petición y pégala en Claude Code.');
+}
+function copyAsk(kind){
+  const ej=kind==='ej', sel=ej?$('clWeek'):$('xpWeek'), n=+sel.value, w=WEEKS[n-1];
+  const txt=ej?'Dame 6 ejercicios de la semana '+n+' del plan Mates de 0 a 100 ('+w.t+': '+w.items.join(', ')+'), dificultad '+clDif+'. Corrígemelos cuando te responda y guárdalos en mi historial.'
+              :'Explícame la semana '+n+' del plan Mates de 0 a 100 ('+w.t+': '+w.items.join(', ')+') con el método completo paso a paso para hacerlo en papel y dos ejemplos resueltos.';
+  const say=ej?clMsg:xpMsg;
+  const fallback=()=>say(txt);
+  try{ navigator.clipboard.writeText(txt).then(()=>say('Copiado. Pégalo en Claude Code.'),fallback); }catch(e){ fallback(); }
+}
+$('clDif').addEventListener('click',e=>{ const b=e.target.closest('button[data-dif]'); if(!b) return; clDif=b.dataset.dif; $('clDif').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); });
+function renderCl(arr){
+  const ol=$('clList'); ol.innerHTML='';
+  arr.forEach(it=>{
+    if(!it||typeof it!=='object') return;
+    const li=document.createElement('li'); const body=document.createElement('div');
+    const q=document.createElement('p'); q.className='cl-q'; q.textContent=String(it.enunciado||'');
+    const d=document.createElement('details'); const s=document.createElement('summary'); s.textContent='Ver solución';
+    const sol=document.createElement('div'); sol.className='cl-sol'; sol.textContent=String(it.pasos||'');
+    const res=document.createElement('p'); res.className='cl-res'; res.textContent='Resultado: '+String(it.resultado||'');
+    d.append(s,sol,res); body.append(q,d); li.append(body); ol.append(li);
+  });
+}
+async function clGenerate(){
+  if(!sampleFn){ copyAsk('ej'); return; }
+  if(clCtl) return;
+  const n=+$('clWeek').value, w=WEEKS[n-1], p=phaseOf(n);
+  const prompt='Eres profesor de matemáticas en España. Crea 6 ejercicios de práctica para un adulto que está repasando matemáticas desde cero para estudiar Ingeniería Electrónica Industrial y Automática.\n'+
+    'Tema: '+w.t+'. Contenidos: '+w.items.join('; ')+'.\nNivel del currículo español: '+p.level+'. Dificultad: '+clDif+'.\n'+
+    'Varía el tipo de ejercicio; incluye al menos un problema con contexto técnico sencillo (circuitos, máquinas, mediciones) si el tema lo permite.\n'+
+    'Todo en español. Escribe las matemáticas en texto plano con símbolos Unicode (x², √, π, ·, −, ≤, ∫, fracciones como 3/4). Nada de LaTeX ni Markdown.\n'+
+    'Responde solo con un array JSON de 6 objetos con esta forma: {"enunciado": string, "pasos": string, "resultado": string}. "pasos" es la resolución paso a paso en 2 a 6 líneas separadas por \\n.';
+  clCtl=new AbortController();
+  $('clGo').disabled=true; $('clStop').hidden=false; $('clList').innerHTML='';
+  clMsg('Claude está preparando los ejercicios de la semana '+n+'. Puede tardar hasta un minuto.',true);
+  try{
+    const data=await sampleFn.json(prompt,{signal:clCtl.signal,cache:false});
+    const arr=Array.isArray(data)?data:(data&&Array.isArray(data.ejercicios)?data.ejercicios:null);
+    if(!arr||!arr.length) throw {code:'invalid_json'};
+    renderCl(arr.slice(0,8));
+    clMsg('Semana '+n+' · '+w.t+'. Resuelve cada uno en papel antes de abrir la solución.');
+  }catch(e){
+    const c=e&&e.code;
+    if(c==='cancelled') clMsg('Petición cancelada.');
+    else if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].indexOf(c)>=0){ sampleFn=null; clUnavailable('No hay permiso para usar Claude desde esta página, así que esta parte no está disponible.'); }
+    else if(c==='rate_limited') clMsg('Demasiadas peticiones seguidas o límite de uso alcanzado. Prueba más tarde.');
+    else if(c==='invalid_json') clMsg('La respuesta llegó incompleta. Pulsa el botón otra vez.');
+    else if(c==='session_expired') clMsg('Tu sesión ha caducado. Vuelve a iniciar sesión en Claude.');
+    else clMsg('No se han podido crear los ejercicios. Prueba otra vez en un momento.');
+  }finally{
+    clCtl=null; $('clStop').hidden=true; if(sampleFn) $('clGo').disabled=false;
+  }
+}
+$('clGo').addEventListener('click',clGenerate);
+$('clStop').addEventListener('click',()=>{ if(clCtl) clCtl.abort(); });
+
+/* ---------- Eventos globales ---------- */
+document.addEventListener('change',e=>{
+  const cb=e.target.closest&&e.target.closest('input[data-week]'); if(!cb) return;
+  const k='w'+cb.dataset.week; if(cb.checked) S.done[k]=true; else delete S.done[k];
+  persist(); updateProgress();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-practice],[data-topic],[data-control],[data-claude],[data-phase],[data-learn],[data-explain]'); if(!t) return;
+  if(t.dataset.learn){ showLesson(t.dataset.learn); goTab('aprender'); return; }
+  if(t.dataset.explain){ $('xpWeek').value=t.dataset.explain; goTab('aprender'); scrollToEl($('explainBox')); if(sampleFn) xpGenerate(); return; }
+  if(t.dataset.phase!==undefined){ goTab('ruta'); const d=$('ph-'+t.dataset.phase); if(d){ d.open=true; scrollToEl(d); } return; }
+  if(t.dataset.practice){ startTopic(t.dataset.practice); goTab('practicar'); return; }
+  if(t.dataset.topic){ startTopic(t.dataset.topic); if(activeTab!=='practicar') goTab('practicar'); return; }
+  if(t.dataset.control!==undefined){ startControl(+t.dataset.control); goTab('practicar'); return; }
+  if(t.dataset.claude){ $('clWeek').value=t.dataset.claude; goTab('practicar'); scrollToEl($('claudeBox')); if(sampleFn) clGenerate(); }
+});
+
+/* ---------- Arranque ---------- */
+/* ---------- Aprender: lecciones, ayuda en la práctica y explicaciones con Claude ---------- */
+function weekOfTopic(k){ const w=WEEKS.find(w=>w.gen.indexOf(k)>=0); return w?w.n:null; }
+function nextLessonBtn(k){ const ks=Object.keys(LESSONS), i=ks.indexOf(k); return i>=0&&i<ks.length-1?'<button class="btn btn-ghost" type="button" data-learn="'+ks[i+1]+'">Siguiente tema'+ic('arrow')+'</button>':''; }
+function lessonHtml(k,compact){
+  const L=LESSONS[k]; if(!L) return '';
+  const steps='<ol class="ls-steps">'+L.pasos.map(p=>'<li><span>'+p+'</span></li>').join('')+'</ol>';
+  const ej='<div class="stage sm"><div class="ex-q">'+L.ej.q+'</div></div><ol class="ls-work">'+L.ej.pasos.map(p=>'<li><span>'+p+'</span></li>').join('')+'</ol>';
+  const er='<div class="err-pair"><div class="row no">'+ic('x')+'<span>'+L.mal+'</span></div><div class="row yes">'+ic('check')+L.bien+'</div></div><p class="muted" style="font-size:13.5px">'+L.por+'</p>';
+  const paper=PAPER[k]?'<p class="ls-paper">'+ic('pen')+'<span><b>Este tema se hace en papel.</b> Copia el ejercicio, sigue los pasos uno a uno escribiendo cada línea y pasa a la app solo el resultado final.</span></p>':'<p class="ls-paper">'+ic('bulb')+'<span><b>Cálculo rápido.</b> Con práctica lo harás de cabeza directamente en la app.</span></p>';
+  if(compact) return '<div class="ls-sec"><h3>Método paso a paso</h3>'+steps+'</div><div class="ls-sec"><h3>Ejemplo resuelto</h3>'+ej+'</div><div class="ls-sec"><h3>Error típico</h3>'+er+'</div>';
+  const n=weekOfTopic(k);
+  return '<div class="ls-head"><span style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge badge-accent">Fase '+TOPICS[k].fase+'</span>'+(n?'<span class="badge">Semana '+n+'</span>':'')+'</span><h2>'+TOPICS[k].name+'</h2></div>'+
+    paper+
+    '<div class="ls-sec"><h3>La idea</h3><p>'+L.idea+'</p></div>'+
+    '<div class="ls-sec"><h3>Método paso a paso</h3>'+steps+'</div>'+
+    '<div class="ls-sec"><h3>Ejemplo resuelto</h3>'+ej+'</div>'+
+    '<div class="ls-sec"><h3>Error típico</h3>'+er+'</div>'+
+    '<div class="today-actions"><button class="btn btn-primary" type="button" data-practice="'+k+'">'+ic('pen')+'Practicar este tema</button><a class="btn btn-secondary" href="'+ytUrl(TOPICS[k].name+' explicacion matematicas')+'" target="_blank" rel="noopener">'+ic('play')+'Vídeos</a>'+nextLessonBtn(k)+'</div>';
+}
+let curLesson=null;
+function firstLesson(){ const w=WEEKS[Math.max(curWeek,1)-1]; return (w&&w.gen[0]&&LESSONS[w.gen[0]])?w.gen[0]:'neg'; }
+function showLesson(k){ if(!LESSONS[k]) k=firstLesson(); curLesson=k; $('lessonCard').innerHTML=lessonHtml(k,false); renderLessonList(); }
+function renderLessonList(){
+  let h='';
+  [0,1,2].forEach(f=>{
+    h+='<div class="tgroup"><p class="tg-h">Fase '+f+' · '+PHASES[f].name+'</p><div class="tchips">';
+    topicsForFase(f).forEach(k=>{ if(!LESSONS[k]) return; const n=weekOfTopic(k);
+      h+='<button class="tchip'+(curLesson===k?' on':'')+'" type="button" data-learn="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp">'+(PAPER[k]?'papel':'')+(n?' · S'+n:'')+'</span></button>'; });
+    h+='</div></div>';
+  });
+  h+='<div class="tgroup"><p class="tg-h">Fase 2 en adelante</p><div class="tchips"><button class="tchip" type="button" data-explain="'+Math.min(Math.max(curWeek,9),TOTAL)+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('spark')+'Explicación con Claude</span></button></div></div>';
+  $('lessonList').innerHTML=h;
+}
+function toggleHelp(force){
+  const p=$('exHelp'); if(!cur||!LESSONS[cur.topic]) return;
+  const open=force!==undefined?force:p.hidden;
+  if(open) p.innerHTML=lessonHtml(cur.topic,true)+'<button class="btn btn-ghost btn-sm" type="button" data-learn="'+cur.topic+'" style="align-self:flex-start">Ver la lección completa'+ic('arrow')+'</button>';
+  p.hidden=!open; $('btnHelp').setAttribute('aria-expanded',String(open));
+  if(open) p.scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'});
+}
+$('btnHelp').addEventListener('click',()=>toggleHelp());
+$('btnPaper').addEventListener('click',()=>toggleHelp(true));
+
+/* Teclado numérico en pantallas táctiles */
+let KP=false, kpIdx=0;
+function markKp(){ document.querySelectorAll('#exFields .fld').forEach((l,i)=>l.classList.toggle('active',i===kpIdx)); }
+function submitEx(){ const f=$('exForm'); if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true})); }
+function initKeypad(){
+  try{ KP=window.matchMedia('(pointer: coarse)').matches; }catch(e){ KP=false; }
+  $('keypad').hidden=!KP; $('exCard').classList.toggle('kp',KP);
+  if(!KP) return;
+  $('exFields').addEventListener('focusin',e=>{ const inp=e.target.closest&&e.target.closest('input'); if(!inp) return; kpIdx=+inp.id.split('-')[1]||0; markKp(); });
+  $('keypad').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-k]'); if(!b||!cur) return; const k=b.dataset.k;
+    if(k==='ok'){ submitEx(); return; }
+    if(cur.answered) return;
+    if(k==='tab'){ kpIdx=(kpIdx+1)%cur.ex.fields.length; markKp(); return; }
+    const inp=$('ans-'+kpIdx); if(!inp) return;
+    if(k==='del') inp.value=inp.value.slice(0,-1); else inp.value+=k;
+  });
+}
+
+/* Explicaciones con Claude para las semanas sin lección */
+let xpCtl=null;
+function fillXpWeek(){ const s=$('xpWeek'); s.innerHTML=WEEKS.map(w=>'<option value="'+w.n+'">Semana '+w.n+' · '+w.t+'</option>').join(''); s.value=String(Math.min(Math.max(curWeek,9),TOTAL)); }
+function xpMsg(t,busy){ const el=$('xpStatus'); el.textContent=''; if(busy){ const s=document.createElement('span'); s.className='spin'; el.append(s); } el.append(document.createTextNode(t)); }
+async function xpGenerate(){
+  if(!sampleFn){ copyAsk('xp'); return; }
+  if(xpCtl) return;
+  const n=+$('xpWeek').value, w=WEEKS[n-1], p=phaseOf(n);
+  const prompt='Eres profesor de matemáticas en España y explicas a un adulto que lo aprende casi desde cero para estudiar Ingeniería Electrónica. Va a resolver los ejercicios en papel, así que el método tiene que estar completo, sin saltarse pasos.\n'+
+    'Explica el tema "'+w.t+'" ('+w.items.join('; ')+'), nivel '+p.level+' del currículo español.\n'+
+    'Usa estos títulos en mayúsculas, cada uno en su propia línea: LA IDEA (2 o 3 frases); MÉTODO PASO A PASO (lista numerada, un paso por línea, en el orden en que se escribe en papel); EJEMPLO 1 y EJEMPLO 2 (resueltos línea a línea como se harían en papel, uno fácil y otro más completo, terminando en el resultado); ERRORES TÍPICOS (2 o 3); PARA QUÉ SIRVE EN INGENIERÍA (1 o 2 frases).\n'+
+    'Español claro y directo, frases cortas. Matemáticas en texto plano con símbolos Unicode (x², √, π, ·, −, ≤, ∫, fracciones como 3/4). Sin LaTeX ni Markdown: nada de asteriscos ni almohadillas.';
+  xpCtl=new AbortController(); $('xpGo').disabled=true; $('xpStop').hidden=false;
+  const out=$('xpOut'); out.hidden=true; out.textContent='';
+  xpMsg('Claude está escribiendo la explicación de la semana '+n+'. Puede tardar hasta un minuto.',true);
+  try{
+    const r=await sampleFn(prompt,{signal:xpCtl.signal,cache:{gcTime:86400000},onText:({text})=>{ out.hidden=false; out.textContent=text; }});
+    out.hidden=false; out.textContent=r.text;
+    xpMsg('Semana '+n+' · '+w.t+(r.truncated?'. La explicación se ha cortado; vuelve a pedirla.':''));
+  }catch(e){
+    const c=e&&e.code;
+    if(e&&e.text){ out.hidden=false; out.textContent=e.text; }
+    if(c==='cancelled') xpMsg('Explicación parada.');
+    else if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].indexOf(c)>=0){ sampleFn=null; clUnavailable('No hay permiso para usar Claude desde esta página, así que esta parte no está disponible.'); }
+    else if(c==='rate_limited') xpMsg('Demasiadas peticiones seguidas o límite de uso alcanzado. Prueba más tarde.');
+    else if(c==='refused'){ out.hidden=true; out.textContent=''; xpMsg('Claude no ha podido responder a esta petición.'); }
+    else if(c==='session_expired') xpMsg('Tu sesión ha caducado. Vuelve a iniciar sesión en Claude.');
+    else xpMsg('No se ha podido crear la explicación. Prueba otra vez en un momento.');
+  }finally{ xpCtl=null; $('xpStop').hidden=true; if(sampleFn) $('xpGo').disabled=false; }
+}
+$('xpGo').addEventListener('click',xpGenerate);
+$('xpStop').addEventListener('click',()=>{ if(xpCtl) xpCtl.abort(); });
+
+/* ---------- Historial (colección "historial" de la base de datos) ---------- */
+let HIST=[], histState='loading';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function initHist(){
+  try{
+    const r=await fetch('historial.json',{cache:'no-cache'});
+    if(!r.ok) throw new Error('http');
+    const arr=await r.json();
+    HIST=(Array.isArray(arr)?arr:[]).filter(s=>s&&typeof s==='object').sort((a,b)=>(+b.creado||0)-(+a.creado||0));
+    histState='ok';
+  }catch(e){ histState=HIST.length?'ok':'error'; }
+  renderHist();
+}
+function histMsg(){
+  return histState==='loading'?'Cargando historial…':
+    histState==='slow'?'No se puede conectar con el historial ahora mismo. Se cargará en cuanto haya conexión.':
+    histState==='off'?'El historial solo se ve abriendo la página en Claude o con el enlace de claude.ai y tu sesión iniciada.':
+    histState==='error'?'No se ha podido cargar el historial. Comprueba la conexión y recarga la página.':'';
+}
+function exList(s){ return Array.isArray(s.ejercicios)?s.ejercicios.filter(x=>x&&typeof x==='object'):[]; }
+function sessScore(s){ const ex=exList(s), n=ex.length, ok=ex.filter(x=>x.acierto===true).length; return {n,ok,p:n?Math.round(ok/n*100):0}; }
+function topicAgg(){
+  const m={};
+  HIST.forEach(s=>exList(s).forEach(x=>{ const t=String(x.tema||'Sin tema'); const a=m[t]||(m[t]={n:0,ok:0,cc:0,pg:0}); a.n++; a.cc++; if(x.acierto===true) a.ok++; }));
+  for(const k in S.stats){ const st=S.stats[k]; if(!TOPICS[k]||!st||!st.n) continue; const t=TOPICS[k].name; const a=m[t]||(m[t]={n:0,ok:0,cc:0,pg:0}); a.n+=st.n; a.ok+=st.ok; a.pg+=st.n; }
+  return Object.keys(m).map(t=>Object.assign({t:t},m[t])).sort((a,b)=>(a.ok/a.n)-(b.ok/b.n)||b.n-a.n);
+}
+function errorAgg(){
+  const m={}; HIST.forEach(s=>exList(s).forEach(x=>{ if(x.acierto===true) return; const e=String(x.error||'Sin clasificar'); m[e]=(m[e]||0)+1; }));
+  return Object.keys(m).map(e=>({e:e,c:m[e]})).sort((a,b)=>b.c-a.c);
+}
+function dLabel(s,long){ const d=new Date(String(s.fecha||'')+'T12:00:00'); if(isNaN(d)) return String(s.fecha||''); return long?d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.',''); }
+function renderHist(){
+  if(!$('hTiles')) return;
+  const topics=topicAgg(), errs=errorAgg();
+  const tn=topics.reduce((s,a)=>s+a.n,0), tok=topics.reduce((s,a)=>s+a.ok,0);
+  const weak=topics.filter(a=>a.n>=2)[0];
+  $('hTiles').innerHTML=
+    '<div class="card h-tile"><b>'+HIST.length+'</b><span>sesiones con Claude</span></div>'+
+    '<div class="card h-tile"><b>'+tn+'</b><span>ejercicios en total</span></div>'+
+    '<div class="card h-tile"><b>'+(tn?Math.round(tok/tn*100)+'%':'—')+'</b><span>de aciertos</span></div>'+
+    '<div class="card h-tile"><b class="txt">'+(weak?esc(weak.t):'—')+'</b><span>'+(weak?'tu punto más flojo · '+Math.round(weak.ok/weak.n*100)+'%':'tu punto más flojo')+'</span></div>';
+  $('hTopics').innerHTML = topics.length ? topics.slice(0,14).map(a=>{ const p=Math.round(a.ok/a.n*100), l=lvl(p);
+      return '<div class="brow" title="'+esc(a.t)+': '+a.ok+' de '+a.n+' bien'+(a.cc?' · '+a.cc+' con Claude':'')+(a.pg?' · '+a.pg+' en la página':'')+'"><span class="bn">'+esc(a.t)+'</span><span class="btrack"><span class="lvl-'+l+'" style="width:'+Math.max(p,3)+'%"></span></span><span class="bv">'+a.ok+'/'+a.n+' · '+p+'%</span></div>'; }).join('')
+    : '<p class="muted" style="font-size:13.5px">'+(histState==='ok'||histState==='off'?'Aún no hay ejercicios. Practica en la pestaña Practicar o conmigo en Claude Code.':histMsg())+'</p>';
+  const emax=errs.length?errs[0].c:1;
+  $('hErrors').innerHTML = errs.length ? errs.slice(0,8).map(x=>'<div class="brow"><span class="bn">'+esc(x.e)+'</span><span class="btrack"><span class="fill-acc" style="width:'+Math.max(x.c/emax*100,4)+'%"></span></span><span class="bv">'+x.c+(x.c===1?' fallo':' fallos')+'</span></div>').join('')
+    : '<p class="muted" style="font-size:13.5px">'+(histState==='ok'?'Sin fallos clasificados todavía.':histMsg())+'</p>';
+  renderChart(); renderSessions();
+}
+function renderChart(){
+  const el=$('hChart'), ss=HIST.slice().reverse().filter(s=>sessScore(s).n>0);
+  if(!ss.length){ el.innerHTML='<p class="muted" style="font-size:13.5px">'+(histState==='ok'?'Aparecerá cuando tengas sesiones con Claude.':histMsg())+'</p>'; return; }
+  const W=560,H=170,L=38,Rr=14,T=14,B=26,iw=W-L-Rr,ih=H-T-B;
+  const xs=i=>ss.length===1?L+iw/2:L+i*(iw/(ss.length-1)), ys=p=>T+ih*(1-p/100);
+  let g='';
+  [0,50,100].forEach(v=>{ g+='<line class="grid" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+ys(v)+'" y2="'+ys(v)+'"/><text class="axis-t" x="'+(L-8)+'" y="'+(ys(v)+4)+'" text-anchor="end">'+v+'%</text>'; });
+  const pts=ss.map((s,i)=>({x:xs(i),y:ys(sessScore(s).p),s:s}));
+  const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+  let marks=''; pts.forEach((p,i)=>{ marks+='<circle class="pt" cx="'+p.x+'" cy="'+p.y+'" r="5"/><circle class="hit" tabindex="0" data-i="'+i+'" cx="'+p.x+'" cy="'+p.y+'" r="14"/>'; });
+  let xl='<text class="axis-t" x="'+pts[0].x+'" y="'+(H-6)+'" text-anchor="'+(ss.length===1?'middle':'start')+'">'+esc(dLabel(ss[0]))+'</text>';
+  if(ss.length>1) xl+='<text class="axis-t" x="'+pts[pts.length-1].x+'" y="'+(H-6)+'" text-anchor="end">'+esc(dLabel(ss[ss.length-1]))+'</text>';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Porcentaje de aciertos por sesión">'+g+(ss.length>1?'<path class="ln" d="'+path+'"/>':'')+marks+xl+'</svg><div class="tip" hidden></div>';
+  const tip=el.querySelector('.tip'), svg=el.querySelector('svg');
+  el.querySelectorAll('.hit').forEach(h=>{
+    const show=()=>{ const p=pts[+h.dataset.i], sc=sessScore(p.s), r=svg.getBoundingClientRect(), k=r.width/W;
+      tip.textContent=(p.s.titulo?String(p.s.titulo)+' · ':'')+dLabel(p.s)+' · '+sc.ok+'/'+sc.n+' ('+sc.p+'%)';
+      tip.style.left=Math.min(Math.max(p.x*k,90),r.width-90)+'px'; tip.style.top=(p.y*k)+'px'; tip.hidden=false; };
+    const hide=()=>{ tip.hidden=true; };
+    h.addEventListener('mouseenter',show); h.addEventListener('focus',show); h.addEventListener('click',show);
+    h.addEventListener('mouseleave',hide); h.addEventListener('blur',hide);
+  });
+}
+function renderSessions(){
+  const box=$('hSessions');
+  $('hCount').textContent=HIST.length?(HIST.length+(HIST.length===1?' sesión':' sesiones')):'';
+  if(!HIST.length){
+    const ok=histState==='ok';
+    box.innerHTML='<div class="card h-empty"><span class="cc-ic">'+ic('spark')+'</span><b>'+(ok?'Todavía no hay sesiones':'Historial')+'</b><p class="muted" style="max-width:48ch;font-size:13.5px">'+(ok?'Practica conmigo en Claude Code: te pongo ejercicios, los corrijo y guardo aquí cada uno con tu respuesta y el tipo de error.':esc(histMsg()))+'</p></div>';
+    return;
+  }
+  box.innerHTML=HIST.map((s,idx)=>{ const sc=sessScore(s), l=lvl(sc.n?sc.p:null);
+    const rows=exList(s).map(x=>{ const ok=x.acierto===true;
+      return '<li class="exr '+(ok?'ok':'ko')+'"><span class="mk">'+ic(ok?'check':'x')+'</span><div style="min-width:0"><p class="q">'+esc(x.enunciado)+'</p>'+
+        '<div class="ans"><span>Tu respuesta: <b>'+esc(x.respuesta||'—')+'</b></span>'+(ok?'':'<span>Correcta: <b>'+esc(x.correcta||'—')+'</b></span>')+'</div>'+
+        '<div class="tags">'+(x.tema?'<span class="badge">'+esc(x.tema)+'</span>':'')+(!ok&&x.error?'<span class="badge badge-red">'+esc(x.error)+'</span>':'')+'</div>'+
+        (x.nota?'<p class="nt">'+esc(x.nota)+'</p>':'')+'</div></li>'; }).join('');
+    return '<details class="card hs"'+(idx===0?' open':'')+'><summary><span class="hs-score sc-'+l+'">'+(sc.n?sc.p+'%':'—')+'</span><span class="hs-t"><b>'+esc(s.titulo||'Sesión')+'</b><span>'+esc(dLabel(s,true))+' · '+sc.ok+' de '+sc.n+' bien'+(s.semana?' · semana '+esc(s.semana):'')+'</span></span>'+ic('chev','chev')+'</summary>'+
+      (s.resumen?'<p class="hs-sum">'+esc(s.resumen)+'</p>':'')+'<ol class="exl">'+rows+'</ol></details>'; }).join('');
+}
+
+$('bkCopy').addEventListener('click',()=>{
+  const code='M100:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  const fb=()=>{ $('bkIn').value=code; $('bkIn').select(); $('bkMsg').textContent='Copia el código que aparece en el cuadro.'; };
+  try{ navigator.clipboard.writeText(code).then(()=>{ $('bkMsg').textContent='Código copiado. Pégalo en el otro dispositivo, en esta misma pantalla.'; },fb); }catch(e){ fb(); }
+});
+$('bkLoad').addEventListener('click',()=>{
+  try{
+    let v=$('bkIn').value.trim(); if(v.indexOf('M100:')===0) v=v.slice(5);
+    const o=JSON.parse(decodeURIComponent(escape(atob(v))));
+    if(!o||typeof o!=='object') throw new Error('x');
+    mergeIn(o); persist(); renderAll(); renderHist();
+    $('bkIn').value=''; $('bkMsg').textContent='Progreso cargado y unido al de este dispositivo.';
+  }catch(e){ $('bkMsg').textContent='Ese código no es válido. Cópialo entero otra vez.'; }
+});
+function renderAll(){ renderNow(); renderPhases(); renderResources(); updateProgress(); renderTopicList(); }
+fillWeekSelect();
+fillXpWeek();
+initKeypad();
+renderAll();
+showLesson(firstLesson());
+showTab(location.hash.slice(1));
+const wNow=WEEKS[Math.max(curWeek,1)-1];
+curTopic = S.last && (S.last==='mix'||TOPICS[S.last]) ? S.last : ((wNow&&wNow.gen[0])||'mix');
+nextEx(); renderTopicList();
+initRemote();
+initSample();
+initHist();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+})();
+</script>
+</body>
+</html>
