@@ -491,6 +491,27 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .ex-hist b{font-family:var(--f-mono);font-size:14px}
 .ex-hist b.good{color:var(--green-text)} .ex-hist b.mid{color:var(--amber-text)} .ex-hist b.low{color:var(--red-text)}
 
+/* Fase 2: notas del enunciado, Ruffini, raíces con índice y figuras */
+.qn{display:block;margin:10px auto 0;max-width:46ch;font-family:var(--f-ui);font-size:13.5px;line-height:1.45;font-weight:400;letter-spacing:0;color:var(--muted)}
+.qs{font-size:.8em}
+.nrad{display:inline-flex;align-items:flex-start;white-space:nowrap}
+.nrad>sup{font-size:.55em;line-height:1;margin:.05em -.5em 0 0;position:relative;z-index:1}
+.ruf{border-collapse:collapse;font-family:var(--f-math);font-size:17px;line-height:1.5;margin:6px 0}
+.ruf td{padding:2px 10px;text-align:right;min-width:2em}
+.ruf tr:nth-child(-n+2) td:first-child{border-right:1.5px solid currentColor}
+.ruf tr:nth-child(2) td{border-bottom:1.5px solid currentColor}
+.ruf td.rr{border-left:1.5px solid currentColor;font-weight:600}
+.fig{display:block;margin:6px auto 4px;max-width:100%;height:auto;overflow:visible}
+.fig text{font-family:var(--f-math);font-size:18px;fill:currentColor}
+.fig .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fig .rt{fill:none;stroke:currentColor;stroke-width:1.3}
+.fig .arc{fill:none;stroke:var(--accent);stroke-width:1.6}
+.fig .ac{fill:var(--accent-text);font-style:italic}
+.fig .gl{stroke:var(--border-strong);stroke-width:1}
+.fig .ax{stroke:var(--muted);stroke-width:1.4}
+.fig .tk{font-family:var(--f-ui);font-size:11px;fill:var(--muted)}
+.fig .fn{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.fig .dt{fill:var(--accent);stroke:var(--panel);stroke-width:2}
 /* Navegación inferior (móvil) */
 .bnav{display:none}
 .info-btn{display:none}
@@ -616,7 +637,7 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
         <div class="stats">
           <div class="stat"><b id="stN">0</b><span>ejercicios hechos</span></div>
           <div class="stat"><b id="stPct">—</b><span>de aciertos</span></div>
-          <div class="stat"><b id="stCtrl">0/2</b><span>controles aprobados</span></div>
+          <div class="stat"><b id="stCtrl">0/3</b><span>controles aprobados</span></div>
         </div>
       </aside>
     </div>
@@ -654,7 +675,7 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
         <article class="card lesson" id="lessonCard"></article>
         <div class="card claude-card" id="explainBox">
           <div class="cc-head"><span class="cc-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-            <div><h3>Explicación de cualquier semana con Claude</h3><p>Para los temas de la Fase 2 en adelante, que no tienen lección escrita. Copia la petición y pégala en Claude Code: te lo explico con el método completo para hacerlo en papel.</p></div></div>
+            <div><h3>Explicación de cualquier semana con Claude</h3><p>Para los temas de la Fase 3 en adelante, que todavía no tienen lección escrita. Copia la petición y pégala en Claude Code: te lo explico con el método completo para hacerlo en papel.</p></div></div>
           <div class="cl-row">
             <label class="wk-sel" for="xpWeek">Semana<select id="xpWeek"></select></label>
             <button class="btn btn-primary" id="xpGo" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Explícamelo</button>
@@ -708,7 +729,7 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 
         <div class="card claude-card" id="claudeBox">
           <div class="cc-head"><span class="cc-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-            <div><h3>Ejercicios de cualquier semana con Claude</h3><p>Para los temas que el generador no cubre (de la Fase 2 en adelante). Copia la petición y pégala en Claude Code: te pongo los ejercicios, te los corrijo y los guardo en tu historial.</p></div></div>
+            <div><h3>Ejercicios de cualquier semana con Claude</h3><p>Para los temas que el generador no cubre (de la Fase 3 en adelante). Copia la petición y pégala en Claude Code: te pongo los ejercicios, te los corrijo y los guardo en tu historial.</p></div></div>
           <div class="cl-row">
             <label class="wk-sel" for="clWeek">Semana<select id="clWeek"></select></label>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:var(--muted)">Dificultad
@@ -879,7 +900,7 @@ const curWeek=diffDays<0?0:Math.floor(diffDays/7)+1;
 const PHASES=[
  {id:0,name:'Números',short:'Números',level:'1.º–2.º ESO',from:1,to:3,goal:'Operar sin dudar con negativos, fracciones, potencias y raíces.',control:'20 ejercicios mezclados de esta fase con al menos 17 bien (85 %).',uses:'en todo. Cada ejercicio de la carrera acaba en una cuenta con fracciones, potencias o signos.'},
  {id:1,name:'Álgebra básica',short:'Álgebra',level:'2.º–3.º ESO',from:4,to:8,goal:'Resolver cualquier ecuación de primer y segundo grado y sistemas de dos ecuaciones.',control:'20 ejercicios mezclados de esta fase con al menos 17 bien (85 %).',uses:'para despejar fórmulas en Física y Electrónica (ley de Ohm, potencias, circuitos) y en toda el Álgebra Lineal.'},
- {id:2,name:'4.º de ESO de ciencias',short:'4.º ESO',level:'4.º ESO',from:9,to:14,goal:'Tener todas las herramientas que el bachillerato da por sabidas.',control:'Un examen de 4.º de ESO de Matemáticas Académicas (o Matemáticas B) con un 7 o más. Puedes pedir ejercicios a Claude en Practicar.',uses:'para simplificar en Cálculo. Los logaritmos salen en Electrónica (decibelios) y en Control.'},
+ {id:2,name:'4.º de ESO de ciencias',short:'4.º ESO',level:'4.º ESO',from:9,to:14,goal:'Tener todas las herramientas que el bachillerato da por sabidas.',control:'20 ejercicios mezclados de esta fase con al menos 17 bien (85 %). Para rematar, haz un examen de 4.º de ESO de Matemáticas Académicas (o Matemáticas B) y saca un 7 o más.',uses:'para simplificar en Cálculo. Los logaritmos salen en Electrónica (decibelios) y en Control.'},
  {id:3,name:'Matemáticas I',short:'Mates I',level:'1.º bachillerato',from:15,to:24,goal:'Dominar la trigonometría, los números complejos, los vectores, las funciones y las derivadas.',control:'Un examen final de Matemáticas I de 1.º de bachillerato con un 7 o más.',uses:'en el tema 1 de Álgebra Lineal (números complejos), en los circuitos de corriente alterna y en Física y Cálculo (derivadas).'},
  {id:4,name:'Matemáticas II',short:'Mates II',level:'2.º bachillerato',from:25,to:36,goal:'Llegar al nivel que UNIR da por hecho el primer día.',control:'Un examen de selectividad (EBAU o PAU) de Matemáticas II con un 6 o más.',uses:'en Álgebra Lineal (matrices y sistemas), Cálculo y Ecuaciones Diferenciales (integrales) y Fundamentos de Estadística (probabilidad).'},
  {id:5,name:'Puente a la carrera',short:'Puente',level:'Inicio del grado',from:37,to:41,goal:'Llegar con ventaja a Álgebra Lineal y a Física, que empiezan el primer día.',control:'Dos simulacros de selectividad de Matemáticas II aprobados y el cuaderno de errores repasado.',uses:'en el primer cuatrimestre de UNIR. MATLAB se usa en Cálculo y en Ecuaciones Diferenciales.'}
@@ -893,12 +914,12 @@ const WEEKS=[
  {t:'Ecuaciones de primer grado',items:['Con paréntesis','Con denominadores','Problemas que se resuelven con una ecuación'],gen:['ec1'],q:'ecuaciones de primer grado con parentesis y denominadores'},
  {t:'Sistemas de dos ecuaciones',items:['Sustitución, igualación y reducción','Problemas con sistemas'],gen:['sis'],q:'sistemas de ecuaciones sustitucion igualacion reduccion'},
  {t:'Ecuaciones de segundo grado',items:['Completas: la fórmula','Incompletas','Problemas'],gen:['ec2'],q:'ecuaciones de segundo grado completas e incompletas'},
- {t:'Polinomios',items:['División de polinomios','Regla de Ruffini y teorema del resto','Factorizar polinomios'],gen:[],q:'regla de ruffini factorizar polinomios'},
- {t:'Fracciones algebraicas',items:['Simplificar','Sumar y restar','Multiplicar y dividir'],gen:[],q:'fracciones algebraicas simplificar sumar restar'},
- {t:'Radicales y más ecuaciones',items:['Propiedades de los radicales','Racionalizar','Ecuaciones bicuadradas, con radicales y con x en el denominador'],gen:[],q:'radicales racionalizar ecuaciones bicuadradas'},
- {t:'Inecuaciones y logaritmos',items:['Inecuaciones de primer y segundo grado','Logaritmos: definición y propiedades'],gen:['log'],q:'logaritmos definicion propiedades'},
- {t:'Trigonometría básica',items:['Grados y radianes','Seno, coseno y tangente en el triángulo rectángulo','Resolver triángulos rectángulos'],gen:[],q:'razones trigonometricas 4 eso triangulo rectangulo'},
- {t:'Funciones',items:['Dominio, recorrido y lectura de gráficas','Rectas y parábolas','Funciones exponencial y logarítmica'],gen:[],q:'funciones lineales y cuadraticas 4 eso'},
+ {t:'Polinomios',items:['División de polinomios','Regla de Ruffini y teorema del resto','Factorizar polinomios'],gen:['pdiv','ruf','fact'],q:'regla de ruffini factorizar polinomios'},
+ {t:'Fracciones algebraicas',items:['Simplificar','Sumar y restar','Multiplicar y dividir'],gen:['falg','fasum','famul'],q:'fracciones algebraicas simplificar sumar restar'},
+ {t:'Radicales y más ecuaciones',items:['Propiedades de los radicales','Racionalizar','Ecuaciones bicuadradas, con radicales y con x en el denominador'],gen:['radp','racio','ecx'],q:'radicales racionalizar ecuaciones bicuadradas'},
+ {t:'Inecuaciones y logaritmos',items:['Inecuaciones de primer y segundo grado','Logaritmos: definición y propiedades'],gen:['inec','log','logp'],q:'logaritmos definicion propiedades'},
+ {t:'Trigonometría básica',items:['Grados y radianes','Seno, coseno y tangente en el triángulo rectángulo','Resolver triángulos rectángulos'],gen:['grad','trig','trit'],q:'razones trigonometricas 4 eso triangulo rectangulo'},
+ {t:'Funciones',items:['Dominio, recorrido y lectura de gráficas','Rectas y parábolas','Funciones exponencial y logarítmica'],gen:['fdom','recta','parab','fexp'],q:'funciones lineales y cuadraticas 4 eso'},
  {t:'Números reales y ecuaciones exponenciales',items:['Valor absoluto e intervalos','Ecuaciones exponenciales','Ecuaciones logarítmicas'],gen:[],q:'ecuaciones exponenciales y logaritmicas'},
  {t:'Trigonometría I',items:['Circunferencia unidad','Razones de cualquier ángulo','Fórmulas de la suma y del ángulo doble'],gen:[],q:'razones trigonometricas de cualquier angulo circunferencia goniometrica'},
  {t:'Trigonometría II',items:['Ecuaciones trigonométricas','Teoremas del seno y del coseno'],gen:[],q:'ecuaciones trigonometricas teorema del seno y del coseno',note:'Semana Santa (21–28 de marzo): puede ser una semana más ligera.'},
@@ -1144,6 +1165,481 @@ function genLog(){
   const N=k>=0?F(Math.pow(b,k)):F(1,Math.pow(b,-k));
   return {q:'log<sub>'+b+'</sub> '+(N.d===1?String(N.n):'('+frF(N)+')'), fields:[{ans:F(k)}], sol:'log<sub>'+b+'</sub> N = k significa '+b+'<sup>k</sup> = N.<br>Como '+b+'<sup>'+num(k)+'</sup> = '+frF(N)+', el resultado es <b>'+num(k)+'</b>.'+(k<0?'<br>Exponente negativo = fracción: '+b+'<sup>'+num(k)+'</sup> = '+frH(1,b+'<sup>'+(-k)+'</sup>')+'.':'')};
 }
+/* ---------- Fase 2: 4.º de ESO ---------- */
+const xp=c=>lin([[1,'x'],[c,'']]);
+const qsm=s=>'<span class="qs">'+s+'</span>';
+const qn=s=>'<span class="qn">'+s+'</span>';
+const NEGN='Si un número es negativo, escríbelo con el signo menos: x − 3 → −3.';
+const BR3='<br>&nbsp;&nbsp;&nbsp;';
+function nrad(n,x){ return n===2?rad(x):'<span class="nrad"><sup>'+n+'</sup>'+rad(x)+'</span>'; }
+function divisors(n){ n=Math.abs(n); const d=[]; for(let i=1;i<=n;i++) if(n%i===0) d.push(i); return d; }
+function isPowOf(n,b){ if(n<1) return false; while(n%b===0) n/=b; return n===1; }
+function pval(P,x){ return P.reduce((s,c)=>s*x+c,0); }
+/* P(c) escrito término a término: expr = sustitución, sum = valores */
+function pvalSteps(P,c){
+  const deg=P.length-1; let expr='', sum='', first=true;
+  P.forEach((k,i)=>{ const p=deg-i; if(k===0) return; const v=k*Math.pow(c,p), a=Math.abs(k);
+    const pw=p===0?'':(p===1?pn(c):pn(c)+'<sup>'+p+'</sup>'), t=p===0?String(a):((a===1?'':a+' · ')+pw);
+    expr+=first?(k<0?M:'')+t:(k<0?' − ':' + ')+t; sum+=first?num(v):st(v); first=false; });
+  return {expr:expr||'0', sum:sum||'0', v:pval(P,c)};
+}
+const ev=(x,k)=>k===0?num(x):pn(x)+st(k);
+/* Tabla de Ruffini */
+function rufTable(c,P){
+  const n=P.length, mid=[null], bot=[P[0]];
+  for(let i=1;i<n;i++){ const m=bot[i-1]*c; mid.push(m); bot.push(P[i]+m); }
+  const td=(v,cl)=>'<td'+(cl?' class="'+cl+'"':'')+'>'+(v===null?'':num(v))+'</td>';
+  const html='<table class="ruf"><tr><td></td>'+P.map(v=>td(v)).join('')+'</tr><tr><td>'+num(c)+'</td>'+mid.map(v=>td(v)).join('')+'</tr><tr><td></td>'+bot.map((v,i)=>td(v,i===n-1?'rr':'')).join('')+'</tr></table>';
+  let steps='Baja el '+num(P[0])+'.';
+  for(let i=1;i<n;i++) steps+=' '+pn(bot[i-1])+' · '+pn(c)+' = '+num(mid[i])+' → '+num(P[i])+st(mid[i])+' = '+num(bot[i])+'.';
+  return {html:html, steps:steps, Q:bot.slice(0,n-1), r:bot[n-1]};
+}
+/* Fórmula de segundo grado con raíces enteras */
+function quadSol(a,b,c,v){
+  v=v||'x';
+  const D=b*b-4*a*c, sq=Math.round(Math.sqrt(D)), fac=4*a*c, r1=(-b+sq)/(2*a), r2=(-b-sq)/(2*a);
+  const html='Fórmula con a = '+num(a)+', b = '+num(b)+', c = '+num(c)+':'+BR3+'b<sup>2</sup> − 4ac = '+pn(b)+'<sup>2</sup> − 4 · '+pn(a)+' · '+pn(c)+' = '+(b*b)+(fac>=0?' − '+fac:' + '+(-fac))+' = '+D+' → '+rad(D)+' = '+sq+BR3+v+' = '+frH(num(-b)+' ± '+sq,2*a)+' → '+v+'₁ = '+num(r1)+', '+v+'₂ = '+num(r2);
+  return {html:html, r1:r1, r2:r2};
+}
+/* Triángulo rectángulo: ángulo recto abajo a la derecha */
+function triSvg(o){
+  let W=200, H=W*o.V/o.Hz; if(H>130){ H=130; W=H*o.Hz/o.V; }
+  W=Math.round(W); H=Math.round(H);
+  const f=n=>Math.round(n*10)/10, x0=34, y0=H+18, Ax=x0, Ay=y0, Cx=x0+W, Cy=y0, Bx=Cx, By=y0-H, L=Math.hypot(W,H), vw=W+80, vh=H+46, r=28;
+  let s='<svg class="fig" viewBox="0 0 '+vw+' '+vh+'" width="'+vw+'" height="'+vh+'" role="img" aria-label="Triángulo rectángulo">';
+  s+='<path class="ln" d="M'+Ax+' '+Ay+'L'+Cx+' '+Cy+'L'+Bx+' '+By+'Z"/><path class="rt" d="M'+(Cx-12)+' '+Cy+'V'+(Cy-12)+'H'+Cx+'"/>';
+  if(o.at==='A'){ const ux=W/L, uy=-H/L, bx=1+ux, by=uy, bl=Math.hypot(bx,by);
+    s+='<path class="arc" d="M'+(Ax+r)+' '+Ay+'A'+r+' '+r+' 0 0 0 '+f(Ax+r*ux)+' '+f(Ay+r*uy)+'"/><text class="ac" x="'+f(Ax+46*bx/bl)+'" y="'+f(Ay+46*by/bl+6)+'" text-anchor="middle">'+o.ang+'</text>'; }
+  else if(o.at==='B'){ const ux=-W/L, uy=H/L, bx=ux, by=1+uy, bl=Math.hypot(bx,by);
+    s+='<path class="arc" d="M'+Bx+' '+(By+r)+'A'+r+' '+r+' 0 0 1 '+f(Bx+r*ux)+' '+f(By+r*uy)+'"/><text class="ac" x="'+f(Bx+46*bx/bl)+'" y="'+f(By+46*by/bl+6)+'" text-anchor="middle">'+o.ang+'</text>'; }
+  if(o.lh) s+='<text x="'+f(Ax+W/2)+'" y="'+(Ay+24)+'" text-anchor="middle">'+o.lh+'</text>';
+  if(o.lv) s+='<text x="'+(Cx+10)+'" y="'+f(Cy-H/2+6)+'">'+o.lv+'</text>';
+  if(o.lhy){ const mx=(Ax+Bx)/2, my=(Ay+By)/2; s+='<text x="'+f(mx-17*H/L)+'" y="'+f(my-17*W/L+6)+'" text-anchor="middle">'+o.lhy+'</text>'; }
+  return s+'</svg>';
+}
+/* Cuadrícula de −5 a 5 con una recta o una línea quebrada */
+function gridSvg(o){
+  const N=5, u=24, p=16, S=2*N*u+2*p, X=x=>p+(x+N)*u, Y=y=>p+(N-y)*u, f=v=>Math.round(v*10)/10;
+  let s='<svg class="fig" viewBox="0 0 '+S+' '+S+'" width="'+S+'" height="'+S+'" role="img" aria-label="Gráfica en una cuadrícula">';
+  for(let i=-N;i<=N;i++){ if(i===0) continue; s+='<line class="gl" x1="'+X(i)+'" y1="'+Y(-N)+'" x2="'+X(i)+'" y2="'+Y(N)+'"/><line class="gl" x1="'+X(-N)+'" y1="'+Y(i)+'" x2="'+X(N)+'" y2="'+Y(i)+'"/>'; }
+  s+='<line class="ax" x1="'+X(-N)+'" y1="'+Y(0)+'" x2="'+X(N)+'" y2="'+Y(0)+'"/><line class="ax" x1="'+X(0)+'" y1="'+Y(-N)+'" x2="'+X(0)+'" y2="'+Y(N)+'"/>';
+  for(let i=-N+1;i<N;i++){ if(i===0) continue; s+='<text class="tk" x="'+X(i)+'" y="'+(Y(0)+14)+'" text-anchor="middle">'+num(i)+'</text><text class="tk" x="'+(X(0)-5)+'" y="'+(Y(i)+4)+'" text-anchor="end">'+num(i)+'</text>'; }
+  s+='<text class="tk" x="'+(X(N)-3)+'" y="'+(Y(0)-6)+'" text-anchor="end">x</text><text class="tk" x="'+(X(0)+6)+'" y="'+(Y(N)+11)+'">y</text>';
+  if(o.line){ const m=o.line[0], n=o.line[1]; let xs=-N, xe=N; if(m!==0){ const xa=(-N-n)/m, xb=(N-n)/m; xs=Math.max(-N,Math.min(xa,xb)); xe=Math.min(N,Math.max(xa,xb)); }
+    s+='<line class="fn" x1="'+f(X(xs))+'" y1="'+f(Y(m*xs+n))+'" x2="'+f(X(xe))+'" y2="'+f(Y(m*xe+n))+'"/>'; }
+  if(o.poly) s+='<polyline class="fn" points="'+o.poly.map(q=>f(X(q[0]))+','+f(Y(q[1]))).join(' ')+'"/>';
+  (o.dots||[]).forEach(q=>{ s+='<circle class="dt" cx="'+f(X(q[0]))+'" cy="'+f(Y(q[1]))+'" r="4"/>'; });
+  return s+'</svg>';
+}
+function pfac(n){ const f=[]; for(let p=2;n>1;p++){ let e=0; while(n%p===0){ n/=p; e++; } if(e) f.push([p,e]); } return f; }
+const pfacH=f=>f.map(q=>q[0]+(q[1]>1?'<sup>'+q[1]+'</sup>':'')).join(' · ');
+const TRIPLES=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29],[12,16,20]];
+const fCoef=f=>(f.n<0?M:'')+(f.d===1?(Math.abs(f.n)===1?'':String(Math.abs(f.n))):frH(Math.abs(f.n),f.d));
+function lineStr(m,n){
+  let s=''; if(m.n!==0) s=fCoef(m)+'x';
+  if(n.n!==0||!s){ const t=n.d===1?String(Math.abs(n.n)):frH(Math.abs(n.n),n.d); s+=s?(n.n<0?' − ':' + ')+t:(n.n<0?M:'')+t; }
+  return 'y = '+s;
+}
+const fP=f=>f.n<0?'('+frF(f)+')':frF(f);
+const simpTo=(n,d)=>{ const a=fr(n,d), b=frF(F(n,d)); return a===b?a:a+' = '+b; };
+
+/* S9 · Polinomios */
+function genPdiv(){
+  const a=pick([1,1,2,3]), b=RNZ(-5,5), p=RNZ(-4,4), q=RNZ(-5,5);
+  let r=R(-6,6), s=R(-9,9); if(Math.random()<.2){ r=0; s=0; }
+  const P=[a,a*p+b,a*q+b*p+r,b*q+s], D=poly([1,p,q]), ax=(a===1?'':a)+'x', s1=poly([a,a*p,a*q,0]), r1=poly([b,b*p+r,b*q+s]), s2=poly([b,b*p,b*q]), Rx=poly([r,s]), Cx=poly([a,b]);
+  return {q:qsm('P(x) = '+poly(P)+'<br>Q(x) = '+D+'<br>C(x) = '+blank()+'x + '+blank()+' &nbsp; R(x) = '+blank()+'x + '+blank())+qn('Divide P(x) entre Q(x): C(x) es el cociente y R(x), el resto. '+NEGN),
+    fields:[{label:'Hueco 1',ans:F(a)},{label:'Hueco 2',ans:F(b)},{label:'Hueco 3',ans:F(r)},{label:'Hueco 4',ans:F(s)}],
+    ansH:'C(x) = '+Cx+' &nbsp; R(x) = '+Rx, meta:{a:a,b:b,r:r,s:s,p:p,q:q,P:P},
+    sol:'Se hace como una división larga de números. En cada paso mira solo el primer término.<br>'+
+     '1. '+poly([a,0,0,0])+' : x<sup>2</sup> = <b>'+ax+'</b> (primer término del cociente)<br>'+
+     '2. Multiplica '+ax+' por todo el divisor: '+ax+' · ('+D+') = '+s1+'<br>'+
+     '3. Réstalo a P(x): cambia el signo de cada término de abajo y suma.'+BR3+'('+poly(P)+') − ('+s1+') = '+r1+'<br>'+
+     '4. Sigue con lo que queda: '+poly([b,0,0])+' : x<sup>2</sup> = <b>'+num(b)+'</b> (segundo término del cociente)<br>'+
+     '5. Multiplica: '+pn(b)+' · ('+D+') = '+s2+'<br>'+
+     '6. Resta: ('+r1+') − ('+s2+') = '+Rx+'<br>'+
+     '7. '+(r||s?Rx+' tiene grado menor que x<sup>2</sup>: es el resto y se para aquí.':'Queda 0: la división es exacta.')+'<br>'+
+     'Cociente C(x) = <b>'+Cx+'</b> &nbsp; Resto R(x) = <b>'+Rx+'</b>'+chk('('+D+') · ('+Cx+')'+(r||s?' + ('+Rx+')':'')+' = P(x)')};
+}
+function genRuf(){
+  const v=R(1,3), c=RNZ(-3,3), dv=xp(-c);
+  if(v===1){
+    const P=[pick([1,1,2]),R(-6,6),R(-6,6),RNZ(-8,8)]; if(Math.random()<.3) P[pick([1,2])]=0;
+    const t=rufTable(c,P), Cx=poly(t.Q);
+    return {q:qsm('('+poly(P)+') : ('+dv+')<br>C(x) = '+blank()+'x<sup>2</sup> + '+blank()+'x + '+blank()+' &nbsp; Resto = '+blank())+qn('Hazlo con Ruffini. '+NEGN),
+      fields:[{label:'Hueco 1',ans:F(t.Q[0])},{label:'Hueco 2',ans:F(t.Q[1])},{label:'Hueco 3',ans:F(t.Q[2])},{label:'Resto',ans:F(t.r)}],
+      ansH:'C(x) = '+Cx+' &nbsp; Resto = '+num(t.r), meta:{v:1,c:c,P:P},
+      sol:'1. Coeficientes de P(x) en orden, sin saltarte ninguno: '+P.map(num).join(', ')+(P.indexOf(0)>0?' (el grado que falta lleva un 0)':'')+'<br>'+
+       '2. A la izquierda va el número que hace 0 al divisor: '+dv+' = 0 → x = '+num(c)+'<br>'+
+       '3. '+t.steps+t.html+
+       '4. El último número de abajo es el resto. Los otros son el cociente, con un grado menos que P(x).<br>'+
+       'C(x) = <b>'+Cx+'</b> &nbsp; Resto = <b>'+num(t.r)+'</b>'};
+  }
+  if(v===2){ const P=[pick([1,1,2]),R(-5,5),R(-6,6),RNZ(-8,8)], e=pvalSteps(P,c);
+    return {q:'¿Cuál es el resto de dividir P(x) = '+poly(P)+' entre '+dv+'?', text:true, fields:[{label:'Resto =',ans:F(e.v)}], meta:{v:2,c:c,P:P},
+      sol:'Teorema del resto: el resto de dividir P(x) entre (x − a) es P(a). No hace falta dividir.<br>1. a es el número que hace 0 al divisor: '+dv+' = 0 → a = '+num(c)+'<br>2. Sustituye x por '+num(c)+', siempre con paréntesis si es negativo:'+BR3+'P('+num(c)+') = '+e.expr+BR3+'= '+e.sum+' = <b>'+num(e.v)+'</b>'};
+  }
+  const P0=[1,R(-5,5),R(-6,6),0], e=pvalSteps(P0,c), k=-e.v;
+  return {q:'¿Cuánto tiene que valer k para que P(x) = '+poly(P0)+' + k sea divisible entre '+dv+'?', text:true, fields:[{label:'k =',ans:F(k)}], meta:{v:3,c:c,P:P0},
+    sol:'Divisible quiere decir que el resto es 0. Por el teorema del resto, el resto es P('+num(c)+').<br>1. Sustituye x por '+num(c)+':'+BR3+'P('+num(c)+') = '+e.expr+' + k = '+e.sum+' + k = '+num(e.v)+' + k<br>2. Iguala a 0: '+num(e.v)+' + k = 0 → k = <b>'+num(k)+'</b>'};
+}
+function genFact(){
+  const pickR=ex=>{ let r; do{ r=RNZ(-4,4); }while(ex.indexOf(r)>=0); return r; };
+  if(Math.random()<.35){
+    const r1=pickR([]), r2=pickR([r1]), b=-(r1+r2), c=r1*r2, P=[1,b,c,0], Qs=quadSol(1,b,c), rs=[0,r1,r2].sort((x,y)=>x-y);
+    return {q:qsm('P(x) = '+poly(P))+qn('Escribe sus tres raíces (los valores de x que hacen P(x) = 0), en cualquier orden.'),
+      fields:[{label:'x₁ =',ans:F(0)},{label:'x₂ =',ans:F(r1)},{label:'x₃ =',ans:F(r2)}], unordered:true, meta:{v:2,P:P},
+      ansH:'x = '+rs.map(num).join(', ')+' → P(x) = x('+xp(-r1)+')('+xp(-r2)+')',
+      sol:'1. No hay número suelto: saca x factor común → P(x) = x('+poly([1,b,c])+')<br>2. Primera raíz: x = 0<br>3. Las otras salen de '+poly([1,b,c])+' = 0.'+BR3+Qs.html+'<br>Raíces: <b>'+rs.map(num).join(', ')+'</b><br>Factorizado: P(x) = <b>x('+xp(-r1)+')('+xp(-r2)+')</b>'};
+  }
+  const r1=pickR([]), r2=pickR([r1]), r3=pickR([r1,r2]), P=[1,-(r1+r2+r3),r1*r2+r1*r3+r2*r3,-r1*r2*r3];
+  const dv=divisors(P[3]); let tries='', first=null;
+  for(const d of dv){ for(const c of [d,-d]){ if(first!==null) break; const v=pval(P,c); if(v===0) first=c; else tries+='P('+num(c)+') = '+num(v)+' ≠ 0 · '; } if(first!==null) break; }
+  const t=rufTable(first,P), Q=t.Q, Qs=quadSol(Q[0],Q[1],Q[2]), rs=[r1,r2,r3].sort((x,y)=>x-y);
+  return {q:qsm('P(x) = '+poly(P))+qn('Escribe sus tres raíces (los valores de x que hacen P(x) = 0), en cualquier orden.'),
+    fields:[{label:'x₁ =',ans:F(r1)},{label:'x₂ =',ans:F(r2)},{label:'x₃ =',ans:F(r3)}], unordered:true, meta:{v:1,P:P},
+    ansH:'x = '+rs.map(num).join(', ')+' → P(x) = '+rs.map(r=>'('+xp(-r)+')').join(''),
+    sol:'1. Las raíces enteras están entre los divisores del número suelto, '+num(P[3])+': ±'+dv.join(', ±')+'<br>'+
+     '2. Pruébalos en orden con el teorema del resto hasta que uno dé 0:'+BR3+tries+'P('+num(first)+') = 0 ✓<br>'+
+     '3. Divide entre '+xp(-first)+' con Ruffini: '+t.steps+t.html+'Queda '+poly(Q)+' y resto 0.<br>'+
+     '4. Resuelve '+poly(Q)+' = 0:'+BR3+Qs.html+'<br>'+
+     'Raíces: <b>'+rs.map(num).join(', ')+'</b><br>Factorizado: P(x) = <b>'+rs.map(r=>'('+xp(-r)+')').join('')+'</b>'};
+}
+
+/* S10 · Fracciones algebraicas */
+const twoNums=(S,P,u,w)=>'dos números que multiplicados den '+num(P)+' y sumados den '+num(S)+': '+num(u)+' y '+num(w)+' → ('+xp(u)+')('+xp(w)+')';
+function genFalg(){
+  if(Math.random()<.65){
+    let a,b,c; do{ a=RNZ(-6,6); b=RNZ(-6,6); c=RNZ(-6,6); }while(a===b||a===c||b===c);
+    const N=[1,a+b,a*b], D=[1,a+c,a*c];
+    return {q:qsm(frH(poly(N),poly(D)))+'<br>= '+frH('x + '+blank(),'x + '+blank())+qn('Simplifica. '+NEGN),
+      fields:[{label:'Arriba',ans:F(b)},{label:'Abajo',ans:F(c)}], ansH:frH(xp(b),xp(c)), meta:{v:1,a:a,b:b,c:c},
+      sol:'Solo se pueden tachar factores (paréntesis que multiplican a todo), así que primero factoriza arriba y abajo.<br>'+
+       '1. Arriba, '+poly(N)+': '+twoNums(a+b,a*b,a,b)+'<br>'+
+       '2. Abajo, '+poly(D)+': '+twoNums(a+c,a*c,a,c)+'<br>'+
+       '3. '+frH('('+xp(a)+')('+xp(b)+')','('+xp(a)+')('+xp(c)+')')+' → tacha ('+xp(a)+'), que está arriba y abajo.<br>Resultado: <b>'+frH(xp(b),xp(c))+'</b>'};
+  }
+  const k=R(2,6), m=R(1,7), e=pick([1,-1]), top=lin([[k,'x'],[k*e*m,'']]);
+  return {q:qsm(frH(top,'x<sup>2</sup> − '+(m*m)))+'<br>= '+frH(blank(),'x + '+blank())+qn('Simplifica. '+NEGN),
+    fields:[{label:'Arriba',ans:F(k)},{label:'Abajo',ans:F(-e*m)}], ansH:frH(k,xp(-e*m)), meta:{v:2,k:k,m:m,e:e},
+    sol:'Primero factoriza arriba y abajo; luego tacha lo que se repite.<br>'+
+     '1. Arriba hay factor común '+k+': '+top+' = '+k+'('+xp(e*m)+')<br>'+
+     '2. Abajo hay una diferencia de cuadrados, a<sup>2</sup> − b<sup>2</sup> = (a + b)(a − b): x<sup>2</sup> − '+(m*m)+' = (x + '+m+')(x − '+m+')<br>'+
+     '3. '+frH(k+'('+xp(e*m)+')','(x + '+m+')(x − '+m+')')+' → tacha ('+xp(e*m)+').<br>Resultado: <b>'+frH(k,xp(-e*m))+'</b>'};
+}
+function genFasum(){
+  let a,b,sg,p,q; do{ a=R(1,6); b=R(1,6); sg=pick([1,-1]); p=RNZ(-6,6); q=RNZ(-6,6); }while(p===q||a+sg*b===0);
+  const X=a+sg*b, K=a*q+sg*b*p, den='('+xp(p)+')('+xp(q)+')', op=sg>0?' + ':' − ', n1=lin([[a,'x'],[a*q,'']]), n2=lin([[b,'x'],[b*p,'']]), res=lin([[X,'x'],[K,'']]);
+  return {q:frH(a,xp(p))+op+frH(b,xp(q))+'<br>= '+frH(blank()+'x + '+blank(),den)+qn(NEGN),
+    fields:[{label:'Hueco 1',ans:F(X)},{label:'Hueco 2',ans:F(K)}], ansH:frH(res,den), meta:{a:a,b:b,p:p,q:q,sg:sg},
+    sol:'1. Denominador común: como no comparten nada, multiplica los dos → '+den+'<br>'+
+     '2. A la primera fracción le falta ('+xp(q)+'): multiplica su numerador por él → '+a+'('+xp(q)+') = '+n1+'<br>'+
+     '3. A la segunda le falta ('+xp(p)+') → '+b+'('+xp(p)+') = '+n2+'<br>'+
+     '4. Junta los numeradores'+(sg<0?'. El menos va delante de todo el paréntesis y cambia sus dos signos':'')+':'+BR3+n1+op+'('+n2+') = '+lin([[a,'x'],[a*q,''],[sg*b,'x'],[sg*b*p,'']])+' = '+res+'<br>'+
+     'Resultado: <b>'+frH(res,den)+'</b>'};
+}
+function genFamul(){
+  let a,b,c,d; do{ a=RNZ(-5,5); b=RNZ(-5,5); c=RNZ(-5,5); d=RNZ(-5,5); }while(new Set([a,b,c,d]).size<4);
+  const N1=poly([1,a+b,a*b]), N2=poly([1,b+d,b*d]), mul=Math.random()<.5, P=s=>'('+s+')';
+  const q=mul?frH(N1,xp(c))+' · '+frH(xp(c),N2):frH(N1,xp(c))+' : '+frH(N2,xp(c));
+  return {q:qsm(q)+'<br>= '+frH('x + '+blank(),'x + '+blank())+qn(NEGN),
+    fields:[{label:'Arriba',ans:F(a)},{label:'Abajo',ans:F(d)}], ansH:frH(xp(a),xp(d)), meta:{a:a,b:b,c:c,d:d,mul:mul},
+    sol:(mul?'':'0. Dividir es multiplicar por la segunda dada la vuelta: '+frH(N1,xp(c))+' · '+frH(xp(c),N2)+'<br>')+
+     '1. Factoriza lo que se pueda. Para '+N1+', busca '+twoNums(a+b,a*b,a,b)+BR3+'Para '+N2+', '+twoNums(b+d,b*d,b,d)+'<br>'+
+     '2. Multiplica en recto, sin hacer las cuentas: '+frH(P(xp(a))+P(xp(b))+P(xp(c)),P(xp(c))+P(xp(b))+P(xp(d)))+'<br>'+
+     '3. Tacha los factores que están arriba y abajo: ('+xp(b)+') y ('+xp(c)+').<br>Resultado: <b>'+frH(xp(a),xp(d))+'</b>'};
+}
+
+/* S11 · Radicales y más ecuaciones */
+function genRadp(){
+  const v=R(1,4), m=pick([2,3,5,6,7]);
+  const ext=k=>k===1?rad(m)+' ya está simplificada':rad(k*k*m)+' = '+rad((k*k)+' · '+m)+' = '+rad(k*k)+' · '+rad(m)+' = '+k+rad(m);
+  if(v===1){ const k=R(2,7), N=k*k*m, f=pfac(N), outs=f.filter(q=>q[1]>=2).map(q=>q[0]+(q[1]>=4?'<sup>'+Math.floor(q[1]/2)+'</sup>':'')), outS=outs.join(' · ');
+    return {q:rad(N)+' = '+blank()+rad(m), fields:[{label:'Número de fuera',ans:F(k)}], meta:{v:1,k:k,m:m},
+      sol:'1. Descompón '+N+' en factores primos: '+N+' = '+pfacH(f)+'<br>'+
+       '2. Cada pareja de factores iguales sale fuera de la raíz como uno solo (fuera va la mitad del exponente). Lo que se queda sin pareja sigue dentro.<br>'+
+       '3. Fuera: '+(outS===String(k)?k:outS+' = '+k)+' &nbsp; · &nbsp; Dentro: '+m+'<br>'+rad(N)+' = <b>'+k+rad(m)+'</b>'+chk(k+'<sup>2</sup> · '+m+' = '+(k*k)+' · '+m+' = '+N)};
+  }
+  if(v===2){ let k1,k2; do{ k1=R(1,5); k2=R(1,5); }while(k1===k2); const sg=pick([1,-1]), res=k1+sg*k2, op=sg>0?' + ':' − ', tk=k=>(k===1?'':k)+rad(m);
+    return {q:rad(k1*k1*m)+op+rad(k2*k2*m)+' = '+blank()+rad(m), fields:[{label:'Número de delante',ans:F(res)}], meta:{v:2,k1:k1,k2:k2,sg:sg,m:m},
+      sol:'Solo se suman o restan raíces iguales. Primero saca factores de cada una.<br>'+
+       '1. '+ext(k1)+'<br>2. '+ext(k2)+'<br>'+
+       '3. Ahora las dos llevan '+rad(m)+': opera solo los números de delante, como en 2x + 3x = 5x.'+BR3+tk(k1)+op+tk(k2)+' = ('+k1+op+k2+')'+rad(m)+' = <b>'+(res===1?'':res===-1?M:num(res))+rad(m)+'</b>'};
+  }
+  if(v===3){ let s1,s2; do{ s1=R(1,4); s2=R(1,4); }while(s1===s2); const A=m*s1*s1, B=m*s2*s2, T=m*s1*s2;
+    return {q:rad(A)+' · '+rad(B), fields:[{ans:F(T)}], meta:{v:3},
+      sol:'1. Raíz por raíz es la raíz del producto: '+rad(A)+' · '+rad(B)+' = '+rad(A+' · '+B)+' = '+rad(A*B)+'<br>2. '+(A*B)+' es un cuadrado perfecto: '+T+' · '+T+' = '+(A*B)+'<br>'+rad(A*B)+' = <b>'+T+'</b>'};
+  }
+  const n=pick([2,3,3,4,5]); let e; do{ e=R(1,7); }while(e%n===0);
+  return {q:nrad(n,'x<sup>'+e+'</sup>')+' = x<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(e,n)}], meta:{v:4,e:e,n:n},
+    sol:'Una raíz es una potencia de exponente fraccionario: el exponente de dentro va arriba y el índice de la raíz, abajo.<br>'+
+     nrad('n','x<sup>m</sup>')+' = x<sup>m/n</sup>'+(n===2?' &nbsp; (si la raíz no lleva número, el índice es 2)':'')+'<br>'+
+     nrad(n,'x<sup>'+e+'</sup>')+' = x<sup>'+e+'/'+n+'</sup> → exponente <b>'+frF(F(e,n))+'</b>'};
+}
+function genRacio(){
+  if(Math.random()<.45){ const m=pick([2,3,5,6,7,10]), k=R(1,12), c=F(k,m);
+    return {q:frH(k,rad(m))+' = '+blank()+' · '+rad(m), fields:[{label:'Número de delante',ans:c}], meta:{v:1,k:k,m:m},
+      sol:'Racionalizar es quitar la raíz de abajo.<br>'+
+       '1. Multiplica arriba y abajo por '+rad(m)+' (así la fracción no cambia): '+frH(k+' · '+rad(m),rad(m)+' · '+rad(m))+'<br>'+
+       '2. Abajo, '+rad(m)+' · '+rad(m)+' = '+m+' → '+frH(k+rad(m),m)+'<br>'+
+       '3. El número de delante es '+simpTo(k,m)+'<br>Resultado: <b>'+frF(c)+' · '+rad(m)+'</b>'};
+  }
+  const m=pick([2,3,5,6,7]); let n; do{ n=R(1,3); }while(n*n===m);
+  const den=m-n*n, sg=pick([1,-1]), k=Math.random()<.6?Math.abs(den)*R(1,3):R(1,6), c=F(k,den);
+  const bot=rad(m)+(sg>0?' + ':' − ')+n, conj=rad(m)+(sg>0?' − ':' + ')+n;
+  return {q:frH(k,bot)+' = '+blank()+' · ('+conj+')', fields:[{label:'Número de delante',ans:c}], meta:{v:2,k:k,den:den,m:m,n:n,sg:sg},
+    sol:'Racionalizar es quitar la raíz de abajo. Si abajo hay una suma o una resta, se usa el conjugado: lo mismo con el signo del medio cambiado.<br>'+
+     '1. Multiplica arriba y abajo por ('+conj+'): '+frH(k+'('+conj+')','('+bot+')('+conj+')')+'<br>'+
+     '2. Abajo es suma por diferencia, (a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>:'+BR3+'('+rad(m)+')<sup>2</sup> − '+n+'<sup>2</sup> = '+m+' − '+(n*n)+' = '+num(den)+'<br>'+
+     '3. Queda '+frH(k+'('+conj+')',num(den))+'. El número de delante es '+simpTo(k,den)+'<br>Resultado: <b>'+frF(c)+' · ('+conj+')</b>'};
+}
+function genEcx(){
+  const v=R(1,4);
+  if(v===1){ let a,b; do{ a=R(1,5); b=R(1,5); }while(a===b); const A=a*a, B=b*b, S=A+B, P=A*B, Qs=quadSol(1,-S,P,'t'), hi=Math.max(a,b), lo=Math.min(a,b);
+    return {q:'x<sup>4</sup> − '+S+'x<sup>2</sup> + '+P+' = 0'+qn('Tiene cuatro soluciones. Escríbelas en cualquier orden.'),
+      fields:[{label:'x₁ =',ans:F(a)},{label:'x₂ =',ans:F(-a)},{label:'x₃ =',ans:F(b)},{label:'x₄ =',ans:F(-b)}], unordered:true, meta:{v:1},
+      ansH:'x = ±'+hi+' y x = ±'+lo,
+      sol:'Es bicuadrada: solo tiene x<sup>4</sup>, x<sup>2</sup> y un número.<br>'+
+       '1. Cambio de variable: t = x<sup>2</sup> (entonces x<sup>4</sup> = t<sup>2</sup>) → t<sup>2</sup> − '+S+'t + '+P+' = 0<br>'+
+       '2. Resuélvela como una de segundo grado:'+BR3+Qs.html+'<br>'+
+       '3. Deshaz el cambio: x<sup>2</sup> = '+(hi*hi)+' → x = ±'+hi+' &nbsp; · &nbsp; x<sup>2</sup> = '+(lo*lo)+' → x = ±'+lo+'<br>'+
+       'Soluciones: <b>'+hi+', '+M+hi+', '+lo+', '+M+lo+'</b>'};
+  }
+  if(v===2){ const a=R(1,5), c=R(1,9), A=a*a, B=c-A, P=-A*c, Qs=quadSol(1,B,P,'t');
+    return {q:poly([1,0,B,0,P])+' = 0'+qn('Escribe las soluciones en cualquier orden.'),
+      fields:[{label:'x₁ =',ans:F(a)},{label:'x₂ =',ans:F(-a)}], unordered:true, meta:{v:2}, ansH:'x = '+a+' y x = '+M+a,
+      sol:'Es bicuadrada: solo tiene x<sup>4</sup>, x<sup>2</sup> y un número.<br>'+
+       '1. Cambio de variable: t = x<sup>2</sup> → '+poly([1,B,P]).replace(/x/g,'t')+' = 0<br>'+
+       '2. Resuélvela:'+BR3+Qs.html+'<br>'+
+       '3. Deshaz el cambio: x<sup>2</sup> = '+A+' → x = ±'+a+' &nbsp; · &nbsp; x<sup>2</sup> = '+M+c+' no tiene solución (un cuadrado nunca es negativo)<br>'+
+       'Soluciones: <b>'+a+' y '+M+a+'</b>'};
+  }
+  if(v===3){ const t=R(2,5), d=R(-3,4), x0=d+t, c=t*t-x0, x1=d+1-t, B=-(2*d+1), C=d*d-c, Qs=quadSol(1,B,C), Rr=xp(-d);
+    return {q:rad(xp(c))+' = '+Rr+qn('Ojo: al elevar al cuadrado puede aparecer una solución falsa. Escribe solo la que vale.'),
+      fields:[{label:'x =',ans:F(x0)}], meta:{v:3,x1:x1,x0:x0,c:c,d:d},
+      sol:'1. La raíz ya está sola en un lado. Eleva los dos lados al cuadrado: '+xp(c)+' = ('+Rr+')<sup>2</sup><br>'+
+       '2. Desarrolla'+(d===0?'':' con la identidad notable')+': '+xp(c)+' = '+poly([1,-2*d,d*d])+'<br>'+
+       '3. Pasa todo a un lado: '+poly([1,B,C])+' = 0'+BR3+Qs.html+'<br>'+
+       '4. Comprueba cada una en la ecuación original:'+BR3+'x = '+num(x0)+': '+rad(ev(x0,c))+' = '+rad(t*t)+' = '+t+' y '+ev(x0,-d)+' = '+t+' ✓'+BR3+'x = '+num(x1)+': '+rad(ev(x1,c))+' = '+rad((t-1)*(t-1))+' = '+(t-1)+', pero '+ev(x1,-d)+' = '+num(1-t)+' ✗<br>'+
+       'Solo vale <b>x = '+num(x0)+'</b>'};
+  }
+  let r1,r2; do{ r1=RNZ(-6,6); r2=RNZ(-6,6); }while(r1===r2);
+  const s=r1+r2, p=r1*r2, Qs=quadSol(1,-s,p);
+  return {q:'x '+(p<0?'− ':'+ ')+frH(Math.abs(p),'x')+' = '+num(s)+qn('Escribe las dos soluciones en cualquier orden.'),
+    fields:[{label:'x₁ =',ans:F(r1)},{label:'x₂ =',ans:F(r2)}], unordered:true, meta:{v:4,s:s,p:p}, ansH:'x = '+num(r1)+' y x = '+num(r2),
+    sol:'1. Quita el denominador: multiplica todos los términos por x (x no puede valer 0):'+BR3+'x · x '+(p<0?'− ':'+ ')+Math.abs(p)+' = '+num(s)+' · x → '+poly([1,0,p])+' = '+(s===0?'0':lin([[s,'x']]))+'<br>'+
+     '2. Pasa todo a un lado: '+poly([1,-s,p])+' = 0'+BR3+Qs.html+'<br>'+
+     '3. Ninguna vale 0, así que las dos sirven: <b>x = '+num(r1)+' y x = '+num(r2)+'</b>'};
+}
+
+/* S12 · Inecuaciones y propiedades de los logaritmos */
+const FLIP={'<':'>','≤':'≥','>':'<','≥':'≤'}, OPH={'<':'&lt;','>':'&gt;','≤':'≤','≥':'≥'};
+function genInec(){
+  const v=R(1,3);
+  if(v<=2){
+    let a,c; do{ a=RNZ(-6,6); c=R(-5,5); }while(a===c||(v===1?a-c<=0:a-c>=0));
+    const b=R(-9,9), d=R(-9,9), op=pick(['<','≤','>','≥']), K=a-c, Rr=d-b, B=F(Rr,K), op2=K<0?FLIP[op]:op;
+    const head='1. Las x a la izquierda y los números a la derecha, como en una ecuación: '+lin([[a,'x'],[-c,'x']])+' '+OPH[op]+' '+lin([[d,''],[-b,'']])+'<br>2. Junta: '+lin([[K,'x']])+' '+OPH[op]+' '+num(Rr)+'<br>';
+    const div=K===1?'':(K===-1?'3. Tienes '+M+'x: multiplica los dos lados por '+M+'1. <b>Al multiplicar por un negativo, la desigualdad se da la vuelta</b> ('+OPH[op]+' pasa a '+OPH[op2]+').<br>':
+      '3. Pasa el '+num(K)+' dividiendo. '+(K<0?'<b>Es negativo, así que la desigualdad se da la vuelta</b> ('+OPH[op]+' pasa a '+OPH[op2]+').':'Es positivo: la desigualdad no cambia.')+'<br>');
+    const res='x '+OPH[op2]+' '+(K===1?num(Rr):simpTo(Rr,K));
+    if(v===1) return {q:lin([[a,'x'],[b,'']])+' '+OPH[op]+' '+lin([[c,'x'],[d,'']])+'<br>x '+OPH[op]+' '+blank(), fields:[{label:'x '+OPH[op],ans:B}], meta:{v:1,a:a,b:b,c:c,d:d,op:op}, ansH:'x '+OPH[op]+' '+frF(B),
+      sol:head+div+'Solución: <b>'+res+'</b>'};
+    const big=op2==='<'||op2==='≤', x=Rr/K, I=op2==='≥'?Math.ceil(x-1e-9):op2==='>'?Math.floor(x+1e-9)+1:op2==='≤'?Math.floor(x+1e-9):Math.ceil(x-1e-9)-1;
+    return {q:lin([[a,'x'],[b,'']])+' '+OPH[op]+' '+lin([[c,'x'],[d,'']])+qn('¿Cuál es el número entero más '+(big?'grande':'pequeño')+' que la cumple?'), fields:[{label:'Número',ans:F(I)}], meta:{v:2,K:K,a:a,b:b,c:c,d:d,op:op},
+      sol:head+div+'Solución: x '+OPH[op2]+' '+frF(B)+'<br>4. '+(Number.isInteger(x)&&(op2==='≥'||op2==='≤')?'Como es '+OPH[op2]+', el '+num(x)+' también vale.':'Busca el primer entero que la cumple '+(big?'por debajo':'por encima')+' de '+frF(B)+'.')+' → <b>'+num(I)+'</b>'};
+  }
+  let r1,r2; do{ r1=R(-6,5); r2=R(-5,6); }while(r2-r1<2);
+  const op=pick(['<','≤','>','≥']), P=[1,-(r1+r2),r1*r2], Qs=quadSol(1,P[1],P[2]), f=x=>(x-r1)*(x-r2), mid=Math.floor((r1+r2)/2), inside=op==='<'||op==='≤', eq=op==='≤'||op==='≥';
+  const sol2=inside?'x entre '+num(r1)+' y '+num(r2)+(eq?', incluidos los dos':', sin incluirlos'):'x '+(eq?'≤':'&lt;')+' '+num(r1)+' o x '+(eq?'≥':'&gt;')+' '+num(r2);
+  return {q:poly(P)+' '+OPH[op]+' 0<br>'+(inside?'x entre '+blank()+' y '+blank():'x '+(eq?'≤':'&lt;')+' '+blank()+' &nbsp;o&nbsp; x '+(eq?'≥':'&gt;')+' '+blank())+qn('Escribe primero el número más pequeño.'),
+    fields:inside?[{label:'Desde',ans:F(r1)},{label:'Hasta',ans:F(r2)}]:[{label:'x '+(eq?'≤':'&lt;'),ans:F(r1)},{label:'x '+(eq?'≥':'&gt;'),ans:F(r2)}], meta:{v:3,r1:r1,r2:r2,op:op}, ansH:sol2,
+    sol:'1. Resuelve la ecuación '+poly(P)+' = 0:'+BR3+Qs.html+'<br>'+
+     '2. '+num(r1)+' y '+num(r2)+' parten la recta en tres zonas. Prueba un número de cada zona en '+poly(P)+':'+BR3+'x = '+num(r1-1)+' → '+num(f(r1-1))+' (positivo)'+BR3+'x = '+num(mid)+' → '+num(f(mid))+' (negativo)'+BR3+'x = '+num(r2+1)+' → '+num(f(r2+1))+' (positivo)<br>'+
+     '3. Buscas '+OPH[op]+' 0, o sea, '+(inside?'negativo: la zona del medio.':'positivo: las dos zonas de fuera.')+(eq?' Los extremos también valen, porque dan 0.':' Los extremos no valen, porque dan 0.')+'<br>'+
+     'Solución: <b>'+sol2+'</b>'};
+}
+function genLogp(){
+  const v=R(1,5), L=(b,x)=>'log<sub>'+b+'</sub> '+x;
+  if(v===1){ const b=pick([6,10,10,12,15]), k=b<=10?pick([2,3]):2, T=Math.pow(b,k), ds=divisors(T).filter(d=>d>1&&d<T&&!isPowOf(d,b)&&!isPowOf(T/d,b)), Mv=pick(ds), Nv=T/Mv;
+    return {q:L(b,Mv)+' + '+L(b,Nv), fields:[{ans:F(k)}], meta:{v:1,val:Math.log(Mv*Nv)/Math.log(b)},
+      sol:'Por separado no salen exactos, pero la suma de logaritmos de la misma base es el logaritmo del producto: log<sub>b</sub> M + log<sub>b</sub> N = log<sub>b</sub> (M · N)<br>'+
+       '1. '+L(b,Mv)+' + '+L(b,Nv)+' = '+L(b,'('+Mv+' · '+Nv+')')+' = '+L(b,T)+'<br>2. '+T+' = '+b+'<sup>'+k+'</sup> → <b>'+k+'</b>'};
+  }
+  if(v===2){ const b=pick([2,3,5]), k=R(1,b===2?4:2), Nv=pick([2,3,5,6,7].filter(n=>!isPowOf(n,b))), Mv=Nv*Math.pow(b,k);
+    return {q:L(b,Mv)+' − '+L(b,Nv), fields:[{ans:F(k)}], meta:{v:2,val:Math.log(Mv/Nv)/Math.log(b)},
+      sol:'La resta de logaritmos de la misma base es el logaritmo de la división: log<sub>b</sub> M − log<sub>b</sub> N = log<sub>b</sub> (M : N)<br>'+
+       '1. '+L(b,Mv)+' − '+L(b,Nv)+' = '+L(b,'('+Mv+' : '+Nv+')')+' = '+L(b,Math.pow(b,k))+'<br>2. '+Math.pow(b,k)+' = '+b+'<sup>'+k+'</sup> → <b>'+k+'</b>'};
+  }
+  if(v===3){ const b=pick([2,3,5]), j=pick([2,3]), p=R(2,6), Nv=Math.pow(b,j);
+    return {q:L(b,'('+Nv+'<sup>'+p+'</sup>)'), fields:[{ans:F(p*j)}], meta:{v:3,val:p*Math.log(Nv)/Math.log(b)},
+      sol:'El exponente de dentro sale delante multiplicando: log<sub>b</sub> (M<sup>p</sup>) = p · log<sub>b</sub> M<br>'+
+       '1. '+L(b,'('+Nv+'<sup>'+p+'</sup>)')+' = '+p+' · '+L(b,Nv)+'<br>2. '+L(b,Nv)+' = '+j+', porque '+b+'<sup>'+j+'</sup> = '+Nv+'<br>3. '+p+' · '+j+' = <b>'+(p*j)+'</b>'};
+  }
+  if(v===4){ const b=pick([2,3,5,10]), n=pick([2,3]); let m; do{ m=R(1,b===2?7:(b===3?4:3)); }while(m%n===0); const Nv=Math.pow(b,m);
+    return {q:L(b,nrad(n,Nv)), fields:[{ans:F(m,n)}], meta:{v:4,val:Math.log(Math.pow(Nv,1/n))/Math.log(b)},
+      sol:'1. Escribe la raíz como potencia: '+nrad(n,Nv)+' = '+Nv+'<sup>1/'+n+'</sup> = ('+b+'<sup>'+m+'</sup>)<sup>1/'+n+'</sup> = '+b+'<sup>'+m+'/'+n+'</sup><br>'+
+       '2. El logaritmo en base '+b+' de '+b+' elevado a algo es ese algo → <b>'+frF(F(m,n))+'</b>'};
+  }
+  const c=pick([2,3]), m=pick([2,3]), bb=Math.pow(c,m); let n; do{ n=R(1,c===2?6:4); }while(n===m); const Nv=Math.pow(c,n);
+  return {q:L(bb,Nv), fields:[{ans:F(n,m)}], meta:{v:5,val:Math.log(Nv)/Math.log(bb)},
+    sol:'Cambio de base: log<sub>a</sub> N = '+frH('log<sub>c</sub> N','log<sub>c</sub> a')+'. Elige una base c en la que los dos salgan exactos: aquí c = '+c+'.<br>'+
+     '1. '+L(c,Nv)+' = '+n+', porque '+c+'<sup>'+n+'</sup> = '+Nv+'<br>2. '+L(c,bb)+' = '+m+', porque '+c+'<sup>'+m+'</sup> = '+bb+'<br>3. '+L(bb,Nv)+' = '+frH(n,m)+(gcd(n,m)>1?' = '+frF(F(n,m)):'')+' → <b>'+frF(F(n,m))+'</b>'};
+}
+
+/* S13 · Trigonometría básica */
+const piF=f=>f.d===1?(f.n===1?'π':f.n+'π'):frH((f.n===1?'':f.n)+'π',f.d);
+function genGrad(){
+  const D=pick([15,30,45,60,75,90,120,135,150,180,210,225,240,270,300,315,330,360]), f=F(D,180);
+  if(Math.random()<.5) return {q:D+'° = '+blank()+'π rad', fields:[{label:'Número delante de π',ans:f}], meta:{v:1,D:D}, ansH:D+'° = '+piF(f)+' rad',
+    sol:'180° son π radianes. Para pasar de grados a radianes, multiplica por '+frH('π',180)+'.<br>1. '+D+' · '+frH('π',180)+' = '+frH(D+'π',180)+'<br>2. Simplifica: '+simpTo(D,180)+'<br>'+D+'° = <b>'+piF(f)+' rad</b> → delante de π va <b>'+frF(f)+'</b>'};
+  return {q:piF(f)+' rad = '+blank()+'°', fields:[{label:'Grados',ans:F(D)}], meta:{v:2,D:D},
+    sol:'π radianes son 180°. Para pasar a grados, cambia π por 180.<br>'+piF(f)+' = '+(f.d===1?(f.n===1?'180':f.n+' · 180'):frH((f.n===1?'':f.n+' · ')+'180',f.d))+' = <b>'+D+'°</b>'};
+}
+const NOTV={'sen30':fr(1,2),'sen45':frH(rad(2),2),'sen60':frH(rad(3),2),'cos30':frH(rad(3),2),'cos45':frH(rad(2),2),'cos60':fr(1,2),'tan30':frH('sen 30°','cos 30°')+' = '+frH(1,rad(3))+' = '+frH(rad(3),3)+' (racionalizando)','tan45':frH('sen 45°','cos 45°')+' = 1','tan60':frH('sen 60°','cos 60°')+' = '+rad(3),'sen90':'1','cos90':'0','sen0':'0','cos0':'1','tan0':'0'};
+function genTrig(){
+  if(Math.random()<.62){
+    const T=pick(TRIPLES), sw=Math.random()<.5, V=sw?T[0]:T[1], Hz=sw?T[1]:T[0], h=T[2], atA=Math.random()<.5, o=atA?V:Hz, a=atA?Hz:V;
+    const hide=Math.random()<.4?pick(['o','a','h']):'', fn=pick(['sen','cos','tan']);
+    const lv=String(V), lh=String(Hz), oIsV=atA;
+    const lab={lv:(hide==='o'&&oIsV)||(hide==='a'&&!oIsV)?'':lv, lh:(hide==='o'&&!oIsV)||(hide==='a'&&oIsV)?'':lh, lhy:hide==='h'?'':String(h)};
+    const ans=fn==='sen'?F(o,h):fn==='cos'?F(a,h):F(o,a), top=fn==='cos'?'contiguo':'opuesto', bot=fn==='tan'?'contiguo':'hipotenusa', tv=fn==='cos'?a:o, bv=fn==='tan'?a:h;
+    let py='';
+    if(hide==='h') py='2. Falta la hipotenusa: Pitágoras, h<sup>2</sup> = '+o+'<sup>2</sup> + '+a+'<sup>2</sup> = '+(o*o)+' + '+(a*a)+' = '+(h*h)+' → h = '+rad(h*h)+' = '+h+'<br>';
+    else if(hide) { const miss=hide==='o'?o:a, oth=hide==='o'?a:o; py='2. Falta el cateto '+(hide==='o'?'opuesto':'contiguo')+': Pitágoras, cateto<sup>2</sup> = '+h+'<sup>2</sup> − '+oth+'<sup>2</sup> = '+(h*h)+' − '+(oth*oth)+' = '+(miss*miss)+' → '+rad(miss*miss)+' = '+miss+'<br>'; }
+    return {q:triSvg(Object.assign({V:V,Hz:Hz,at:atA?'A':'B',ang:'α'},lab))+fn+' α = '+blank(), fields:[{ans:ans}], meta:{v:1,o:o,a:a,h:h,fn:fn},
+      sol:'1. Nombra los lados mirando desde α:'+BR3+'hipotenusa: el lado más largo, enfrente del ángulo recto'+(hide==='h'?'':' → '+h)+BR3+'cateto opuesto: el que está enfrente de α y no lo toca'+(hide==='o'?'':' → '+o)+BR3+'cateto contiguo: el que toca α y no es la hipotenusa'+(hide==='a'?'':' → '+a)+'<br>'+py+
+       (hide?'3':'2')+'. '+fn+' α = '+frH(top,bot)+' = '+simpTo(tv,bv)+' → <b>'+frF(ans)+'</b>'};
+  }
+  const NT=[['sen',30,F(1,2),''],['sen',45,F(1,2),'2'],['sen',60,F(1,2),'3'],['cos',30,F(1,2),'3'],['cos',45,F(1,2),'2'],['cos',60,F(1,2),''],['tan',30,F(1,3),'3'],['tan',45,F(1),''],['tan',60,F(1),'3'],['sen',90,F(1),''],['cos',90,F(0),''],['sen',0,F(0),''],['cos',0,F(1),''],['tan',0,F(0),'']];
+  const z=pick(NT), fn=z[0], ang=z[1], c=z[2], rt=z[3], RA={30:frH('π',6),45:frH('π',4),60:frH('π',3),90:frH('π',2)}, inRad=ang>0&&Math.random()<.3;
+  return {q:fn+' '+(inRad?RA[ang]:ang+'°')+' = '+(rt?blank()+' · '+rad(rt):blank()), fields:[{label:rt?'Número delante de la raíz':undefined,ans:c}], meta:{v:2},
+    ansH:fn+' '+ang+'° = '+(rt?(c.n===1&&c.d===1?'':frF(c)+' · ')+rad(rt):frF(c)),
+    sol:(inRad?'Primero pásalo a grados: '+RA[ang]+' = '+frH('180',180/ang)+' = '+ang+'°<br>':'')+
+     'Truco para 0°, 30°, 45°, 60° y 90°: el seno es '+frH(rad('0'),2)+', '+frH(rad('1'),2)+', '+frH(rad('2'),2)+', '+frH(rad('3'),2)+', '+frH(rad('4'),2)+', es decir, 0, '+fr(1,2)+', '+frH(rad(2),2)+', '+frH(rad(3),2)+', 1. El coseno es la misma lista al revés. La tangente es seno entre coseno.<br>'+
+     fn+' '+ang+'° = '+NOTV[fn+ang]+(rt?' → delante de '+rad(rt)+' va <b>'+frF(c)+'</b>':' → <b>'+frF(c)+'</b>')};
+}
+function genTrit(){
+  const v=R(1,4);
+  if(v===1){ const T=pick(TRIPLES), sw=Math.random()<.5, V=sw?T[0]:T[1], Hz=sw?T[1]:T[0], h=T[2], w=pick(['v','h','hy']);
+    const ans=w==='v'?V:w==='h'?Hz:h, oth=w==='v'?Hz:V;
+    return {q:triSvg({V:V,Hz:Hz,at:'',lv:w==='v'?'x':String(V),lh:w==='h'?'x':String(Hz),lhy:w==='hy'?'x':String(h)})+'x = '+blank(), fields:[{label:'x =',ans:F(ans)}], meta:{v:1},
+      sol:'Pitágoras: hipotenusa<sup>2</sup> = cateto<sup>2</sup> + cateto<sup>2</sup>. La hipotenusa es el lado de enfrente del ángulo recto.<br>'+
+       (w==='hy'?'1. x es la hipotenusa: x<sup>2</sup> = '+V+'<sup>2</sup> + '+Hz+'<sup>2</sup> = '+(V*V)+' + '+(Hz*Hz)+' = '+(h*h):'1. x es un cateto: x<sup>2</sup> = '+h+'<sup>2</sup> − '+oth+'<sup>2</sup> = '+(h*h)+' − '+(oth*oth)+' = '+(ans*ans))+'<br>2. x = '+rad(ans*ans)+' = <b>'+ans+'</b>'};
+  }
+  if(v===2){ const hy=2*R(2,9), th=pick([30,60]), askOpp=Math.random()<.5, atA=Math.random()<.5, withRoot=(th===30)!==askOpp;
+    const oppL=th===30?1:Math.sqrt(3), adjL=th===30?Math.sqrt(3):1, V=atA?oppL:adjL, Hz=atA?adjL:oppL, xV=askOpp===atA;
+    const fn=askOpp?'sen':'cos', val=withRoot?frH(rad(3),2):fr(1,2);
+    return {q:triSvg({V:V,Hz:Hz,at:atA?'A':'B',ang:th+'°',lhy:String(hy),lv:xV?'x':'',lh:xV?'':'x'})+'x = '+(withRoot?blank()+' · '+rad(3):blank()),
+      fields:[{label:withRoot?'Número delante de la raíz':'x =',ans:F(hy/2)}], meta:{v:2}, ansH:'x = '+(hy/2)+(withRoot?rad(3):''),
+      sol:'1. Desde el ángulo de '+th+'°, x es el cateto '+(askOpp?'opuesto':'contiguo')+' y conoces la hipotenusa, '+hy+'.<br>'+
+       '2. La razón que une '+(askOpp?'opuesto':'contiguo')+' e hipotenusa es el '+(askOpp?'seno':'coseno')+': '+fn+' '+th+'° = '+frH('x',hy)+'<br>'+
+       '3. Despeja: x = '+hy+' · '+fn+' '+th+'° = '+hy+' · '+val+' = <b>'+(hy/2)+(withRoot?rad(3):'')+'</b>'};
+  }
+  if(v===3){ const Lg=R(2,12), askH=Math.random()<.5, atA=Math.random()<.5;
+    return {q:triSvg({V:1,Hz:1,at:atA?'A':'B',ang:'45°',lh:String(Lg),lv:askH?'':'x',lhy:askH?'x':''})+'x = '+(askH?blank()+' · '+rad(2):blank()),
+      fields:[{label:askH?'Número delante de la raíz':'x =',ans:F(Lg)}], meta:{v:3}, ansH:'x = '+Lg+(askH?rad(2):''),
+      sol:'1. Si un ángulo agudo mide 45°, el otro también (90° − 45° = 45°): los dos catetos son iguales.<br>'+
+       (askH?'2. Pitágoras: x<sup>2</sup> = '+Lg+'<sup>2</sup> + '+Lg+'<sup>2</sup> = 2 · '+(Lg*Lg)+'<br>3. x = '+rad('2 · '+(Lg*Lg))+' = '+rad(Lg*Lg)+' · '+rad(2)+' = <b>'+Lg+rad(2)+'</b>':'2. También con la tangente: tan 45° = 1 = '+frH('x',Lg)+' → x = <b>'+Lg+'</b>')};
+  }
+  const th=R(10,80);
+  return {q:'En un triángulo rectángulo, uno de los ángulos agudos mide '+th+'°. ¿Cuánto mide el otro ángulo agudo?', text:true, fields:[{label:'Grados',ans:F(90-th)}], meta:{v:4},
+    sol:'Los tres ángulos de un triángulo suman 180°. El recto ya ocupa 90°, así que los dos agudos suman 90°.<br>90 − '+th+' = <b>'+(90-th)+'°</b>'};
+}
+
+/* S14 · Funciones */
+function genRecta(){
+  const v=R(1,5);
+  if(v<=3){
+    const half=Math.random()<.25; let m,n,x1,x2;
+    if(half){ m=F(pick([1,-1,3,-3]),2); n=F(R(-5,5)); x1=pick([-4,-2,0,2]); x2=x1+pick([2,4]); }
+    else { m=F(RNZ(-4,4)); n=F(R(-6,6)); x1=R(-4,3); x2=x1+R(1,3); }
+    const yv=x=>m.n*x/m.d+n.n, y1=yv(x1), y2=yv(x2), mx1=m.n*x1/m.d;
+    const getN='Sustituye el punto en y = mx + n para sacar n: '+num(y1)+' = '+fP(m)+' · '+pn(x1)+' + n → '+num(y1)+' = '+num(mx1)+' + n → n = '+num(y1)+st(-mx1)+' = '+num(n.n);
+    const F2=[{label:'m =',ans:m},{label:'n =',ans:n}], tmpl='<br>y = '+blank()+'x + '+blank()+qn(NEGN+' Si es una fracción, escríbela con la barra: 1/2.');
+    if(v===1) return {q:'Recta que pasa por A('+num(x1)+', '+num(y1)+') y B('+num(x2)+', '+num(y2)+')'+tmpl, text:true, fields:F2, ansH:lineStr(m,n), meta:{v:1,pts:[[x1,y1],[x2,y2]]},
+      sol:'1. Pendiente: m = '+frH('y₂ − y₁','x₂ − x₁')+' = '+frH(num(y2)+' − '+pn(y1),num(x2)+' − '+pn(x1))+' = '+simpTo(y2-y1,x2-x1)+'<br>2. '+getN.replace('el punto','A')+'<br>Recta: <b>'+lineStr(m,n)+'</b>'};
+    if(v===2) return {q:'Recta con pendiente '+frF(m)+' que pasa por P('+num(x1)+', '+num(y1)+')'+tmpl, text:true, fields:F2, ansH:lineStr(m,n), meta:{v:2,pts:[[x1,y1]]},
+      sol:'1. La pendiente ya la tienes: m = '+frF(m)+'<br>2. '+getN.replace('el punto','P')+'<br>Recta: <b>'+lineStr(m,n)+'</b>'};
+    let k; do{ k=R(-6,6); }while(k===n.n);
+    return {q:'Recta paralela a '+lineStr(m,F(k))+' que pasa por P('+num(x1)+', '+num(y1)+')'+tmpl, text:true, fields:F2, ansH:lineStr(m,n), meta:{v:3,pts:[[x1,y1]],k:k},
+      sol:'1. Las rectas paralelas tienen la misma pendiente: m = '+frF(m)+'<br>2. '+getN.replace('el punto','P')+'<br>Recta: <b>'+lineStr(m,n)+'</b>'};
+  }
+  if(v===4){ const m=RNZ(-5,5), n=Math.random()<.6?m*R(-4,4):R(-9,9), x=F(-n,m);
+    return {q:lineStr(F(m),F(n))+qn('¿En qué x corta al eje X?'), fields:[{label:'x =',ans:x}], meta:{v:4,m:m,n:n},
+      sol:'En el eje X la altura es 0: haz y = 0.<br>1. 0 = '+lin([[m,'x'],[n,'']])+' → '+lin([[m,'x']])+' = '+num(-n)+'<br>2. x = '+simpTo(-n,m)+' → corta en <b>('+frF(x)+', 0)</b>'};
+  }
+  const half=Math.random()<.25, m=half?F(pick([1,-1]),2):F(pick([-2,-1,1,2])), n=R(-3,3), dx=half?2:1, dy=m.n*dx/m.d;
+  return {q:gridSvg({line:[m.n/m.d,n],dots:[[0,n],[dx,n+dy]]})+'y = '+blank()+'x + '+blank(), fields:[{label:'m =',ans:m},{label:'n =',ans:F(n)}], ansH:lineStr(m,F(n)), meta:{v:5},
+    sol:'1. n es la altura a la que la recta corta al eje Y (donde x = 0): n = '+num(n)+'<br>'+
+     '2. Pendiente: desde (0, '+num(n)+') avanza '+dx+' a la derecha. La recta '+(dy>0?'sube':'baja')+' '+Math.abs(dy)+' → m = '+frH(num(dy),dx)+' = '+frF(m)+'<br>Recta: <b>'+lineStr(m,F(n))+'</b>'};
+}
+function genParab(){
+  const v=R(1,3);
+  if(v===2){ let r1,r2; do{ r1=R(-6,6); r2=R(-6,6); }while(r1===r2); const a=pick([1,1,-1]), P=[a,-a*(r1+r2),a*r1*r2], Qs=quadSol(P[0],P[1],P[2]);
+    return {q:'y = '+poly(P)+qn('¿En qué puntos corta al eje X? Escribe las dos x en cualquier orden.'), fields:[{label:'x₁ =',ans:F(r1)},{label:'x₂ =',ans:F(r2)}], unordered:true, meta:{v:2},
+      ansH:'('+num(Math.min(r1,r2))+', 0) y ('+num(Math.max(r1,r2))+', 0)',
+      sol:'1. En el eje X la altura es 0: '+poly(P)+' = 0<br>2. Resuélvela:'+BR3+Qs.html+'<br>Corta al eje X en <b>('+num(Math.min(r1,r2))+', 0) y ('+num(Math.max(r1,r2))+', 0)</b>'};
+  }
+  const a=pick([1,1,-1,2,-2]), h=R(-4,4), k=R(-6,6), b=-2*a*h, c=a*h*h+k, opens=a>0?'abre hacia arriba (∪): el vértice es el punto más bajo.':'abre hacia abajo (∩): el vértice es el punto más alto.';
+  const F2=[{label:'Vértice x',ans:F(h)},{label:'Vértice y',ans:F(k)}], tmpl='<br>Vértice: ('+blank()+', '+blank()+')';
+  if(v===3){ const A=a===1?'':(a===-1?M:num(a)), sq=h===0?'x<sup>2</sup>':'('+xp(-h)+')<sup>2</sup>';
+    return {q:'y = '+A+sq+(k?st(k):'')+tmpl, fields:F2, ansH:'V('+num(h)+', '+num(k)+')', meta:{v:3},
+      sol:'Está en la forma y = a(x − h)<sup>2</sup> + k: el vértice es (h, k) directamente.<br>1. '+(h===0?'No hay paréntesis con número: h = 0':'Dentro del paréntesis pone '+xp(-h)+' = x − '+pn(h)+' → h = '+num(h)+' (ojo: el signo cambia)')+'<br>2. El número suelto es k = '+num(k)+'<br>Vértice: <b>('+num(h)+', '+num(k)+')</b>. Como a = '+num(a)+', '+opens};
+  }
+  const e=pvalSteps([a,b,c],h);
+  return {q:'y = '+poly([a,b,c])+tmpl, fields:F2, ansH:'V('+num(h)+', '+num(k)+')', meta:{v:1},
+    sol:'1. x del vértice: x = '+frH(M+'b','2a')+' = '+frH(num(-b),'2 · '+pn(a))+' = '+num(h)+'<br>'+
+     '2. y del vértice: sustituye x = '+num(h)+' en la parábola: y = '+e.expr+' = '+e.sum+' = '+num(k)+'<br>'+
+     'Vértice: <b>('+num(h)+', '+num(k)+')</b>. Como a = '+num(a)+', '+opens};
+}
+function genFdom(){
+  const v=R(1,5);
+  if(v===1){ const a=RNZ(-6,6), k=R(1,9);
+    return {q:'f(x) = '+frH(k,xp(-a))+qn('¿Qué número no está en el dominio?'), fields:[{label:'x =',ans:F(a)}], meta:{v:1},
+      sol:'El dominio son las x que se pueden meter en f. No se puede dividir entre 0.<br>1. Iguala el denominador a 0: '+xp(-a)+' = 0 → x = '+num(a)+'<br>2. Dominio: todos los números menos <b>'+num(a)+'</b>'};
+  }
+  if(v===2){ let r1,r2; do{ r1=R(-6,6); r2=R(-6,6); }while(r1===r2); const P=[1,-(r1+r2),r1*r2], Qs=quadSol(1,P[1],P[2]);
+    return {q:'f(x) = '+frH(R(1,5),poly(P))+qn('Hay dos números que no están en el dominio. Escríbelos en cualquier orden.'), fields:[{label:'x₁ =',ans:F(r1)},{label:'x₂ =',ans:F(r2)}], unordered:true, meta:{v:2},
+      sol:'No se puede dividir entre 0: busca las x que hacen 0 el denominador.<br>1. '+poly(P)+' = 0'+BR3+Qs.html+'<br>2. Dominio: todos los números menos <b>'+num(Math.min(r1,r2))+' y '+num(Math.max(r1,r2))+'</b>'};
+  }
+  if(v===3){ const c=pick([1,1,2,3]), d=R(-9,9), rev=Math.random()<.35, inner=rev?lin([[d,''],[-c,'x']]):lin([[c,'x'],[d,'']]), B=rev?F(d,c):F(-d,c);
+    return {q:'f(x) = '+rad(inner)+'<br>Dominio: x '+(rev?'≤':'≥')+' '+blank(), fields:[{label:'x '+(rev?'≤':'≥'),ans:B}], meta:{v:3,c:c,d:d,rev:rev}, ansH:'x '+(rev?'≤':'≥')+' '+frF(B),
+      sol:'Dentro de una raíz cuadrada no puede haber negativos: lo de dentro tiene que ser ≥ 0.<br>1. '+inner+' ≥ 0<br>'+
+       (rev?'2. '+lin([[-c,'x']])+' ≥ '+num(-d)+'<br>3. Divide entre '+num(-c)+', que es negativo: la desigualdad se da la vuelta → x ≤ '+simpTo(-d,-c):
+        '2. '+lin([[c,'x']])+' ≥ '+num(-d)+(c===1?'':'<br>3. Divide entre '+c+': x ≥ '+simpTo(-d,c)))+'<br>Dominio: <b>x '+(rev?'≤':'≥')+' '+frF(B)+'</b>'};
+  }
+  if(v===4){ const a=pick([1,-1]), h=R(-3,3), k=R(-6,6), b=-2*a*h, c=a*h*h+k, e=pvalSteps([a,b,c],h), sg=a>0?'≥':'≤';
+    return {q:'f(x) = '+poly([a,b,c])+'<br>Recorrido: y '+sg+' '+blank(), fields:[{label:'y '+sg,ans:F(k)}], meta:{v:4}, ansH:'y '+sg+' '+num(k),
+      sol:'El recorrido son las y que salen. En una parábola, todo depende del vértice.<br>1. x del vértice: '+frH(M+'b','2a')+' = '+frH(num(-b),'2 · '+pn(a))+' = '+num(h)+'<br>2. y del vértice: '+e.expr+' = '+e.sum+' = '+num(k)+'<br>3. a = '+num(a)+(a>0?': abre hacia arriba, así que '+num(k)+' es la y más baja.':': abre hacia abajo, así que '+num(k)+' es la y más alta.')+'<br>Recorrido: <b>y '+sg+' '+num(k)+'</b>'};
+  }
+  const xs=[-4,-2,0,2,4], ys=xs.map(()=>R(-4,4)), pts=xs.map((x,i)=>[x,ys[i]]), askMax=Math.random()<.3, i=R(0,4), mx=Math.max.apply(null,ys);
+  return {q:gridSvg({poly:pts,dots:pts})+(askMax?'Valor máximo de f = ':'f('+num(xs[i])+') = ')+blank(), fields:[{ans:F(askMax?mx:ys[i])}], meta:{v:5},
+    sol:askMax?'El valor máximo es la y del punto más alto de la gráfica. El punto más alto está en x = '+num(xs[ys.indexOf(mx)])+', a altura <b>'+num(mx)+'</b>.':
+     'f('+num(xs[i])+') es la altura de la gráfica cuando x = '+num(xs[i])+'.<br>1. Busca '+num(xs[i])+' en el eje X (el horizontal).<br>2. Sube o baja en vertical hasta tocar la línea.<br>3. Lee la altura en el eje Y: <b>'+num(ys[i])+'</b>'};
+}
+function genFexp(){
+  const v=R(1,4);
+  if(v===1){ const a=pick([1,2,3,5]), b=pick([2,3,10]), k=b===10?R(-2,2):R(-2,3), pw=k>=0?F(Math.pow(b,k)):F(1,Math.pow(b,-k)), val=F(a*pw.n,pw.d), A=a===1?'':a+' · ';
+    return {q:'f(x) = '+A+b+'<sup>x</sup><br>f('+num(k)+') = '+blank(), fields:[{ans:val}], meta:{v:1,a:a,b:b,k:k},
+      sol:'1. Cambia la x por '+num(k)+': f('+num(k)+') = '+A+b+'<sup>'+num(k)+'</sup><br>'+
+       '2. '+(k<0?'Exponente negativo: da la vuelta a la potencia → '+b+'<sup>'+num(k)+'</sup> = '+frH(1,b+'<sup>'+(-k)+'</sup>')+' = '+frF(pw):k===0?'Cualquier número elevado a 0 vale 1: '+b+'<sup>0</sup> = 1':b+'<sup>'+k+'</sup> = '+pw.n)+'<br>'+
+       (a===1?'':'3. Multiplica por '+a+': '+a+' · '+frF(pw)+' = '+frF(val)+'<br>')+'f('+num(k)+') = <b>'+frF(val)+'</b>'};
+  }
+  if(v===2){ const a=R(1,5), b=pick([2,3,5]), c=R(-6,6), A=a===1?'':a+' · ';
+    return {q:'f(x) = '+A+b+'<sup>x</sup>'+(c?st(c):'')+qn('¿A qué altura corta al eje Y?'), fields:[{label:'y =',ans:F(a+c)}], meta:{v:2,a:a,b:b,c:c},
+      sol:'En el eje Y, x = 0. Y cualquier número elevado a 0 vale 1.<br>f(0) = '+A+b+'<sup>0</sup>'+(c?st(c):'')+' = '+(a===1?'1':a+' · 1')+(c?st(c):'')+' = <b>'+num(a+c)+'</b>'};
+  }
+  if(v===3){ const b=pick([2,3,5,10]), k=R(-1,b===2?5:3), Nv=k>=0?F(Math.pow(b,k)):F(1,Math.pow(b,-k)), inv=Math.random()<.5;
+    if(inv) return {q:'f(x) = log<sub>'+b+'</sub> x'+qn('¿Para qué x vale f(x) = '+num(k)+'?'), fields:[{label:'x =',ans:Nv}], meta:{v:3},
+      sol:'1. log<sub>'+b+'</sub> x = '+num(k)+' significa '+b+'<sup>'+num(k)+'</sup> = x<br>2. x = '+b+'<sup>'+num(k)+'</sup> = <b>'+frF(Nv)+'</b>'};
+    return {q:'f(x) = log<sub>'+b+'</sub> x<br>f('+(Nv.d===1?Nv.n:frF(Nv))+') = '+blank(), fields:[{ans:F(k)}], meta:{v:3},
+      sol:'f('+frTxt(Nv)+') = log<sub>'+b+'</sub> '+frF(Nv)+'. ¿A qué hay que elevar '+b+' para obtener '+frF(Nv)+'?<br>'+b+'<sup>'+num(k)+'</sup> = '+frF(Nv)+' → <b>'+num(k)+'</b>'+(k<0?'<br>Exponente negativo = fracción con 1 arriba.':'')};
+  }
+  const b=pick([2,3,10]), c=pick([1,1,2,3]), d=R(-8,8), inner=lin([[c,'x'],[d,'']]), B=F(-d,c);
+  return {q:'f(x) = log<sub>'+b+'</sub> ('+inner+')<br>Dominio: x &gt; '+blank(), fields:[{label:'x &gt;',ans:B}], meta:{v:4}, ansH:'x &gt; '+frF(B),
+    sol:'Solo existe el logaritmo de números positivos: lo de dentro tiene que ser mayor que 0 (el 0 no vale).<br>1. '+inner+' &gt; 0<br>2. '+lin([[c,'x']])+' &gt; '+num(-d)+(c===1?'':'<br>3. Divide entre '+c+': x &gt; '+simpTo(-d,c))+'<br>Dominio: <b>x &gt; '+frF(B)+'</b>'};
+}
 const TOPICS={
  neg:{name:'Sumas y restas con negativos',fase:0,gen:genNeg},
  mul:{name:'Multiplicar y dividir con signos',fase:0,gen:genMul},
@@ -1163,7 +1659,25 @@ const TOPICS={
  ec1:{name:'Ecuaciones de primer grado',fase:1,gen:genEc1},
  sis:{name:'Sistemas de ecuaciones',fase:1,gen:genSis},
  ec2:{name:'Ecuaciones de segundo grado',fase:1,gen:genEc2},
- log:{name:'Logaritmos',fase:2,gen:genLog}
+ pdiv:{name:'División de polinomios',fase:2,gen:genPdiv},
+ ruf:{name:'Ruffini y teorema del resto',fase:2,gen:genRuf},
+ fact:{name:'Factorizar polinomios',fase:2,gen:genFact},
+ falg:{name:'Simplificar fracciones algebraicas',fase:2,gen:genFalg},
+ fasum:{name:'Sumar y restar fracciones algebraicas',fase:2,gen:genFasum},
+ famul:{name:'Multiplicar y dividir fracciones algebraicas',fase:2,gen:genFamul},
+ radp:{name:'Propiedades de los radicales',fase:2,gen:genRadp},
+ racio:{name:'Racionalizar',fase:2,gen:genRacio},
+ ecx:{name:'Bicuadradas, con raíces y con x abajo',fase:2,gen:genEcx},
+ inec:{name:'Inecuaciones',fase:2,gen:genInec},
+ log:{name:'Logaritmos',fase:2,gen:genLog},
+ logp:{name:'Propiedades de los logaritmos',fase:2,gen:genLogp},
+ grad:{name:'Grados y radianes',fase:2,gen:genGrad},
+ trig:{name:'Seno, coseno y tangente',fase:2,gen:genTrig},
+ trit:{name:'Resolver triángulos rectángulos',fase:2,gen:genTrit},
+ fdom:{name:'Dominio, recorrido y gráficas',fase:2,gen:genFdom},
+ recta:{name:'Rectas',fase:2,gen:genRecta},
+ parab:{name:'Parábolas',fase:2,gen:genParab},
+ fexp:{name:'Exponenciales y logarítmicas',fase:2,gen:genFexp}
 };
 function topicsForFase(f){ return Object.keys(TOPICS).filter(k=>TOPICS[k].fase===f); }
 /* ---------- Examen final: preguntas que mezclan temas ---------- */
@@ -1387,6 +1901,16 @@ const DG={
  ec1:(m,v,vals,ex)=>{ const a=ex.fields[0].ans; if(a.n!==0&&isV(v,F(-a.n,a.d))) return 'Te sale el número bien pero con el signo cambiado. Casi siempre es por pasar un término al otro lado sin cambiarle el signo (o cambiándoselo dos veces).'; return ''; }
 };
 const DG_NOMETA={ec1:1};
+Object.assign(DG,{
+ ruf:(m,v)=>{ if(m.v===2&&m.P){ const w=pval(m.P,-m.c); if(w!==pval(m.P,m.c)&&isV(v,w)) return 'Has sustituido x = '+num(-m.c)+'. Con el divisor '+xp(-m.c)+' se usa el número que lo hace 0: x = '+num(m.c)+'.'; } return ''; },
+ radp:(m,v)=>{ if(m.v===1&&isV(v,m.k*m.k)) return 'Ese es el cuadrado que había dentro. Fuera se escribe su raíz: '+rad(m.k*m.k)+' = '+m.k+'.'; if(m.v===2&&isV(v,m.k1*m.k1+m.sg*m.k2*m.k2)) return 'Has operado lo de dentro de las raíces. Primero saca factores y luego suma solo los números de fuera.'; return ''; },
+ racio:(m,v)=>{ if(m.v===1&&m.m>1&&isV(v,m.k)) return 'Te falta dividir entre '+m.m+': abajo queda '+rad(m.m)+' · '+rad(m.m)+' = '+m.m+'.'; if(m.v===2&&Math.abs(m.den)>1&&isV(v,m.k)) return 'Te falta dividir entre lo que queda abajo, '+num(m.den)+'.'; return ''; },
+ ecx:(m,v)=>{ if(m.v===3&&isV(v,m.x1)) return 'Esa es la solución falsa. Compruébala en la ecuación original: la raíz da positivo y el otro lado, negativo.'; return ''; },
+ trig:(m,v)=>{ if(m.v!==1) return ''; const N={sen:'el seno (opuesto entre hipotenusa)',cos:'el coseno (contiguo entre hipotenusa)',tan:'la tangente (opuesto entre contiguo)'}, Q={sen:F(m.o,m.h),cos:F(m.a,m.h),tan:F(m.o,m.a)};
+   for(const k of ['sen','cos','tan']) if(k!==m.fn&&!eqQ(Q[k],Q[m.fn])&&eqQ(v,Q[k])) return 'Has calculado '+N[k]+', pero te piden '+N[m.fn]+'.';
+   if(m.fn==='tan'&&eqQ(v,F(m.a,m.o))) return 'Has cambiado el opuesto por el contiguo. El opuesto es el lado de enfrente de α, el que no lo toca.'; return ''; },
+ fexp:(m,v)=>{ if(m.v===1&&m.k<0&&isV(v,-m.a*Math.pow(m.b,-m.k))) return 'Un exponente negativo no hace negativo el resultado: da la vuelta a la potencia, '+m.b+'<sup>'+num(m.k)+'</sup> = '+frH(1,m.b+'<sup>'+(-m.k)+'</sup>')+'.'; if(m.v===2&&isV(v,m.c)) return 'Recuerda que '+m.b+'<sup>0</sup> = 1: en x = 0 la parte exponencial vale '+m.a+', no 0.'; return ''; }
+});
 const DGX={
  sp:(m,v)=>{
   if(m.v===1){ const a=m.a,e=m.e,b=m.b,c=m.c,P=Math.pow(-a,e),t=-b*c;
@@ -1485,7 +2009,7 @@ function diagnose(topic,ex,vals){
 
 /* ---------- Lecciones (explicaciones de cada tema) ---------- */
 // Temas con procedimiento: se hacen en papel y se escribe solo el resultado.
-const PAPER={jer:1,mcm:1,simp:1,fsum:1,fmul:1,fdiv:1,porc:1,sust:1,idn:1,ec1:1,sis:1,ec2:1};
+const PAPER={jer:1,mcm:1,simp:1,fsum:1,fmul:1,fdiv:1,porc:1,sust:1,idn:1,ec1:1,sis:1,ec2:1,pdiv:1,ruf:1,fact:1,falg:1,fasum:1,famul:1,radp:1,racio:1,ecx:1,inec:1,logp:1,trig:1,trit:1,recta:1,parab:1};
 const lnk=(k,t)=>'<button class="lnk" type="button" data-learn="'+k+'">'+t+'</button>';
 const mm=s=>'<span class="m">'+s+'</span>';
 const LESSONS={
@@ -1562,10 +2086,87 @@ const LESSONS={
   pasos:['Pásalo todo a un lado hasta tener ax<sup>2</sup> + bx + c = 0 y apunta a, b y c con su signo.','Si falta el número suelto (c = 0): saca factor común x. Una solución es x = 0.','Si falta la x sola (b = 0): despeja x<sup>2</sup> y haz la raíz con ±.','Si está completa, usa la fórmula: '+mm('x = '+frH('−b ± '+rad('b<sup>2</sup> − 4ac'),'2a'))+'.','Calcula primero lo de dentro de la raíz. Si sale negativo, no tiene solución.'],
   ej:{q:'x<sup>2</sup> − 5x + 6 = 0',pasos:['a = 1, b = −5, c = 6','b<sup>2</sup> − 4ac = 25 − 24 = 1 → '+rad('1')+' = 1','x = '+frH('5 ± 1','2')+' → <b>x = 3 y x = 2</b>']},
   mal:'x<sup>2</sup> = 25 → x = 5',bien:'x<sup>2</sup> = 25 → x = 5 y x = −5',por:'(−5)² también da 25.'},
+ pdiv:{idea:'Dividir polinomios es como la división larga de números: sacas el cociente término a término, multiplicas, restas y sigues con lo que queda. Se para cuando lo que queda tiene menor grado que el divisor.',
+  pasos:['Ordena los dos polinomios de mayor a menor grado. Si en el dividendo falta algún grado, deja su hueco (o escribe 0x).','Divide el primer término del dividendo entre el primer término del divisor. Eso es el primer término del cociente. Por ejemplo, '+mm('6x<sup>3</sup> : 2x<sup>2</sup> = 3x')+'.','Multiplica ese término por todo el divisor y escribe el resultado debajo del dividendo, cada término bajo su grado.','Réstalo: cambia el signo de todos los términos de abajo y suma columna a columna. El primer término siempre se va.','Con lo que queda, repite los pasos 2, 3 y 4.','Para cuando lo que queda tenga menor grado que el divisor: eso es el resto.','Comprueba: divisor · cociente + resto tiene que dar el dividendo.'],
+  ej:{q:'(2x<sup>3</sup> + 3x<sup>2</sup> − x + 5) : (x<sup>2</sup> + x − 2)',pasos:['2x<sup>3</sup> : x<sup>2</sup> = <b>2x</b> (primer término del cociente)','2x · (x<sup>2</sup> + x − 2) = 2x<sup>3</sup> + 2x<sup>2</sup> − 4x','Resta: (2x<sup>3</sup> + 3x<sup>2</sup> − x + 5) − (2x<sup>3</sup> + 2x<sup>2</sup> − 4x) = x<sup>2</sup> + 3x + 5','x<sup>2</sup> : x<sup>2</sup> = <b>1</b> (segundo término del cociente)','1 · (x<sup>2</sup> + x − 2) = x<sup>2</sup> + x − 2','Resta: (x<sup>2</sup> + 3x + 5) − (x<sup>2</sup> + x − 2) = 2x + 7','2x + 7 tiene grado 1, menor que 2: se para. Cociente <b>2x + 1</b> y resto <b>2x + 7</b>']},
+  mal:'(x<sup>2</sup> + 3x + 5) − (x<sup>2</sup> + x − 2) = 2x + 3',bien:'(x<sup>2</sup> + 3x + 5) − (x<sup>2</sup> + x − 2) = 2x + 7',por:'El menos de delante cambia el signo de todos los términos del paréntesis, también el último: −(−2) = +2.'},
+ ruf:{idea:'Ruffini es un atajo para dividir un polinomio entre (x − a) usando solo los números. Y el teorema del resto dice que el resto de esa división es P(a): lo que vale el polinomio si cambias x por a.',
+  pasos:['Escribe en una fila los coeficientes de P(x), de mayor a menor grado. Si falta un grado, pon un 0 en su lugar.','A la izquierda escribe a, el número que hace 0 al divisor: x − 3 → 3; x + 2 → −2.','Baja el primer coeficiente tal cual a la fila de abajo.','Multiplícalo por a, escribe el resultado debajo del siguiente coeficiente y suma esa columna.','Repite hasta el final. El último número de abajo es el resto.','Los demás números de abajo son el cociente, con un grado menos que P(x).','Teorema del resto: si solo te piden el resto, sustituye: el resto es P(a). Si P(a) = 0, la división es exacta y (x − a) es un factor de P(x).'],
+  ej:{q:'(x<sup>3</sup> − 4x<sup>2</sup> + 5) : (x − 3)',pasos:['Coeficientes: 1, −4, 0, 5 (no hay término con x, por eso el 0). A la izquierda, 3.',rufTable(3,[1,-4,0,5]).steps,rufTable(3,[1,-4,0,5]).html,'Cociente <b>x<sup>2</sup> − x − 3</b> y resto <b>−4</b>','Comprobación con el teorema del resto: P(3) = 27 − 36 + 5 = −4 ✓']},
+  mal:'x − 3 → a la izquierda va −3',bien:'x − 3 → a la izquierda va 3',por:'A la izquierda va el número que hace 0 al divisor: 3 − 3 = 0.'},
+ fact:{idea:'Factorizar es escribir el polinomio como una multiplicación de paréntesis, igual que 12 = 2 · 2 · 3. Cada raíz r (un número con P(r) = 0) da un factor (x − r).',
+  pasos:['Si no hay número suelto, saca x factor común: x<sup>3</sup> − 5x<sup>2</sup> + 6x = x(x<sup>2</sup> − 5x + 6). Ya tienes la raíz x = 0.','Mira si es una identidad notable: x<sup>2</sup> − 9 = (x + 3)(x − 3). '+lnk('idn','Repasa las identidades')+'.','Si es de grado 2, resuelve la ecuación igualada a 0 ('+lnk('ec2','ecuaciones de segundo grado')+'). Con raíces r₁ y r₂ queda a(x − r₁)(x − r₂).','Si es de grado 3 o más, busca raíces enteras entre los divisores del número suelto, positivos y negativos. Prueba cada uno con el teorema del resto o con '+lnk('ruf','Ruffini')+' hasta que el resto dé 0.','Cuando uno da 0, divide con Ruffini: el polinomio baja un grado. Sigue con el cociente desde el paso 1.','Escribe todos los factores juntos. Ojo con el signo: la raíz −2 da el factor (x + 2).'],
+  ej:{q:'x<sup>3</sup> − 2x<sup>2</sup> − 5x + 6',pasos:['Número suelto: 6. Divisores: ±1, ±2, ±3, ±6','P(1) = 1 − 2 − 5 + 6 = 0 → x = 1 es raíz',rufTable(1,[1,-2,-5,6]).html,'Queda x<sup>2</sup> − x − 6 = 0 → x = '+frH('1 ± 5','2')+' → x = 3 y x = −2','Factorizado: <b>(x − 1)(x − 3)(x + 2)</b>']},
+  mal:'Raíz x = −2 → factor (x − 2)',bien:'Raíz x = −2 → factor (x + 2)',por:'El factor es (x − raíz): x − (−2) = x + 2. Comprueba que con la raíz el paréntesis da 0.'},
+ falg:{idea:'Una fracción algebraica es una fracción con x. Se simplifica igual que 6/8 = 3/4, dividiendo arriba y abajo por lo mismo. Pero solo se puede tachar lo que multiplica a todo, nunca un trozo de una suma.',
+  pasos:['Factoriza el numerador: factor común, identidad notable o raíces ('+lnk('fact','cómo factorizar')+').','Factoriza el denominador de la misma forma.','Truco para x<sup>2</sup> + bx + c: busca dos números que multiplicados den c y sumados den b. Si son p y q, entonces x<sup>2</sup> + bx + c = (x + p)(x + q).','Tacha los paréntesis que estén iguales arriba y abajo.','Lo que queda es el resultado.'],
+  ej:{q:frH('x<sup>2</sup> + x − 6','x<sup>2</sup> − 4'),pasos:['Arriba: dos números que multiplicados den −6 y sumados den 1 → 3 y −2 → (x + 3)(x − 2)','Abajo, diferencia de cuadrados: x<sup>2</sup> − 4 = (x + 2)(x − 2)',frH('(x + 3)(x − 2)','(x + 2)(x − 2)')+' → tacha (x − 2)','= <b>'+frH('x + 3','x + 2')+'</b>']},
+  mal:frH('x + 3','x + 2')+' = '+frH(3,2)+' (tachando las x)',bien:frH('x + 3','x + 2')+' ya no se simplifica',por:'La x está sumando, no multiplica a todo. Solo se tachan factores completos.'},
+ fasum:{idea:'Igual que con números: para sumar o restar fracciones hace falta el mismo denominador. Con x, el denominador común suele ser la multiplicación de los denominadores.',
+  pasos:['Factoriza los denominadores si se puede.','Denominador común: el m.c.m., con todos los factores distintos una vez. Si no comparten ninguno, multiplícalos ('+lnk('fsum','repasa la suma de fracciones')+').','A cada fracción, multiplica su numerador por el factor que le falta a su denominador.','Escribe todos los numeradores sobre el denominador común. Si hay una resta, pon el numerador que resta entre paréntesis.','Quita los paréntesis (el menos cambia todos los signos) y junta los términos semejantes.'],
+  ej:{q:frH(3,'x − 1')+' − '+frH(2,'x + 2'),pasos:['Denominador común: (x − 1)(x + 2)','A la primera le falta (x + 2): 3(x + 2) = 3x + 6','A la segunda le falta (x − 1): 2(x − 1) = 2x − 2','3x + 6 − (2x − 2) = 3x + 6 − 2x + 2 = x + 8','= <b>'+frH('x + 8','(x − 1)(x + 2)')+'</b>']},
+  mal:'3x + 6 − (2x − 2) = x + 4',bien:'3x + 6 − (2x − 2) = x + 8',por:'El menos afecta a todo el paréntesis: −(−2) = +2.'},
+ famul:{idea:'Multiplicar y dividir es lo más fácil: se hace en recto, como con números. El truco es factorizar antes de multiplicar para poder tachar.',
+  pasos:['Si es una división, da la vuelta a la segunda fracción y multiplica ('+lnk('fdiv','como con números')+').','Factoriza todos los numeradores y denominadores.','Escribe una sola fracción: arriba todos los factores de arriba y abajo todos los de abajo. No multipliques todavía.','Tacha cada factor que esté a la vez arriba y abajo.','Lo que queda es el resultado.'],
+  ej:{q:frH('x<sup>2</sup> − 9','x + 1')+' · '+frH('x + 1','x<sup>2</sup> + 3x'),pasos:['x<sup>2</sup> − 9 = (x + 3)(x − 3) &nbsp; · &nbsp; x<sup>2</sup> + 3x = x(x + 3)',frH('(x + 3)(x − 3)(x + 1)','(x + 1) · x(x + 3)'),'Tacha (x + 3) y (x + 1)','= <b>'+frH('x − 3','x')+'</b>']},
+  mal:'Multiplicar todo antes de factorizar',bien:'Factorizar primero y tachar',por:'Si multiplicas primero, sale un polinomio de grado 4 que luego cuesta mucho factorizar.'},
+ radp:{idea:'Las raíces tienen sus propias reglas. La más útil es sacar factores: un número al cuadrado dentro de la raíz sale fuera sin el cuadrado.',
+  pasos:['Sacar factores: descompón el número en factores primos. Cada pareja de factores iguales sale fuera como uno solo; lo que no tiene pareja se queda dentro. '+mm(rad('72')+' = '+rad('2<sup>3</sup> · 3<sup>2</sup>')+' = 2 · 3'+rad('2')+' = 6'+rad('2')),'Sumar y restar: solo raíces iguales (mismo índice y mismo número dentro). Se suman los números de delante: '+mm('2'+rad('3')+' + 5'+rad('3')+' = 7'+rad('3'))+'. Si no son iguales, saca factores primero.','Multiplicar y dividir, con el mismo índice: se juntan en una sola raíz. '+mm(rad('a')+' · '+rad('b')+' = '+rad('a · b')),'Raíz como potencia: el exponente de dentro va arriba y el índice, abajo. '+mm(nrad('n','x<sup>m</sup>')+' = x<sup>m/n</sup>'),'Nunca separes una suma: '+mm(rad('9 + 16')+' no es '+rad('9')+' + '+rad('16'))+'.'],
+  ej:{q:rad('12')+' + '+rad('75'),pasos:['12 = 2<sup>2</sup> · 3 → '+rad('12')+' = 2'+rad('3'),'75 = 3 · 5<sup>2</sup> → '+rad('75')+' = 5'+rad('3'),'2'+rad('3')+' + 5'+rad('3')+' = <b>7'+rad('3')+'</b>']},
+  mal:rad('12')+' + '+rad('75')+' = '+rad('87'),bien:rad('12')+' + '+rad('75')+' = 7'+rad('3'),por:'Las raíces no se suman juntando lo de dentro. Primero saca factores y luego suma las que tengan la misma raíz.'},
+ racio:{idea:'Racionalizar es quitar las raíces de abajo. Se multiplica arriba y abajo por lo mismo, así que la fracción no cambia de valor.',
+  pasos:['Si abajo hay una raíz sola, '+mm(rad('a'))+', multiplica arriba y abajo por '+mm(rad('a'))+'. Abajo queda '+mm(rad('a')+' · '+rad('a')+' = a')+'.','Si abajo hay una suma o resta con raíz, como '+mm(rad('a')+' + b')+', multiplica arriba y abajo por el conjugado '+mm(rad('a')+' − b')+': lo mismo con el signo del medio cambiado.','Abajo queda suma por diferencia: '+mm('('+rad('a')+' + b)('+rad('a')+' − b) = a − b<sup>2</sup>')+'. Ya no hay raíz.','Arriba, deja el conjugado entre paréntesis, multiplicado por el número.','Simplifica el número de fuera con el de abajo si se puede.'],
+  ej:{q:frH(6,rad(3)),pasos:['Multiplica arriba y abajo por '+rad(3)+': '+frH('6'+rad(3),rad(3)+' · '+rad(3)),rad(3)+' · '+rad(3)+' = 3 → '+frH('6'+rad(3),3),'6 : 3 = 2 → <b>2'+rad(3)+'</b>']},
+  ej2:{t:'Otro ejemplo: con el conjugado',q:frH(4,rad(5)+' − 1'),pasos:['Conjugado de '+rad(5)+' − 1: '+rad(5)+' + 1',frH('4('+rad(5)+' + 1)','('+rad(5)+' − 1)('+rad(5)+' + 1)'),'Abajo: 5 − 1 = 4 → '+frH('4('+rad(5)+' + 1)',4),'= <b>'+rad(5)+' + 1</b>']},
+  mal:frH(1,rad(2)+' + 1')+' → multiplicar por '+rad(2),bien:frH(1,rad(2)+' + 1')+' → multiplicar por ('+rad(2)+' − 1)',por:'Con una suma abajo, multiplicar por la raíz sola no la quita: hace falta el conjugado.'},
+ ecx:{idea:'Son ecuaciones que, con un paso previo, se convierten en una de segundo grado. Al final hay que comprobar las soluciones.',
+  pasos:['Bicuadrada (solo x<sup>4</sup>, x<sup>2</sup> y número): cambia t = x<sup>2</sup>. Queda at<sup>2</sup> + bt + c = 0.','Resuélvela con la fórmula ('+lnk('ec2','repásala')+') y deshaz el cambio: x = ±'+rad('t')+'. Si un t sale negativo, no da soluciones.','Con raíces: deja la raíz sola en un lado y eleva los dos lados al cuadrado. Desarrolla con las '+lnk('idn','identidades notables')+'.','Resuelve la ecuación que queda y <b>comprueba cada solución en la ecuación original</b>: al elevar al cuadrado pueden colarse soluciones falsas.','Con x en el denominador: multiplica todos los términos por el m.c.m. de los denominadores para quitarlos. Descarta las soluciones que hagan 0 algún denominador.'],
+  ej:{q:'x<sup>4</sup> − 13x<sup>2</sup> + 36 = 0',pasos:['t = x<sup>2</sup> → t<sup>2</sup> − 13t + 36 = 0','b<sup>2</sup> − 4ac = 169 − 144 = 25 → t = '+frH('13 ± 5',2)+' → t = 9 y t = 4','x<sup>2</sup> = 9 → x = ±3 &nbsp; · &nbsp; x<sup>2</sup> = 4 → x = ±2','<b>x = 3, −3, 2 y −2</b>']},
+  ej2:{t:'Otro ejemplo: con una raíz',q:rad('x + 7')+' = x + 1',pasos:['Eleva al cuadrado: x + 7 = (x + 1)<sup>2</sup> = x<sup>2</sup> + 2x + 1','Todo a un lado: x<sup>2</sup> + x − 6 = 0 → x = 2 y x = −3','Comprueba x = 2: '+rad('9')+' = 3 y 2 + 1 = 3 ✓','Comprueba x = −3: '+rad('4')+' = 2, pero −3 + 1 = −2 ✗ → solo vale <b>x = 2</b>']},
+  mal:'No comprobar las soluciones',bien:'Comprobar cada una en la ecuación original',por:'Al elevar al cuadrado, −2 y 2 dan lo mismo: así se cuelan soluciones que no valen.'},
+ inec:{idea:'Una inecuación es como una ecuación pero con &lt;, ≤, &gt; o ≥. La solución no es un número suelto, sino todo un trozo de la recta.',
+  pasos:['Primer grado: resuélvela como una ecuación ('+lnk('ec1','repásalas')+'): las x a un lado y los números al otro.','<b>Regla de oro:</b> si multiplicas o divides los dos lados por un número negativo, la desigualdad se da la vuelta (&lt; pasa a &gt;, ≤ pasa a ≥).','Segundo grado: pasa todo a un lado y resuelve la ecuación igualada a 0. Sus raíces parten la recta en zonas.','Prueba un número de cada zona en el polinomio y mira si sale positivo o negativo.','Quédate con las zonas que cumplen la desigualdad. Si es ≤ o ≥, las raíces también entran.'],
+  ej:{q:'−3x + 2 ≤ 11',pasos:['−3x ≤ 11 − 2 → −3x ≤ 9','Divide entre −3, que es negativo: se da la vuelta → x ≥ '+frH(9,'−3'),'<b>x ≥ −3</b> &nbsp;(comprueba con x = 0: 2 ≤ 11 ✓)']},
+  ej2:{t:'Otro ejemplo: de segundo grado',q:'x<sup>2</sup> − x − 6 &lt; 0',pasos:['x<sup>2</sup> − x − 6 = 0 → x = 3 y x = −2','Zonas: menor que −2, entre −2 y 3, mayor que 3','x = −3 → 6 (positivo) · x = 0 → −6 (negativo) · x = 4 → 6 (positivo)','Buscas &lt; 0, o sea, negativo: <b>x entre −2 y 3</b>, sin los extremos']},
+  mal:'−2x &lt; 6 → x &lt; −3',bien:'−2x &lt; 6 → x &gt; −3',por:'Al dividir entre −2, que es negativo, la desigualdad se da la vuelta. Compruébalo con x = 0: −2 · 0 = 0 &lt; 6 ✓, y 0 es mayor que −3.'},
  log:{idea:'El logaritmo responde a una pregunta: ¿a qué número hay que elevar la base para obtener N?',
   pasos:[mm('log<sub>b</sub> N = k')+' significa '+mm('b<sup>k</sup> = N')+'.','Escribe N como potencia de la base.','El exponente es la respuesta.','Siempre: log<sub>b</sub> 1 = 0 y log<sub>b</sub> b = 1.'],
   ej:{q:'log<sub>2</sub> 8',pasos:['8 = 2 · 2 · 2 = 2<sup>3</sup>','→ <b>3</b>']},
-  mal:'log<sub>2</sub> 8 = 4',bien:'log<sub>2</sub> 8 = 3',por:'No se divide 8 entre 2: se busca el exponente.'}
+  mal:'log<sub>2</sub> 8 = 4',bien:'log<sub>2</sub> 8 = 3',por:'No se divide 8 entre 2: se busca el exponente.'},
+ logp:{idea:'Las propiedades de los logaritmos sirven para juntar o separar logaritmos, y así calcular los que no salen exactos uno a uno.',
+  pasos:['Producto: '+mm('log<sub>b</sub> (M · N) = log<sub>b</sub> M + log<sub>b</sub> N')+'. Al revés, una suma de logaritmos de la misma base se junta multiplicando.','Cociente: '+mm('log<sub>b</sub> (M : N) = log<sub>b</sub> M − log<sub>b</sub> N')+'.','Potencia: el exponente sale delante. '+mm('log<sub>b</sub> (M<sup>p</sup>) = p · log<sub>b</sub> M'),'Raíz: escríbela como potencia, '+mm(nrad('n','M')+' = M<sup>1/n</sup>')+', y usa la regla anterior.','Cambio de base: '+mm('log<sub>a</sub> N = '+frH('log<sub>c</sub> N','log<sub>c</sub> a'))+'. Elige una c en la que los dos salgan exactos (o usa la tecla log de la calculadora).','Para el valor de un logaritmo suelto, mira la '+lnk('log','definición de logaritmo')+'.'],
+  ej:{q:'log<sub>6</sub> 4 + log<sub>6</sub> 9',pasos:['Suma de logaritmos = logaritmo del producto: log<sub>6</sub> (4 · 9) = log<sub>6</sub> 36','36 = 6<sup>2</sup> → <b>2</b>']},
+  ej2:{t:'Otro ejemplo: cambio de base',q:'log<sub>4</sub> 8',pasos:['4 y 8 son potencias de 2: 4 = 2<sup>2</sup> y 8 = 2<sup>3</sup>','log<sub>4</sub> 8 = '+frH('log<sub>2</sub> 8','log<sub>2</sub> 4')+' = '+frH(3,2),'= <b>'+fr(3,2)+'</b>']},
+  mal:'log (M + N) = log M + log N',bien:'log (M · N) = log M + log N',por:'La regla es para un producto dentro, no para una suma. El logaritmo de una suma no se separa.'},
+ grad:{idea:'Los ángulos se miden en grados (una vuelta son 360°) o en radianes (una vuelta son 2π). La equivalencia que lo resuelve todo: 180° = π radianes.',
+  pasos:['De grados a radianes: multiplica por '+mm(frH('π',180))+' y simplifica la fracción.','De radianes a grados: cambia π por 180 y haz la cuenta.','Apréndete los más usados: 30° = '+frH('π',6)+', 45° = '+frH('π',4)+', 60° = '+frH('π',3)+', 90° = '+frH('π',2)+', 180° = π y 360° = 2π.'],
+  ej:{q:'135°',pasos:['135 · '+frH('π',180)+' = '+frH('135π',180),'Simplifica 135/180 dividiendo entre 45: '+fr(3,4),'= <b>'+frH('3π',4)+' rad</b>']},
+  mal:frH('π',3)+' = 60 rad',bien:frH('π',3)+' rad = 60°',por:'Al cambiar π por 180, el resultado ya está en grados.'},
+ trig:{idea:'En un triángulo rectángulo, el seno, el coseno y la tangente de un ángulo son divisiones entre dos lados. Solo dependen del ángulo, no del tamaño del triángulo.',
+  pasos:['Localiza la hipotenusa: el lado más largo, enfrente del ángulo recto.','Mirando desde tu ángulo α: el cateto opuesto es el de enfrente (no toca α); el contiguo es el que toca α y no es la hipotenusa.',mm('sen α = '+frH('opuesto','hipotenusa'))+' &nbsp; '+mm('cos α = '+frH('contiguo','hipotenusa'))+' &nbsp; '+mm('tan α = '+frH('opuesto','contiguo')),'Si te falta un lado, sácalo con Pitágoras: hipotenusa<sup>2</sup> = cateto<sup>2</sup> + cateto<sup>2</sup>.','Ángulos notables: sen 30° = '+fr(1,2)+', sen 45° = '+frH(rad(2),2)+', sen 60° = '+frH(rad(3),2)+'. El coseno va al revés (cos 30° = sen 60°…) y tan = sen : cos.','En la calculadora el seno se llama sin. Pon el modo DEG para trabajar en grados.'],
+  ej:{q:'Catetos 6 y 8; α está enfrente del 6',pasos:['Hipotenusa: '+rad('6<sup>2</sup> + 8<sup>2</sup>')+' = '+rad('100')+' = 10','Opuesto 6, contiguo 8, hipotenusa 10','sen α = '+fr(6,10)+' = <b>'+fr(3,5)+'</b> · cos α = '+fr(8,10)+' = <b>'+fr(4,5)+'</b> · tan α = '+fr(6,8)+' = <b>'+fr(3,4)+'</b>']},
+  mal:'sen α = '+frH('contiguo','hipotenusa'),bien:'sen α = '+frH('opuesto','hipotenusa'),por:'Truco «SOH CAH TOA»: Seno = Opuesto/Hipotenusa, Coseno = Adyacente (contiguo)/Hipotenusa, Tangente = Opuesto/Adyacente.'},
+ trit:{idea:'Resolver un triángulo rectángulo es calcular los lados y ángulos que faltan. Con dos datos (dos lados, o un lado y un ángulo agudo) se saca todo.',
+  pasos:['Dos lados conocidos y buscas el tercero: Pitágoras. Hipotenusa: '+mm('h = '+rad('a<sup>2</sup> + b<sup>2</sup>'))+'. Cateto: '+mm('a = '+rad('h<sup>2</sup> − b<sup>2</sup>'))+'.','Un ángulo y un lado: mira qué lado conoces y cuál buscas respecto al ángulo (opuesto, contiguo o hipotenusa). '+lnk('trig','Repasa los nombres')+'.','Elige la razón que use esos dos: opuesto e hipotenusa → seno; contiguo e hipotenusa → coseno; los dos catetos → tangente.','Plantea la igualdad y despeja: sen 30° = '+frH('x',10)+' → x = 10 · sen 30°.','Los dos ángulos agudos suman 90°: si uno mide 35°, el otro mide 55°.'],
+  ej:{q:'Hipotenusa 12 y un ángulo de 30°. ¿Cuánto mide el cateto opuesto?',pasos:['Opuesto e hipotenusa → seno','sen 30° = '+frH('x',12),'x = 12 · sen 30° = 12 · '+fr(1,2)+' = <b>6</b>']},
+  mal:'Cateto: x<sup>2</sup> = 13<sup>2</sup> + 5<sup>2</sup>',bien:'Cateto: x<sup>2</sup> = 13<sup>2</sup> − 5<sup>2</sup>',por:'La hipotenusa es el lado más largo. Si buscas un cateto, al cuadrado de la hipotenusa se le resta el del otro cateto.'},
+ fdom:{idea:'El dominio de una función son los valores de x que se pueden meter en ella. El recorrido, los valores de y que salen. En una gráfica, f(a) es la altura de la línea cuando x = a.',
+  pasos:['Polinomios: el dominio son todos los números.','Fracciones: quita las x que hacen 0 el denominador. Iguala el denominador a 0 y resuelve.','Raíces cuadradas: lo de dentro tiene que ser ≥ 0. Resuélvelo como una '+lnk('inec','inecuación')+'.','Recorrido de una parábola: la y del vértice es el valor más bajo (si abre hacia arriba) o el más alto (si abre hacia abajo). '+lnk('parab','Cómo sacar el vértice')+'.','Leer una gráfica: para f(a), busca a en el eje X, sube o baja hasta la línea y lee la altura en el eje Y.'],
+  ej:{q:'f(x) = '+frH(3,'x<sup>2</sup> − 9'),pasos:['El denominador no puede ser 0: x<sup>2</sup> − 9 = 0','x<sup>2</sup> = 9 → x = 3 y x = −3','Dominio: <b>todos los números menos 3 y −3</b>']},
+  mal:'Dominio de '+rad('x − 2')+': x &gt; 2',bien:'Dominio de '+rad('x − 2')+': x ≥ 2',por:rad('0')+' = 0 existe, así que x = 2 también entra.'},
+ recta:{idea:'Una recta es y = mx + n. La pendiente m dice cuánto sube (o baja) la recta por cada paso de 1 hacia la derecha. La n es la altura a la que corta al eje Y.',
+  pasos:['Con dos puntos A(x₁, y₁) y B(x₂, y₂), la pendiente es '+mm('m = '+frH('y₂ − y₁','x₂ − x₁'))+'.','Para sacar n, sustituye un punto en y = mx + n y despeja n.','Las rectas paralelas tienen la misma pendiente.','Corte con el eje X: haz y = 0 y despeja x.','En una gráfica: n es donde corta al eje Y. Desde ahí avanza 1 a la derecha y mira cuánto sube (m positiva) o baja (m negativa).'],
+  ej:{q:'Recta por A(1, 3) y B(3, 7)',pasos:['m = '+frH('7 − 3','3 − 1')+' = '+fr(4,2)+' = 2','Con A: 3 = 2 · 1 + n → n = 1','<b>y = 2x + 1</b>']},
+  mal:'m = '+frH('x₂ − x₁','y₂ − y₁'),bien:'m = '+frH('y₂ − y₁','x₂ − x₁'),por:'Arriba van las y (lo que sube) y abajo las x (lo que avanza).'},
+ parab:{idea:'La gráfica de y = ax<sup>2</sup> + bx + c es una parábola. Si a es positivo abre hacia arriba (∪) y si es negativo, hacia abajo (∩). Su punto clave es el vértice.',
+  pasos:['x del vértice: '+mm('x = '+frH('−b','2a'))+'.','y del vértice: sustituye esa x en la ecuación ('+lnk('sust','valor numérico')+').','Cortes con el eje X: haz y = 0 y resuelve la ecuación de segundo grado.','Corte con el eje Y: haz x = 0; sale y = c.','Si viene como y = a(x − h)<sup>2</sup> + k, el vértice es (h, k) directamente. Ojo: (x + 2) significa h = −2.'],
+  ej:{q:'y = x<sup>2</sup> − 6x + 5',pasos:['a = 1, b = −6 → x = '+frH('6','2')+' = 3','y = 3<sup>2</sup> − 6 · 3 + 5 = 9 − 18 + 5 = −4','Vértice <b>(3, −4)</b>. Como a &gt; 0, abre hacia arriba']},
+  mal:'x del vértice = '+frH('b','2a'),bien:'x del vértice = '+frH('−b','2a'),por:'Es el mismo −b de la fórmula de segundo grado. Con b = −6 queda 6/2 = 3.'},
+ fexp:{idea:'En la exponencial y = a · b<sup>x</sup> la x está en el exponente, así que crece (o decrece) muy deprisa. La logarítmica y = log<sub>b</sub> x es su contraria.',
+  pasos:['Para calcular f(k), cambia la x por k y haz la potencia. Exponente negativo: '+mm('b<sup>−n</sup> = '+frH(1,'b<sup>n</sup>'))+'.','Corte con el eje Y: x = 0, y b<sup>0</sup> = 1.','La exponencial nunca vale 0 ni es negativa (si a es positivo): la gráfica se acerca al eje X sin tocarlo.','Logarítmica, f(x) = log<sub>b</sub> x: para f(N), busca el exponente ('+lnk('log','logaritmos')+'). Para saber qué x da f(x) = k, haz x = b<sup>k</sup>.','Dominio de log<sub>b</sub>(algo): lo de dentro tiene que ser mayor que 0, sin el 0.'],
+  ej:{q:'f(x) = 3 · 2<sup>x</sup> &nbsp; → &nbsp; f(−2)',pasos:['f(−2) = 3 · 2<sup>−2</sup>','2<sup>−2</sup> = '+frH(1,'2<sup>2</sup>')+' = '+fr(1,4),'3 · '+fr(1,4)+' = <b>'+fr(3,4)+'</b>']},
+  mal:'2<sup>−2</sup> = −4',bien:'2<sup>−2</sup> = '+fr(1,4),por:'El exponente negativo da la vuelta a la potencia; no la hace negativa.'}
+
 };
 
 /* ---------- Respuestas ---------- */
@@ -1685,7 +2286,7 @@ function renderStats(){
   let tn=0,tok=0; for(const k in S.stats){ tn+=S.stats[k].n||0; tok+=S.stats[k].ok||0; }
   $('stN').textContent=String(tn);
   $('stPct').textContent=tn?Math.round(tok/tn*100)+'%':'—';
-  let cp=0; ['f0','f1'].forEach(k=>{ if((S.best[k]||0)>=17) cp++; }); $('stCtrl').textContent=cp+'/2';
+  let cp=0; ['f0','f1','f2'].forEach(k=>{ if((S.best[k]||0)>=17) cp++; }); $('stCtrl').textContent=cp+'/3';
 }
 function renderPhases(){
   const cp=curPhaseId();
@@ -1702,7 +2303,7 @@ function renderPhases(){
         '<div class="wk-actions">'+weekActions(w,false)+'</div></div></li>';
     }
     let ctrl='<div class="ctrl"><p class="ctrl-txt">'+ic('award')+'<span><b>Control de fase.</b> '+p.control+'</span></p>';
-    if(p.id<=1){ const b=S.best['f'+p.id]; ctrl+='<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+(b?'<span class="badge '+(b>=17?'badge-green':'badge-red')+'">Mejor: '+b+'/20</span>':'')+'<button class="btn btn-primary btn-sm" type="button" data-control="'+p.id+'">Hacer el control</button></span>'; }
+    if(p.id<=2){ const b=S.best['f'+p.id]; ctrl+='<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+(b?'<span class="badge '+(b>=17?'badge-green':'badge-red')+'">Mejor: '+b+'/20</span>':'')+'<button class="btn btn-primary btn-sm" type="button" data-control="'+p.id+'">Hacer el control</button></span>'; }
     ctrl+='</div>'+(p.id===0?examRowHtml(0):'');
     h+='<details class="card phase'+(p.id===cp?' cur':'')+'" id="ph-'+p.id+'"'+(p.id===cp?' open':'')+'><summary><span class="ph-num">'+p.id+'</span>'+
       '<span class="ph-txt"><h3>'+p.name+' <span class="badge">'+p.level+'</span></h3><p>Semanas '+p.from+'–'+p.to+' · '+fmtD(s)+' – '+fmtD(ee)+'</p></span>'+
@@ -1764,7 +2365,7 @@ function renderTopicList(){
     h+='</div></div>';
   });
   h+='<div class="tgroup"><p class="tg-h">Controles de fase</p><div class="tchips">';
-  [0,1].forEach(f=>{ const b=S.best['f'+f]; h+='<button class="tchip'+(ctrl&&ctrl.fase===f?' on':'')+'" type="button" data-control="'+f+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('award')+'Control Fase '+f+'</span><span class="tp '+(b?(b>=17?'good':'low'):'')+'">'+(b?b+'/20':'—')+'</span></button>'; });
+  [0,1,2].forEach(f=>{ const b=S.best['f'+f]; h+='<button class="tchip'+(ctrl&&ctrl.fase===f?' on':'')+'" type="button" data-control="'+f+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('award')+'Control Fase '+f+'</span><span class="tp '+(b?(b>=17?'good':'low'):'')+'">'+(b?b+'/20':'—')+'</span></button>'; });
   h+=examChipHtml(0);
   h+='</div></div>';
   $('topicList').innerHTML=h;
@@ -1836,7 +2437,7 @@ function renderEx(){
   if(activeTab==='practicar'){ const i0=$('ans-0'); if(i0) i0.focus({preventScroll:true}); }
 }
 /* Vista previa de lo que escribe: 6/5 se ve como fracción */
-const FRAC_TOPICS={simp:1,fsum:1,fmul:1,fdiv:1};
+const FRAC_TOPICS={simp:1,fsum:1,fmul:1,fdiv:1,radp:1,racio:1,inec:1,logp:1,grad:1,trig:1,fdom:1,recta:1,fexp:1};
 const BAR=/[\/:÷\\⁄∕]/;
 function fracTopic(){ return !!(cur&&(cur.ex.simplest||FRAC_TOPICS[cur.topic])); }
 const isExpField=f=>!!f&&f.label==='Exponente';
@@ -1878,6 +2479,7 @@ function updPrev(){
   }).join('');
 }
 function fmtAns(ex){
+  if(ex.ansH) return ex.ansH;
   return ex.fields.map(f=>{ const l=f.label||''; if(!l) return frF(f.ans); return /=$/.test(l)? l+' '+frF(f.ans) : l+': '+frF(f.ans); }).join(' &nbsp; ');
 }
 function record(ok){
@@ -2278,7 +2880,7 @@ function renderLessonList(){
       h+='<button class="tchip'+(curLesson===k?' on':'')+'" type="button" data-learn="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp">'+(PAPER[k]?'papel':'')+(n?' · S'+n:'')+'</span></button>'; });
     h+='</div></div>';
   });
-  h+='<div class="tgroup"><p class="tg-h">Fase 2 en adelante</p><div class="tchips"><button class="tchip" type="button" data-explain="'+Math.min(Math.max(curWeek,9),TOTAL)+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('spark')+'Explicación con Claude</span></button></div></div>';
+  h+='<div class="tgroup"><p class="tg-h">Fase 3 en adelante</p><div class="tchips"><button class="tchip" type="button" data-explain="'+Math.min(Math.max(curWeek,15),TOTAL)+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('spark')+'Explicación con Claude</span></button></div></div>';
   $('lessonList').innerHTML=h;
 }
 function toggleHelp(force){
@@ -2313,7 +2915,7 @@ function initKeypad(){
 
 /* Explicaciones con Claude para las semanas sin lección */
 let xpCtl=null;
-function fillXpWeek(){ const s=$('xpWeek'); s.innerHTML=WEEKS.map(w=>'<option value="'+w.n+'">Semana '+w.n+' · '+w.t+'</option>').join(''); s.value=String(Math.min(Math.max(curWeek,9),TOTAL)); }
+function fillXpWeek(){ const s=$('xpWeek'); s.innerHTML=WEEKS.map(w=>'<option value="'+w.n+'">Semana '+w.n+' · '+w.t+'</option>').join(''); s.value=String(Math.min(Math.max(curWeek,15),TOTAL)); }
 function xpMsg(t,busy){ const el=$('xpStatus'); el.textContent=''; if(busy){ const s=document.createElement('span'); s.className='spin'; el.append(s); } el.append(document.createTextNode(t)); }
 async function xpGenerate(){
   if(!sampleFn){ copyAsk('xp'); return; }
