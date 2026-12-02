@@ -496,8 +496,8 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .qs{font-size:.8em}
 .nrad{display:inline-flex;align-items:flex-start;white-space:nowrap}
 .nrad>sup{font-size:.55em;line-height:1;margin:.05em -.5em 0 0;position:relative;z-index:1}
-.ruf{border-collapse:collapse;font-family:var(--f-math);font-size:17px;line-height:1.5;margin:6px 0}
-.ruf td{padding:2px 10px;text-align:right;min-width:2em}
+.ruf{border-collapse:collapse;width:auto;min-width:0;font-family:var(--f-math);font-size:17px;line-height:1.5;margin:6px 0}
+.ruf td{padding:2px 10px;text-align:right;min-width:2em;border:0;vertical-align:baseline}
 .ruf tr:nth-child(-n+2) td:first-child{border-right:1.5px solid currentColor}
 .ruf tr:nth-child(2) td{border-bottom:1.5px solid currentColor}
 .ruf td.rr{border-left:1.5px solid currentColor;font-weight:600}
@@ -1371,10 +1371,10 @@ function genRadp(){
       sol:'1. Raíz por raíz es la raíz del producto: '+rad(A)+' · '+rad(B)+' = '+rad(A+' · '+B)+' = '+rad(A*B)+'<br>2. '+(A*B)+' es un cuadrado perfecto: '+T+' · '+T+' = '+(A*B)+'<br>'+rad(A*B)+' = <b>'+T+'</b>'};
   }
   const n=pick([2,3,3,4,5]); let e; do{ e=R(1,7); }while(e%n===0);
-  return {q:nrad(n,'x<sup>'+e+'</sup>')+' = x<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(e,n)}], meta:{v:4,e:e,n:n},
+  return {q:nrad(n,e===1?'x':'x<sup>'+e+'</sup>')+' = x<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(e,n)}], meta:{v:4,e:e,n:n},
     sol:'Una raíz es una potencia de exponente fraccionario: el exponente de dentro va arriba y el índice de la raíz, abajo.<br>'+
      nrad('n','x<sup>m</sup>')+' = x<sup>m/n</sup>'+(n===2?' &nbsp; (si la raíz no lleva número, el índice es 2)':'')+'<br>'+
-     nrad(n,'x<sup>'+e+'</sup>')+' = x<sup>'+e+'/'+n+'</sup> → exponente <b>'+frF(F(e,n))+'</b>'};
+     nrad(n,e===1?'x':'x<sup>'+e+'</sup>')+' = x<sup>'+e+'/'+n+'</sup> → exponente <b>'+frF(F(e,n))+'</b>'};
 }
 function genRacio(){
   if(Math.random()<.45){ const m=pick([2,3,5,6,7,10]), k=R(1,12), c=F(k,m);
