@@ -242,7 +242,7 @@ button{font-family:inherit}
 .ctrl-prog .bar span{display:block;height:100%;background:var(--accent);transition:width .3s}
 .ex-body{padding:18px;display:flex;flex-direction:column;gap:16px}
 .stage{border-radius:14px;background-color:var(--subtle);background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--border);min-height:150px;display:flex;align-items:center;justify-content:center;padding:22px 16px;overflow-x:auto}
-.ex-q{font-family:var(--f-math);font-size:clamp(26px,4.6vw,38px);line-height:1.5;text-align:center;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2em}
+.ex-q{font-family:var(--f-math);font-size:clamp(26px,4.6vw,38px);line-height:1.6;text-align:center;display:block;max-width:100%}
 .ex-q.text{font-family:var(--f-ui);font-size:clamp(17px,2.6vw,21px);font-weight:500;letter-spacing:-.01em;max-width:44ch}
 .ans-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .fld{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500;flex:1 1 140px;max-width:220px}
@@ -274,7 +274,11 @@ button{font-family:inherit}
 .fr>span:first-child{border-bottom:1.5px solid currentColor}
 .rad{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
 .blank{display:inline-block;min-width:1.4em;border-bottom:2.5px solid var(--accent);color:var(--accent-text);text-align:center;font-size:.78em;line-height:1.2;border-radius:2px}
-sup .blank{min-width:1em}
+/* Exponentes: más pequeños y claramente arriba, pegados a la base (también el − de un exponente negativo) */
+sup{font-size:.64em;line-height:0;position:relative;top:-.78em;vertical-align:baseline;margin-left:.04em;white-space:nowrap;letter-spacing:0}
+sub{font-size:.64em;line-height:0;position:relative;top:.3em;vertical-align:baseline}
+sup .blank{font-size:1em;min-width:.9em;line-height:1.1;border-bottom-width:2px}
+.fr>span:last-child{padding-top:.12em}
 .sys{display:inline-flex;flex-direction:column;border-left:2px solid currentColor;padding-left:.45em;gap:.1em;line-height:1.35;text-align:left}
 .result{padding:28px 18px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
 .result .big{font-family:var(--f-mono);font-size:52px;font-weight:600;letter-spacing:-.04em}
@@ -1419,13 +1423,23 @@ function renderEx(){
 const FRAC_TOPICS={simp:1,fsum:1,fmul:1,fdiv:1};
 const BAR=/[\/:÷\\⁄∕]/;
 function fracTopic(){ return !!(cur&&(cur.ex.simplest||FRAC_TOPICS[cur.topic])); }
-function pvVal(raw){
+const isExpField=f=>!!f&&f.label==='Exponente';
+/* En la casilla «Exponente», «3^9» o «x^(−2)» cuentan como 9 y −2 */
+function normAns(v,f){
+  if(!isExpField(f)) return v;
+  const m=String(v).match(/\^\s*\(?\s*([+\-−–]?\s*\d+)\s*\)?\s*$/);
+  return m?m[1]:v;
+}
+const EXP_HINT='Escribe solo el exponente (el número pequeño de arriba), por ejemplo 9';
+function pvVal(raw,f){
+  const nv=normAns(raw,f);
+  if(nv!==raw){ const v=parseQ(nv); if(v) return '<span class="pv">'+(v.n<0?M:'')+Math.abs(v.n)+'</span><span>(solo cuenta el exponente)</span>'; }
   const v=parseQ(raw);
   if(v&&v.raw){ const neg=(v.n<0)!==(v.d<0); return '<span class="pv">'+(neg&&v.n!==0?M:'')+frH(Math.abs(v.n),Math.abs(v.d))+'</span>'; }
   if(v) return '<span class="pv">'+(v.n<0?M:'')+String(Math.abs(v.n)/v.d).replace('.',',')+'</span>';
   const half=String(raw).trim().replace(/[−–]/g,'-').match(/^([+-]?)(\d+)\s*[\/:÷\\⁄∕]\s*$/);
   if(half) return '<span class="pv">'+(half[1]==='-'?M:'')+frH(half[2],'<span class="muted">?</span>')+'</span><span>falta el número de abajo</span>';
-  return '<span class="pv-bad">Usa solo números, el signo − y la barra /</span>';
+  return '<span class="pv-bad">'+(isExpField(f)?EXP_HINT:'Usa solo números, el signo − y la barra /')+'</span>';
 }
 function updPrev(){
   const p=$('ansPrev'); if(!p) return;
@@ -1438,12 +1452,12 @@ function updPrev(){
     if(ft) p.innerHTML='<span>Para una fracción escribe arriba, la barra y abajo: <span class="kbd">6/5</span> se lee</span><span class="pv">'+frH(6,5)+'</span>';
     return;
   }
-  if(!ft&&!filled.some(v=>BAR.test(v)||parseQ(v)===null)){ p.hidden=true; return; }
+  if(!ft&&!vals.some((v,i)=>v.trim()!==''&&(BAR.test(v)||parseQ(v)===null))){ p.hidden=true; return; }
   p.hidden=false;
   p.innerHTML='<span>Has escrito:</span>'+vals.map((v,i)=>{
     if(v.trim()==='') return '';
     const l=fs.length>1?(fs[i].label||''):'';
-    return '<span style="display:inline-flex;align-items:center;gap:6px">'+(l?'<span class="pv">'+(/=$/.test(l)?l:l+' =')+'</span>':'')+pvVal(v)+'</span>';
+    return '<span style="display:inline-flex;align-items:center;gap:6px">'+(l?'<span class="pv">'+(/=$/.test(l)?l:l+' =')+'</span>':'')+pvVal(v,fs[i])+'</span>';
   }).join('');
 }
 function fmtAns(ex){
@@ -1469,8 +1483,10 @@ function onCheck(e){
   if(!cur) return;
   if(cur.answered){ nextEx(); return; }
   const ex=cur.ex;
-  const vals=ex.fields.map((f,i)=>parseQ($('ans-'+i).value));
-  if(vals.some(v=>v===null)){ showFb('warn','Falta un número','<p>Escribe un número en cada casilla. Ejemplos: 5, -3, 0,25. Una fracción se escribe con la barra: 3/4.</p>'); return; }
+  const vals=ex.fields.map((f,i)=>parseQ(normAns($('ans-'+i).value,f)));
+  if(vals.some(v=>v===null)){
+    const expBad=ex.fields.some((f,i)=>vals[i]===null&&isExpField(f));
+    showFb('warn','Falta un número',expBad?'<p>'+EXP_HINT+'. Si el exponente es negativo, ponle el signo delante: -2.</p>':'<p>Escribe un número en cada casilla. Ejemplos: 5, -3, 0,25. Una fracción se escribe con la barra: 3/4.</p>'); return; }
   let ok = ex.unordered ? multisetEq(vals,ex.fields.map(f=>f.ans)) : vals.every((v,i)=>eqQ(v,ex.fields[i].ans));
   let note='';
   if(ok && ex.simplest){
@@ -1609,7 +1625,7 @@ function lessonHtml(k,compact){
   const L=LESSONS[k]; if(!L) return '';
   const steps='<ol class="ls-steps">'+L.pasos.map(p=>'<li><span>'+p+'</span></li>').join('')+'</ol>';
   const ej='<div class="stage sm"><div class="ex-q">'+L.ej.q+'</div></div><ol class="ls-work">'+L.ej.pasos.map(p=>'<li><span>'+p+'</span></li>').join('')+'</ol>';
-  const er='<div class="err-pair"><div class="row no">'+ic('x')+'<span>'+L.mal+'</span></div><div class="row yes">'+ic('check')+L.bien+'</div></div><p class="muted" style="font-size:13.5px">'+L.por+'</p>';
+  const er='<div class="err-pair"><div class="row no">'+ic('x')+'<span>'+L.mal+'</span></div><div class="row yes">'+ic('check')+'<span>'+L.bien+'</span></div></div><p class="muted" style="font-size:13.5px">'+L.por+'</p>';
   const paper=PAPER[k]?'<p class="ls-paper">'+ic('pen')+'<span><b>Este tema se hace en papel.</b> Copia el ejercicio, sigue los pasos uno a uno escribiendo cada línea y pasa a la app solo el resultado final.</span></p>':'<p class="ls-paper">'+ic('bulb')+'<span><b>Cálculo rápido.</b> Con práctica lo harás de cabeza directamente en la app.</span></p>';
   if(compact) return '<div class="ls-sec"><h3>Método paso a paso</h3>'+steps+'</div><div class="ls-sec"><h3>Ejemplo resuelto</h3>'+ej+'</div><div class="ls-sec"><h3>Error típico</h3>'+er+'</div>';
   const n=weekOfTopic(k);
