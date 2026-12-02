@@ -438,6 +438,59 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .ls-paper{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;background:var(--accent-soft);padding:10px 12px;border-radius:12px}
 .ls-paper .i{color:var(--accent-text);margin-top:2px;flex:none}
 
+/* Examen final y repaso de fallos */
+.exam-bar{padding:12px 18px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--border);background:var(--subtle)}
+.eb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.eb-top b{color:var(--fg);font-weight:600}
+.eb-time{display:inline-flex;gap:6px;align-items:center;font-family:var(--f-mono);font-size:13px;color:var(--fg)}
+.eb-time .i{width:14px;height:14px;color:var(--muted)}
+.eb-time.over{color:var(--amber-text)}
+.eb-pills{display:flex;flex-wrap:wrap;gap:6px}
+.eb-pills button{width:32px;height:32px;border-radius:8px;border:1px solid var(--border-strong);background:var(--panel);color:var(--muted);font-family:var(--f-mono);font-size:12.5px;font-weight:600;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.eb-pills button.half{border-style:dashed;border-color:var(--accent)}
+.eb-pills button.ans{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
+.eb-pills button.cur{box-shadow:0 0 0 2px var(--accent);color:var(--fg)}
+.eb-pills button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ex-intro{display:flex;flex-direction:column;gap:14px;align-items:flex-start;text-align:left;width:100%;max-width:620px}
+.ex-intro h2{font-size:20px;letter-spacing:-.01em}
+.ex-intro .ex-foot{justify-content:flex-start}
+.ex-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ex-rules li{display:flex;gap:10px;align-items:flex-start}
+.ex-rules .i{color:var(--accent-text);margin-top:3px}
+.ex-rep{width:100%;max-width:680px;text-align:left;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ex-rep h3{font-size:14px;font-weight:600}
+.ex-rep .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ex-rev,.miss{border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.ex-rev>summary,.miss>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 14px;font-size:13.5px}
+.ex-rev>summary::-webkit-details-marker,.miss>summary::-webkit-details-marker,.msol>summary::-webkit-details-marker{display:none}
+.mk,.mx{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.mk .i,.mx .i{width:13px;height:13px;stroke-width:3}
+.mk.ok{background:var(--green)} .mk.ko,.mx{background:var(--red)}
+.er-t{flex:1;min-width:0}
+.mt{flex:1;min-width:0;display:flex;gap:2px 8px;flex-wrap:wrap;align-items:baseline}
+.mt span{color:var(--muted);font-size:12.5px}
+.ex-rev[open]>summary>.chev,.miss[open]>summary>.chev,.msol[open]>summary>.chev{transform:rotate(180deg)}
+.er-b,.mb{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.miss[open]{box-shadow:var(--shadow)}
+.mq{font-family:var(--f-math);font-size:22px;line-height:1.6;overflow-x:auto;padding:10px 12px;border-radius:10px;background:var(--subtle)}
+.mq.text{font-family:var(--f-ui);font-size:15px;font-weight:500}
+.mrows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:center}
+.mrows .lbl{font-size:12px;color:var(--muted);font-weight:500}
+.mrows .v{font-family:var(--f-math);font-size:19px;line-height:1.5;min-width:0;overflow-x:auto}
+.mrows .v.ko{color:var(--red-text)} .mrows .v.ok{color:var(--green-text)}
+.why{display:flex;gap:10px;align-items:flex-start;background:var(--amber-soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6}
+.why>.i{color:var(--amber-text);margin-top:3px}
+.why b{display:block;font-size:13px;color:var(--amber-text)}
+.fb .why{background:var(--panel);border:1px solid var(--border)}
+.msol>summary{font-size:13px;font-weight:500;cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center;color:var(--accent-text)}
+.msol[open]>summary{margin-bottom:8px}
+.mnav{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.ex-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.ex-hist li{display:grid;grid-template-columns:64px 40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;border-radius:8px;background:var(--subtle);color:var(--muted)}
+.ex-hist b{font-family:var(--f-mono);font-size:14px}
+.ex-hist b.good{color:var(--green-text)} .ex-hist b.mid{color:var(--amber-text)} .ex-hist b.low{color:var(--red-text)}
+
 /* Navegación inferior (móvil) */
 .bnav{display:none}
 .info-btn{display:none}
@@ -622,8 +675,10 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
         <div class="card ex-card" id="exCard">
           <div class="ex-head"><div class="l" id="exHeadL"><span class="badge badge-accent" id="exTopic">Elige un tema</span></div><span class="r mono" id="exStats"></span></div>
           <div class="ctrl-prog" id="ctrlBanner" hidden><div class="lbl"><span id="ctrlLbl"></span><span id="ctrlOk"></span></div><div class="bar"><span id="ctrlBar"></span></div></div>
+          <div class="exam-bar" id="examBar" hidden><div class="eb-top"><span id="ebLbl"></span><span class="eb-time" id="ebTime" title="Tiempo orientativo: 60 minutos"></span></div><div class="eb-pills" id="ebPills" role="group" aria-label="Preguntas del examen"></div></div>
           <div class="goal-row" id="exGoal" hidden></div>
           <div id="exMain" class="ex-body">
+            <details class="miss" id="exMiss" hidden></details>
             <div class="stage"><div class="ex-q" id="exQ"></div></div>
             <div class="paper" id="exPaper" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><b>Hazlo en papel.</b> Sigue el método paso a paso y escribe aquí solo el resultado.</span><button type="button" class="btn btn-secondary btn-sm" id="btnPaper">Ver el método</button></div>
             <form id="exForm" autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
@@ -640,8 +695,9 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
                   <button type="button" class="btn btn-ghost btn-sm" id="btnHelp" aria-expanded="false" aria-controls="exHelp"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Cómo se hace</button>
                   <button type="button" class="btn btn-ghost btn-sm" id="btnSol"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Ver solución</button>
                   <button type="button" class="btn btn-secondary btn-sm" id="btnNext">Siguiente<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="ebPrev" hidden>Anterior</button><button type="button" class="btn btn-secondary btn-sm" id="ebNext" hidden>Siguiente</button><button type="button" class="btn btn-primary btn-sm" id="ebSubmit" hidden>Entregar</button>
                 </div>
-                <p class="hint"><span class="kbd">Intro</span> comprueba y pasa al siguiente · fracciones como <span class="kbd">3/4</span> · negativos <span class="kbd">-5</span></p>
+                <p class="hint" id="exHint"><span class="kbd">Intro</span> comprueba y pasa al siguiente · fracciones como <span class="kbd">3/4</span> · negativos <span class="kbd">-5</span></p>
               </div>
             </form>
             <div class="ex-help" id="exHelp" hidden></div>
@@ -803,7 +859,9 @@ const IC={
   award:'<circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/>',
   cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
-  bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>'
+  bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+  back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
 };
 const ic=(n,cls)=>'<svg class="i'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
 
@@ -916,22 +974,22 @@ function genNeg(){
   if(op==='−'&&b<0) tip='Restar un negativo es sumar: '+num(a)+' − ('+M+(-b)+') = '+num(a)+' + '+(-b)+'.';
   else if(op==='+'&&b<0) tip='Sumar un negativo es restar: '+num(a)+' + ('+M+(-b)+') = '+num(a)+' − '+(-b)+'.';
   else tip='En la recta numérica: empiezas en '+num(a)+' y te mueves '+Math.abs(b)+' hacia la '+(op==='+'?'derecha':'izquierda')+'.';
-  return {q:num(a)+' '+op+' '+pn(b), fields:[{ans:F(res)}], sol:tip+'<br>Resultado: <b>'+num(res)+'</b>'};
+  return {meta:{a:a,b:b,op:op}, q:num(a)+' '+op+' '+pn(b), fields:[{ans:F(res)}], sol:tip+'<br>Resultado: <b>'+num(res)+'</b>'};
 }
 function signTip(a,b){ return ((a<0)===(b<0)) ? 'Mismo signo: el resultado es positivo.' : 'Signos distintos: el resultado es negativo.'; }
 function genMul(){
   const b=RNZ(-12,12);
-  if(Math.random()<.5){ const a=RNZ(-12,12), r=a*b; return {q:num(a)+' · '+pn(b), fields:[{ans:F(r)}], sol:signTip(a,b)+'<br>'+Math.abs(a)+' · '+Math.abs(b)+' = '+Math.abs(r)+' → <b>'+num(r)+'</b>'}; }
-  const k=RNZ(-12,12), a=b*k; return {q:num(a)+' : '+pn(b), fields:[{ans:F(k)}], sol:signTip(a,b)+'<br>'+Math.abs(a)+' : '+Math.abs(b)+' = '+Math.abs(k)+' → <b>'+num(k)+'</b>'};
+  if(Math.random()<.5){ const a=RNZ(-12,12), r=a*b; return {meta:{a:a,b:b,op:'·'}, q:num(a)+' · '+pn(b), fields:[{ans:F(r)}], sol:signTip(a,b)+'<br>'+Math.abs(a)+' · '+Math.abs(b)+' = '+Math.abs(r)+' → <b>'+num(r)+'</b>'}; }
+  const k=RNZ(-12,12), a=b*k; return {meta:{a:a,b:b,op:':'}, q:num(a)+' : '+pn(b), fields:[{ans:F(k)}], sol:signTip(a,b)+'<br>'+Math.abs(a)+' : '+Math.abs(b)+' = '+Math.abs(k)+' → <b>'+num(k)+'</b>'};
 }
 function genJer(){
   const v=R(1,3);
   if(v===1){ const a=R(1,12),b=R(2,9),c=R(2,9),e=R(2,6),k=R(1,9),d=e*k,p=b*c,r=a+p-k;
-    return {q:a+' + '+b+' · '+c+' − '+d+' : '+e, fields:[{ans:F(r)}], sol:'Primero multiplicaciones y divisiones: '+b+' · '+c+' = '+p+' y '+d+' : '+e+' = '+k+'.<br>Después sumas y restas, de izquierda a derecha: '+a+' + '+p+' − '+k+' = <b>'+num(r)+'</b>'}; }
+    return {meta:{v:1,a:a,b:b,c:c,d:d,e:e}, q:a+' + '+b+' · '+c+' − '+d+' : '+e, fields:[{ans:F(r)}], sol:'Primero multiplicaciones y divisiones: '+b+' · '+c+' = '+p+' y '+d+' : '+e+' = '+k+'.<br>Después sumas y restas, de izquierda a derecha: '+a+' + '+p+' − '+k+' = <b>'+num(r)+'</b>'}; }
   if(v===2){ const a=R(1,12),b=R(1,15),c=RNZ(-6,6),d=R(1,10),s=a-b,t=s*c,r=t+d;
-    return {q:'('+a+' − '+b+') · '+pn(c)+' + '+d, fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+a+' − '+b+' = '+num(s)+'.<br>Luego la multiplicación: '+pn(s)+' · '+pn(c)+' = '+num(t)+'.<br>Por último la suma: '+num(t)+' + '+d+' = <b>'+num(r)+'</b>'}; }
+    return {meta:{v:2,a:a,b:b,c:c,d:d}, q:'('+a+' − '+b+') · '+pn(c)+' + '+d, fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+a+' − '+b+' = '+num(s)+'.<br>Luego la multiplicación: '+pn(s)+' · '+pn(c)+' = '+num(t)+'.<br>Por último la suma: '+num(t)+' + '+d+' = <b>'+num(r)+'</b>'}; }
   const a=R(5,30),b=R(2,5),c=R(1,6),d=R(1,6),s=c+d,t=b*s,r=a-t;
-  return {q:a+' − '+b+' · ('+c+' + '+d+')', fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+c+' + '+d+' = '+s+'.<br>Luego la multiplicación: '+b+' · '+s+' = '+t+'.<br>Por último la resta: '+a+' − '+t+' = <b>'+num(r)+'</b>'};
+  return {meta:{v:3,a:a,b:b,c:c,d:d}, q:a+' − '+b+' · ('+c+' + '+d+')', fields:[{ans:F(r)}], sol:'Primero el paréntesis: '+c+' + '+d+' = '+s+'.<br>Luego la multiplicación: '+b+' · '+s+' = '+t+'.<br>Por último la resta: '+a+' − '+t+' = <b>'+num(r)+'</b>'};
 }
 function multList(a,upTo){ const r=[]; for(let i=1;a*i<=upTo;i++) r.push(a*i); return r; }
 function mcmLine(a,b){
@@ -946,7 +1004,7 @@ function genMcm(){
   let sol='Escribe la tabla del número más grande, el '+big+': '+list+'<br>Para cada uno, mira si está en la tabla del '+small+'. El primero que sí está es el '+m+', porque '+small+' · '+(m/small)+' = '+m+'.<br>m.c.m.('+a+', '+b+') = <b>'+m+'</b>';
   if(m===big) sol+='<br>Atajo: el '+small+' cabe exacto en el '+big+', así que el m.c.m. es el grande.';
   else if(m===a*b) sol+='<br>Atajo: no tienen ningún divisor en común, así que el m.c.m. es '+a+' · '+b+' = '+m+'.';
-  return {q:'m.c.m.('+a+', '+b+')', fields:[{ans:F(m)}], sol};
+  return {meta:{a:a,b:b}, q:'m.c.m.('+a+', '+b+')', fields:[{ans:F(m)}], sol};
 }
 function genSimp(){
   let a,b; do{ a=R(1,9); b=R(2,12); }while(gcd(a,b)!==1||a===b);
@@ -954,7 +1012,7 @@ function genSimp(){
   let n=N, d=D; const steps=[];
   for(const p of [2,3,5,7]){ while(n%p===0&&d%p===0){ steps.push('Los dos se pueden dividir entre '+p+': '+fr(n,d)+' = '+fr(n/p,d/p)); n/=p; d/=p; } }
   const sol=steps.join('<br>')+'<br>'+n+' y '+d+' ya no tienen ningún divisor en común → <b>'+fr(n,d)+'</b><br>Atajo: si ves que los dos están en la tabla del '+k+', divide directamente entre '+k+'.';
-  return {q:fr(N,D), fields:[{ans:F(n,d)}], simplest:true, sol};
+  return {meta:{N:N,D:D}, q:fr(N,D), fields:[{ans:F(n,d)}], simplest:true, sol};
 }
 function genFsum(){
   const b=R(2,9), d=R(2,9), a=R(1,9), c=R(1,9), op=pick(['+','−']);
@@ -962,21 +1020,21 @@ function genFsum(){
   let sol='m.c.m.('+b+', '+d+'): '+mcmLine(b,d)+'<br>Pasa las dos fracciones a denominador '+m+' (divide '+m+' entre cada denominador y multiplica arriba por lo que salga):<br>'+fr(a,b)+' = '+fr(A,m)+' y '+fr(c,d)+' = '+fr(C,m)+'<br>'+fr(A,m)+' '+op+' '+fr(C,m)+' = '+fr(N,m);
   if(res.d!==m) sol+=' = '+frF(res)+' (simplificada)';
   sol+='<br>Resultado: <b>'+frF(res)+'</b>';
-  return {q:fr(a,b)+' '+op+' '+fr(c,d), fields:[{ans:res}], sol};
+  return {meta:{a:a,b:b,c:c,d:d,op:op}, q:fr(a,b)+' '+op+' '+fr(c,d), fields:[{ans:res}], sol};
 }
 function genFmul(){
   const a=RNZ(-9,9), b=R(2,9), c=R(1,9), d=R(2,9), N=a*c, D=b*d, res=F(N,D);
   let sol='Numerador por numerador y denominador por denominador:<br>'+fr(a,b)+' · '+fr(c,d)+' = '+fr(N,D);
   if(res.d!==D) sol+=' = '+frF(res)+' (simplificada)';
   sol+='<br>Resultado: <b>'+frF(res)+'</b>';
-  return {q:fr(a,b)+' · '+fr(c,d), fields:[{ans:res}], sol};
+  return {meta:{a:a,b:b,c:c,d:d}, q:fr(a,b)+' · '+fr(c,d), fields:[{ans:res}], sol};
 }
 function genFdiv(){
   const a=R(1,9), b=R(2,9), c=R(1,9), d=R(2,9), N=a*d, D=b*c, res=F(N,D);
   let sol='Dividir es multiplicar por la segunda fracción dada la vuelta:<br>'+fr(a,b)+' : '+fr(c,d)+' = '+fr(a,b)+' · '+fr(d,c)+' = '+fr(N,D);
   if(res.d!==D || res.n!==N) sol+=' = '+frF(res)+' (simplificada)';
   sol+='<br>Atajo: en cruz. '+a+' · '+d+' arriba y '+b+' · '+c+' abajo.<br>Resultado: <b>'+frF(res)+'</b>';
-  return {q:fr(a,b)+' : '+fr(c,d), fields:[{ans:res}], sol};
+  return {meta:{a:a,b:b,c:c,d:d}, q:fr(a,b)+' : '+fr(c,d), fields:[{ans:res}], sol};
 }
 function randVal(){
   const t=R(0,2);
@@ -992,37 +1050,37 @@ function genComp(){
   if(A.dec<0&&B.dec<0) sol+='Los dos son negativos: es mayor el que está más cerca del 0.<br>';
   else if(A.dec<0||B.dec<0) sol+='Un negativo siempre es menor que un positivo o que el 0.<br>';
   sol+='Mayor: <b>'+big.html+'</b>';
-  return {q:'¿Cuál es mayor, '+A.html+' o '+B.html+'?', text:true, fields:[{label:'El mayor es',ans:big.f}], sol};
+  return {meta:{A:A.f,B:B.f,Ah:A.html,Bh:B.html}, q:'¿Cuál es mayor, '+A.html+' o '+B.html+'?', text:true, fields:[{label:'El mayor es',ans:big.f}], sol};
 }
 function genPot(){
   const v=R(1,5), a=R(2,7), m=R(2,6), n=R(2,5);
-  if(v===1) return {q:a+'<sup>'+m+'</sup> · '+a+'<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m+n)}], sol:'Misma base multiplicando: se suman los exponentes. '+m+' + '+n+' = <b>'+(m+n)+'</b>'};
-  if(v===2) return {q:a+'<sup>'+(m+n)+'</sup> : '+a+'<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m)}], sol:'Misma base dividiendo: se restan los exponentes. '+(m+n)+' − '+n+' = <b>'+m+'</b>'};
-  if(v===3) return {q:'('+a+'<sup>'+m+'</sup>)<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m*n)}], sol:'Potencia de una potencia: se multiplican los exponentes. '+m+' · '+n+' = <b>'+(m*n)+'</b>'};
+  if(v===1) return {meta:{v:1,a:a,m:m,n:n}, q:a+'<sup>'+m+'</sup> · '+a+'<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m+n)}], sol:'Misma base multiplicando: se suman los exponentes. '+m+' + '+n+' = <b>'+(m+n)+'</b>'};
+  if(v===2) return {meta:{v:2,a:a,m:m,n:n}, q:a+'<sup>'+(m+n)+'</sup> : '+a+'<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m)}], sol:'Misma base dividiendo: se restan los exponentes. '+(m+n)+' − '+n+' = <b>'+m+'</b>'};
+  if(v===3) return {meta:{v:3,a:a,m:m,n:n}, q:'('+a+'<sup>'+m+'</sup>)<sup>'+n+'</sup> = '+a+'<sup>'+blank()+'</sup>', fields:[{label:'Exponente',ans:F(m*n)}], sol:'Potencia de una potencia: se multiplican los exponentes. '+m+' · '+n+' = <b>'+(m*n)+'</b>'};
   if(v===4){ const e=pick([0,-1,-2]), b=R(2,5);
-    if(e===0) return {q:b+'<sup>0</sup>', fields:[{ans:F(1)}], sol:'Cualquier número distinto de 0 elevado a 0 vale <b>1</b>.'};
+    if(e===0) return {meta:{v:4,b:b,e:0}, q:b+'<sup>0</sup>', fields:[{ans:F(1)}], sol:'Cualquier número distinto de 0 elevado a 0 vale <b>1</b>.'};
     const D=Math.pow(b,-e);
-    return {q:b+'<sup>'+M+(-e)+'</sup>', fields:[{ans:F(1,D)}], sol:'Exponente negativo: se da la vuelta y el exponente pasa a positivo.<br>'+b+'<sup>'+M+(-e)+'</sup> = '+frH(1,b+(e===-2?'<sup>2</sup>':''))+' = <b>'+fr(1,D)+'</b>'}; }
+    return {meta:{v:4,b:b,e:e}, q:b+'<sup>'+M+(-e)+'</sup>', fields:[{ans:F(1,D)}], sol:'Exponente negativo: se da la vuelta y el exponente pasa a positivo.<br>'+b+'<sup>'+M+(-e)+'</sup> = '+frH(1,b+(e===-2?'<sup>2</sup>':''))+' = <b>'+fr(1,D)+'</b>'}; }
   const b=R(2,5), e=pick([2,3]), neg=Math.random()<.5;
   const val= neg ? -Math.pow(b,e) : Math.pow(-b,e);
-  if(neg) return {q:M+b+'<sup>'+e+'</sup>', fields:[{ans:F(val)}], sol:'Sin paréntesis, la potencia solo afecta al '+b+'; el signo menos se queda fuera: '+M+'('+b+'<sup>'+e+'</sup>) = '+M+Math.pow(b,e)+'<br>Resultado: <b>'+num(val)+'</b>'};
-  return {q:'('+M+b+')<sup>'+e+'</sup>', fields:[{ans:F(val)}], sol:'Con paréntesis se multiplica el número con su signo '+e+' veces. '+(e===2?'Menos por menos da más.':'Tres negativos multiplicados dan negativo.')+'<br>Resultado: <b>'+num(val)+'</b>'};
+  if(neg) return {meta:{v:5,b:b,e:e,neg:true}, q:M+b+'<sup>'+e+'</sup>', fields:[{ans:F(val)}], sol:'Sin paréntesis, la potencia solo afecta al '+b+'; el signo menos se queda fuera: '+M+'('+b+'<sup>'+e+'</sup>) = '+M+Math.pow(b,e)+'<br>Resultado: <b>'+num(val)+'</b>'};
+  return {meta:{v:5,b:b,e:e,neg:false}, q:'('+M+b+')<sup>'+e+'</sup>', fields:[{ans:F(val)}], sol:'Con paréntesis se multiplica el número con su signo '+e+' veces. '+(e===2?'Menos por menos da más.':'Tres negativos multiplicados dan negativo.')+'<br>Resultado: <b>'+num(val)+'</b>'};
 }
 function genRaiz(){
   const v=R(1,3);
-  if(v===1){ const k=R(2,15); return {q:rad(k*k), fields:[{ans:F(k)}], sol:'Busca el número que multiplicado por sí mismo da '+(k*k)+': '+k+' · '+k+' = '+(k*k)+'.<br>Resultado: <b>'+k+'</b>'}; }
-  if(v===2){ const a=R(2,6), b=R(2,6); return {q:rad(a*a+' · '+b*b), fields:[{ans:F(a*b)}], sol:'La raíz de un producto es el producto de las raíces: '+rad(a*a)+' · '+rad(b*b)+' = '+a+' · '+b+' = <b>'+(a*b)+'</b>'}; }
+  if(v===1){ const k=R(2,15); return {meta:{v:1,k:k}, q:rad(k*k), fields:[{ans:F(k)}], sol:'Busca el número que multiplicado por sí mismo da '+(k*k)+': '+k+' · '+k+' = '+(k*k)+'.<br>Resultado: <b>'+k+'</b>'}; }
+  if(v===2){ const a=R(2,6), b=R(2,6); return {meta:{v:2,a:a,b:b}, q:rad(a*a+' · '+b*b), fields:[{ans:F(a*b)}], sol:'La raíz de un producto es el producto de las raíces: '+rad(a*a)+' · '+rad(b*b)+' = '+a+' · '+b+' = <b>'+(a*b)+'</b>'}; }
   let a=R(1,9), b=R(2,10); while(gcd(a,b)!==1){ a=R(1,9); b=R(2,10); }
-  return {q:rad(fr(a*a,b*b)), fields:[{ans:F(a,b)}], sol:'Separa: raíz de arriba entre raíz de abajo → '+frH(rad(a*a),rad(b*b))+'<br>Arriba: '+a+' · '+a+' = '+(a*a)+' → '+rad(a*a)+' = '+a+'<br>Abajo: '+b+' · '+b+' = '+(b*b)+' → '+rad(b*b)+' = '+b+'<br>Resultado: <b>'+fr(a,b)+'</b>'};
+  return {meta:{v:3,a:a,b:b}, q:rad(fr(a*a,b*b)), fields:[{ans:F(a,b)}], sol:'Separa: raíz de arriba entre raíz de abajo → '+frH(rad(a*a),rad(b*b))+'<br>Arriba: '+a+' · '+a+' = '+(a*a)+' → '+rad(a*a)+' = '+a+'<br>Abajo: '+b+' · '+b+' = '+(b*b)+' → '+rad(b*b)+' = '+b+'<br>Resultado: <b>'+fr(a,b)+'</b>'};
 }
 function genPorc(){
   const v=R(1,3);
   if(v===1){ const p=pick([5,10,15,20,25,30,40,50,75]), N=20*R(1,25), part=N*p/100;
-    return {q:'El '+p+' % de '+N, text:true, fields:[{ans:F(part)}], sol:p+' % significa '+fr(p,100)+'. Multiplica y divide: '+N+' · '+p+' : 100 = <b>'+part+'</b>'}; }
+    return {meta:{v:1,p:p,N:N,part:part}, q:'El '+p+' % de '+N, text:true, fields:[{ans:F(part)}], sol:p+' % significa '+fr(p,100)+'. Multiplica y divide: '+N+' · '+p+' : 100 = <b>'+part+'</b>'}; }
   if(v===2){ const p=pick([10,15,20,25,30,40,50]), N=20*R(1,25), part=N*p/100;
-    return {q:'Algo cuesta '+N+' € y tiene un '+p+' % de descuento. ¿Cuánto pagas?', text:true, fields:[{label:'Euros',ans:F(N-part)}], sol:'Descuento: el '+p+' % de '+N+' = '+part+' €. Pagas '+N+' − '+part+' = <b>'+(N-part)+' €</b>.<br>Atajo: pagas el '+(100-p)+' %, o sea '+N+' · '+decStr((100-p)/100)+'.'}; }
+    return {meta:{v:2,p:p,N:N,part:part}, q:'Algo cuesta '+N+' € y tiene un '+p+' % de descuento. ¿Cuánto pagas?', text:true, fields:[{label:'Euros',ans:F(N-part)}], sol:'Descuento: el '+p+' % de '+N+' = '+part+' €. Pagas '+N+' − '+part+' = <b>'+(N-part)+' €</b>.<br>Atajo: pagas el '+(100-p)+' %, o sea '+N+' · '+decStr((100-p)/100)+'.'}; }
   const p=pick([2,3,4,5,10,15,20]), N=100*R(8,25), part=N*p/100;
-  return {q:'Un sueldo de '+N+' € sube un '+p+' %. ¿Cuál es el sueldo nuevo?', text:true, fields:[{label:'Euros',ans:F(N+part)}], sol:'Subida: el '+p+' % de '+N+' = '+part+' €. Sueldo nuevo: '+N+' + '+part+' = <b>'+(N+part)+' €</b>.<br>Atajo: '+N+' · '+decStr((100+p)/100)+'.'};
+  return {meta:{v:3,p:p,N:N,part:part}, q:'Un sueldo de '+N+' € sube un '+p+' %. ¿Cuál es el sueldo nuevo?', text:true, fields:[{label:'Euros',ans:F(N+part)}], sol:'Subida: el '+p+' % de '+N+' = '+part+' €. Sueldo nuevo: '+N+' + '+part+' = <b>'+(N+part)+' €</b>.<br>Atajo: '+N+' · '+decStr((100+p)/100)+'.'};
 }
 function genSust(){
   const x=RNZ(-5,5);
@@ -1108,6 +1166,322 @@ const TOPICS={
  log:{name:'Logaritmos',fase:2,gen:genLog}
 };
 function topicsForFase(f){ return Object.keys(TOPICS).filter(k=>TOPICS[k].fase===f); }
+/* ---------- Examen final: preguntas que mezclan temas ---------- */
+const qAdd=(x,y)=>F(x.n*y.d+y.n*x.d,x.d*y.d), qSub=(x,y)=>F(x.n*y.d-y.n*x.d,x.d*y.d), qMul=(x,y)=>F(x.n*y.n,x.d*y.d);
+const frP=f=>f.n<0?'('+frF(f)+')':frF(f);
+function rndFrac(maxD){ let n,d; do{ d=R(2,maxD); n=R(1,d+2); }while(gcd(n,d)!==1); return F(n,d); }
+/* Suma o resta de dos fracciones, explicada como en papel */
+function fracOpSteps(x,y,op){
+  const m=lcm(x.d,y.d), X=x.n*m/x.d, Y=y.n*m/y.d, N=op==='+'?X+Y:X-Y, res=F(N,m);
+  let s;
+  if(x.d===y.d) s=frF(x)+' '+op+' '+frF(y)+' = '+fr(N,m);
+  else s='m.c.m.('+x.d+', '+y.d+') = '+m+' → '+(x.d!==m?frF(x)+' = '+fr(X,m):'')+(x.d!==m&&y.d!==m?' y ':'')+(y.d!==m?frF(y)+' = '+fr(Y,m):'')+'<br>'+fr(X,m)+' '+op+' '+fr(Y,m)+' = '+fr(N,m);
+  if(res.d!==m) s+=' = '+frF(res)+' (simplificada)';
+  return {html:s,res:res};
+}
+function exSignPot(){
+  if(Math.random()<.5){
+    const a=R(2,4), e=a===4?2:pick([2,3]), b=R(2,6), c=R(2,7), P=Math.pow(-a,e), t=-b*c, r=P+t;
+    return {meta:{k:'sp',v:1,a:a,e:e,b:b,c:c}, q:'('+M+a+')<sup>'+e+'</sup> + '+b+' · ('+M+c+')', fields:[{ans:F(r)}],
+      sol:'1.º La potencia: ('+M+a+')<sup>'+e+'</sup> = '+Array(e).fill('('+M+a+')').join(' · ')+' = '+num(P)+(e%2===0?' (exponente par: positivo)':' (exponente impar: negativo)')+'<br>2.º La multiplicación: '+b+' · ('+M+c+') = '+num(t)+'<br>3.º La suma: '+num(P)+' + ('+num(t)+') = '+num(P)+' − '+(b*c)+' = <b>'+num(r)+'</b>'};
+  }
+  const a=R(2,5), b=R(1,6), c=b+R(2,6), d=R(2,5), A=a*a, s=b-c, t=s*d, r=-A+t;
+  return {meta:{k:'sp',v:2,a:a,b:b,c:c,d:d}, q:M+a+'<sup>2</sup> + ('+b+' − '+c+') · '+d, fields:[{ans:F(r)}],
+    sol:'1.º El paréntesis: '+b+' − '+c+' = '+num(s)+'<br>2.º La potencia: '+M+a+'<sup>2</sup> = '+M+'('+a+' · '+a+') = '+M+A+' (sin paréntesis, el menos se queda fuera)<br>3.º La multiplicación: ('+num(s)+') · '+d+' = '+num(t)+'<br>4.º La suma: '+M+A+' + ('+num(t)+') = '+M+A+' − '+Math.abs(t)+' = <b>'+num(r)+'</b>'};
+}
+function exFracComb(){
+  if(Math.random()<.5){
+    let x,y,z,P; do{ x=rndFrac(6); y=rndFrac(5); z=rndFrac(5); P=qMul(y,z); }while(P.d===1);
+    const st=fracOpSteps(x,P,'+'), raw=fr(y.n*z.n,y.d*z.d);
+    return {meta:{k:'fc',v:1,x:x,y:y,z:z}, q:frF(x)+' + '+frF(y)+' · '+frF(z), fields:[{ans:st.res}],
+      sol:'1.º La multiplicación va antes que la suma: '+frF(y)+' · '+frF(z)+' = '+raw+(P.d!==y.d*z.d?' = '+frF(P):'')+'<br>2.º La suma: '+frF(x)+' + '+frF(P)+'<br>'+st.html+'<br>Resultado: <b>'+frF(st.res)+'</b>'};
+  }
+  let x,y,z,D; do{ x=rndFrac(6); y=rndFrac(6); z=rndFrac(5); D=qSub(x,y); }while(D.n===0);
+  const st=fracOpSteps(x,y,'−'), res=qMul(D,z), raw=fr(D.n*z.n,D.d*z.d);
+  return {meta:{k:'fc',v:2,x:x,y:y,z:z}, q:'('+frF(x)+' − '+frF(y)+') · '+frF(z), fields:[{ans:res}],
+    sol:'1.º El paréntesis: '+frF(x)+' − '+frF(y)+'<br>'+st.html+'<br>2.º La multiplicación: '+frP(D)+' · '+frF(z)+' = '+raw+(res.d!==D.d*z.d?' = '+frF(res)+' (simplificada)':'')+'<br>Resultado: <b>'+frF(res)+'</b>'};
+}
+function exPorcDoble(){
+  const P=[10,20,25,30,40,50];
+  let v,N,p1,p2,mid,fin,t=0;
+  do{ v=R(1,2); N=20*R(3,40); p1=pick(P); p2=pick([10,20,25,30]); mid=v===1?N*(100-p1)/100:N*(100+p1)/100; fin=mid*(100-p2)/100; t++; }
+  while(t<500&&!(Number.isInteger(mid)&&Number.isInteger(fin)));
+  if(t>=500){ v=1; N=400; p1=20; p2=25; mid=320; fin=240; }
+  const d1=Math.abs(mid-N), d2=mid-fin;
+  if(v===1) return {meta:{k:'pd',v:1,N:N,p1:p1,p2:p2}, text:true, q:'Una chaqueta cuesta '+N+' €. Está rebajada un '+p1+' % y, al pagar, te hacen otro '+p2+' % de descuento sobre el precio rebajado. ¿Cuánto pagas?', fields:[{label:'Euros',ans:F(fin)}],
+    sol:'1.º Primera rebaja: el '+p1+' % de '+N+' = '+N+' · '+p1+' : 100 = '+d1+' €. Precio rebajado: '+N+' − '+d1+' = '+mid+' €<br>2.º Segunda rebaja, sobre '+mid+' €: el '+p2+' % de '+mid+' = '+d2+' €. Pagas '+mid+' − '+d2+' = <b>'+fin+' €</b><br>Ojo: no es un '+(p1+p2)+' % de descuento, porque el segundo se calcula sobre el precio ya rebajado.<br>Atajo: '+N+' · '+decStr((100-p1)/100)+' · '+decStr((100-p2)/100)+' = '+fin+'.'};
+  return {meta:{k:'pd',v:2,N:N,p1:p1,p2:p2}, text:true, q:'Un componente cuesta '+N+' €. Este mes sube un '+p1+' % y el mes siguiente baja un '+p2+' %. ¿Cuánto cuesta al final?', fields:[{label:'Euros',ans:F(fin)}],
+    sol:'1.º La subida: el '+p1+' % de '+N+' = '+N+' · '+p1+' : 100 = '+d1+' €. Precio subido: '+N+' + '+d1+' = '+mid+' €<br>2.º La bajada, sobre '+mid+' €: el '+p2+' % de '+mid+' = '+d2+' €. Precio final: '+mid+' − '+d2+' = <b>'+fin+' €</b><br>Ojo: '+(p1===p2?'subir y bajar el mismo porcentaje no te deja igual':'no es lo mismo que '+(p1>p2?'subir un '+(p1-p2)+' %':'bajar un '+(p2-p1)+' %'))+', porque la bajada se calcula sobre el precio ya subido.<br>Atajo: '+N+' · '+decStr((100+p1)/100)+' · '+decStr((100-p2)/100)+' = '+fin+'.'};
+}
+function exFracCantidad(){
+  const DS=[2,3,4,5,6,8,10];
+  let a,b,c,d,G,Rr,t=0;
+  do{ b=pick(DS); d=pick(DS); a=R(1,b-1); c=R(1,d-1); G=qAdd(F(a,b),F(c,d)); Rr=F(G.d-G.n,G.d); t++; }
+  while(t<500&&(b===d||gcd(a,b)!==1||gcd(c,d)!==1||G.n>=G.d||Rr.n*10<Rr.d));
+  if(t>=500){ a=1; b=4; c=1; d=3; G=qAdd(F(1,4),F(1,3)); Rr=F(G.d-G.n,G.d); }
+  const L=lcm(b,d); let S; do{ S=L*R(Math.ceil(600/L),Math.floor(3000/L)); }while(S%10!==0&&Math.random()<.95);
+  const X=S*Rr.n/Rr.d, f1=F(a,b), f2=F(c,d), st=fracOpSteps(f1,f2,'+');
+  return {meta:{k:'fq',S:S,f1:f1,f2:f2}, text:true, simplest:true,
+    q:'Cobras '+S+' € al mes. Gastas '+frF(f1)+' del sueldo en el alquiler y '+frF(f2)+' en comida. ¿Qué fracción del sueldo te queda? ¿Cuántos euros son?',
+    fields:[{label:'Fracción que queda',ans:Rr},{label:'Euros',ans:F(X)}],
+    sol:'1.º Lo que gastas: '+frF(f1)+' + '+frF(f2)+'<br>'+st.html+'<br>2.º Lo que queda: el sueldo entero es 1 = '+fr(G.d,G.d)+' → '+fr(G.d,G.d)+' − '+frF(G)+' = <b>'+frF(Rr)+'</b><br>3.º En euros: '+frF(Rr)+' de '+S+' → '+S+' : '+Rr.d+' · '+Rr.n+' = '+(S/Rr.d)+' · '+Rr.n+' = <b>'+X+' €</b>'+chk('alquiler '+(S*a/b)+' € + comida '+(S*c/d)+' € + te quedan '+X+' € = '+S+' €')};
+}
+
+/* ---------- En qué has fallado: se reconocen los errores típicos de cada tema ---------- */
+function isV(v,x){
+  if(!v) return false;
+  const f=typeof x==='number'?(Number.isInteger(x)?F(x):F(Math.round(x*1e6),1e6)):x;
+  return !!f&&isFinite(f.n)&&isFinite(f.d)&&f.d!==0&&eqQ(v,f);
+}
+const SGN=(a,b)=>(a<0)===(b<0)?'mismo signo → positivo':'signos distintos → negativo';
+const DG={
+ neg:(m,v)=>{
+  const a=m.a, y=m.op==='+'?m.b:-m.b, r=a+y, A=Math.abs(a), Y=Math.abs(y);
+  if(m.op==='−'&&m.b<0&&isV(v,a+m.b)) return 'Restar un negativo es <b>sumar</b>: '+mm(num(a)+' − ('+M+(-m.b)+')')+' es '+mm(num(a)+' + '+(-m.b))+'. Tú has restado el '+(-m.b)+'.';
+  if(m.op==='+'&&m.b<0&&isV(v,a-m.b)) return 'Sumar un negativo es <b>restar</b>: '+mm(num(a)+' + ('+M+(-m.b)+')')+' es '+mm(num(a)+' − '+(-m.b))+'. Tú has sumado el '+(-m.b)+'.';
+  if(a<0&&y<0){
+    if(isV(v,-r)) return 'Dos negativos juntos dan <b>más negativo</b>, como dos deudas que se suman: '+mm(num(a)+' '+(m.op==='+'?'+ ('+M+Y+')':'− '+Y)+' = '+num(r))+'.';
+    if(isV(v,A-Y)||isV(v,Y-A)) return 'Con el mismo signo los números se <b>suman</b> (no se restan) y se deja el signo: '+A+' + '+Y+' = '+(A+Y)+' → '+num(r)+'.';
+  }
+  if(m.op==='−'&&m.b>0&&isV(v,a+m.b)) return 'Has sumado el '+m.b+' en lugar de restarlo.';
+  if((a<0)!==(y<0)&&A!==Y){
+    const big=A>Y?a:y;
+    if(isV(v,A+Y)||isV(v,-(A+Y))) return 'Al juntar un positivo y un negativo se <b>restan</b>: '+Math.max(A,Y)+' − '+Math.min(A,Y)+' = '+Math.abs(r)+'. Después se pone el signo del que es más grande sin contar el signo (el '+num(big)+'): '+num(r)+'.';
+    if(isV(v,-r)) return 'El número está bien, pero el signo no. Con signos distintos manda el más grande sin contar el signo: aquí es el '+num(big)+', así que el resultado es '+(r<0?'negativo':'positivo')+'.';
+  }
+  return '';
+ },
+ mul:(m,v)=>{
+  const r=m.op==='·'?m.a*m.b:m.a/m.b, R0=Math.abs(r);
+  if(r!==0&&isV(v,-r)) return ((m.a<0)===(m.b<0)?'Los dos tienen el mismo signo, así que el resultado es <b>positivo</b> (menos por menos da más).':'Tienen signos distintos, así que el resultado es <b>negativo</b> (más por menos da menos).')+' El '+R0+' sí está bien.';
+  if(m.op==='·'&&isV(v,m.a+m.b)) return 'Has sumado en vez de multiplicar.';
+  if(m.op===':'&&isV(v,m.a*m.b)) return 'Has multiplicado en vez de dividir.';
+  if(m.op==='·') return 'Falla la tabla: '+Math.abs(m.a)+' · '+Math.abs(m.b)+' = '+R0+'. El signo se decide aparte ('+SGN(m.a,m.b)+').';
+  return 'Piensa qué número multiplicado por '+Math.abs(m.b)+' da '+Math.abs(m.a)+': '+Math.abs(m.b)+' · '+R0+' = '+Math.abs(m.a)+'. El signo se decide aparte ('+SGN(m.a,m.b)+').';
+ },
+ jer:(m,v)=>{
+  const a=m.a,b=m.b,c=m.c,d=m.d;
+  if(m.v===1){ const e=m.e, k=d/e;
+    if(isV(v,((a+b)*c-d)/e)) return 'Has ido de izquierda a derecha. Primero se hacen las multiplicaciones y divisiones ('+b+' · '+c+' = '+(b*c)+' y '+d+' : '+e+' = '+k+') y después las sumas y restas.';
+    if(isV(v,(a+b)*c-k)) return 'Has sumado '+a+' + '+b+' antes de multiplicar. La multiplicación va primero: '+b+' · '+c+' = '+(b*c)+', y la suma al final.';
+    if(isV(v,a+b*c-d)) return 'Te has olvidado de la división: '+d+' : '+e+' = '+k+'. Lo que se resta es '+k+', no '+d+'.';
+    if(isV(v,(a+b*c-d)/e)) return 'La división solo afecta al '+d+' ('+d+' : '+e+'), no a todo lo anterior.';
+    return ''; }
+  if(m.v===2){ const s=a-b, t=s*c;
+    if(isV(v,a-b*c+d)) return 'Lo de dentro del paréntesis va primero: '+a+' − '+b+' = '+num(s)+', y después se multiplica por '+pn(c)+'.';
+    if(isV(v,s*(c+d))) return 'Has sumado el '+d+' antes de multiplicar. Primero '+pn(s)+' · '+pn(c)+' = '+num(t)+' y al final + '+d+'.';
+    if(t!==0&&isV(v,-t+d)) return (s<0?'El paréntesis da negativo: '+a+' − '+b+' = '+num(s)+'. ':'')+'Revisa el signo de la multiplicación: '+pn(s)+' · '+pn(c)+' = '+num(t)+'.';
+    return ''; }
+  const s=c+d, t=b*s, r=a-t;
+  if(isV(v,(a-b)*s)) return 'Has restado '+a+' − '+b+' antes de multiplicar. La multiplicación va primero: '+b+' · '+s+' = '+t+', y después '+a+' − '+t+'.';
+  if(isV(v,a-b*c+d)||isV(v,a-b*c-d)) return 'El '+b+' multiplica a todo el paréntesis. Primero haz el paréntesis ('+c+' + '+d+' = '+s+') y luego multiplica: '+b+' · '+s+' = '+t+'.';
+  if(isV(v,t-a)) return 'Has restado al revés: es '+a+' − '+t+' = '+num(r)+'.';
+  return '';
+ },
+ mcm:(m,v)=>{
+  const a=m.a,b=m.b,L=lcm(a,b),G=gcd(a,b),V=v.n/v.d;
+  if(!Number.isInteger(V)||V<=0) return 'El m.c.m. siempre es un número entero positivo: el más pequeño que está en la tabla del '+a+' y en la del '+b+'.';
+  if(V===G&&G!==L) return 'Ese es el máximo común divisor (el divisor más grande de los dos), no el mínimo común múltiplo. El m.c.m. es el número más pequeño que está en la tabla del '+a+' y en la del '+b+'.';
+  if(V%a===0&&V%b===0) return (V===a*b?'Multiplicar los dos números siempre da un múltiplo común, pero no siempre el más pequeño.':'El '+V+' está en las dos tablas, pero no es el más pequeño.')+' Aquí hay uno menor: el '+L+'. Escribe la tabla del grande y para en el primero que también esté en la del pequeño.';
+  const no=V%a!==0?a:b;
+  return 'El '+V+' no está en la tabla del '+no+' ('+V+' : '+no+' no da exacto). El m.c.m. tiene que estar en las dos tablas.';
+ },
+ simp:(m,v)=>{
+  const N=m.N,D=m.D;
+  if(v.raw&&v.n>0&&v.d>0&&N%v.n===0&&D%v.d===0&&N/v.n!==D/v.d) return 'Has dividido arriba entre '+(N/v.n)+' y abajo entre '+(D/v.d)+'. Hay que dividir los dos entre el <b>mismo</b> número; si no, la fracción cambia de valor.';
+  return '';
+ },
+ fsum:(m,v)=>{
+  const a=m.a,b=m.b,c=m.c,d=m.d,op=m.op,sg=op==='+'?1:-1,L=lcm(b,d),A=a*L/b,C=c*L/d;
+  if(isV(v,F(a+sg*c,b+d))||(op==='−'&&b!==d&&isV(v,F(a-c,b-d)))) return 'Has '+(op==='+'?'sumado':'restado')+' también los denominadores. Los de abajo no se suman ni se restan: primero se ponen las dos fracciones con el mismo denominador ('+L+') y después se opera solo arriba.';
+  if(b!==d&&(isV(v,F(a+sg*c,L))||isV(v,F(a+sg*c,b*d)))) return 'Has puesto el denominador común, pero sin cambiar los numeradores. Lo que multiplicas abajo también se multiplica arriba: '+mm(fr(a,b)+' = '+fr(A,L))+' y '+mm(fr(c,d)+' = '+fr(C,L))+'.';
+  if(op==='−'&&isV(v,F(A+C,L))) return 'Has sumado en vez de restar.';
+  if(op==='+'&&isV(v,F(A-C,L))) return 'Has restado en vez de sumar.';
+  if(isV(v,F(a*c,b*d))) return 'Has multiplicado las fracciones; aquí había que '+(op==='+'?'sumarlas':'restarlas')+'.';
+  return '';
+ },
+ fmul:(m,v)=>{
+  const a=m.a,b=m.b,c=m.c,d=m.d;
+  if(isV(v,F(a*d,b*c))) return 'Has multiplicado en cruz, y eso es para <b>dividir</b>. Para multiplicar fracciones: arriba por arriba ('+num(a)+' · '+c+') y abajo por abajo ('+b+' · '+d+').';
+  if(b!==d&&isV(v,F(a*c,lcm(b,d)))) return 'Para multiplicar no hace falta denominador común: abajo se multiplican los dos denominadores, '+b+' · '+d+' = '+(b*d)+'.';
+  if(isV(v,F(-a*c,b*d))) return 'El número está bien, pero el signo no: '+SGN(a,c)+'.';
+  return '';
+ },
+ fdiv:(m,v)=>{
+  const a=m.a,b=m.b,c=m.c,d=m.d;
+  if(isV(v,F(a*c,b*d))) return 'Has multiplicado sin dar la vuelta a la segunda fracción. Dividir entre '+mm(fr(c,d))+' es multiplicar por '+mm(fr(d,c))+'.';
+  if(isV(v,F(b*c,a*d))) return 'Has dado la vuelta a la fracción equivocada. Se da la vuelta solo a la <b>segunda</b> (la que divide): '+mm(fr(a,b)+' · '+fr(d,c))+'.';
+  return '';
+ },
+ comp:(m,v)=>{
+  const A=m.A,B=m.B,x=A.n/A.d,y=B.n/B.d,bigH=x>y?m.Ah:m.Bh,smH=x>y?m.Bh:m.Ah,sm=x>y?B:A,lo=Math.min(x,y),hi=Math.max(x,y);
+  if(isV(v,sm)){
+    if(hi<0) return 'Con negativos es al revés: es mayor el que está <b>más cerca del 0</b>. '+bigH+' está más cerca del 0 que '+smH+' (deber '+decStr(-hi)+' es mejor que deber '+decStr(-lo)+').';
+    if(lo<0) return 'Un número negativo siempre es menor que uno positivo o que el 0.';
+    return 'Has elegido el menor.'+(A.d!==1||B.d!==1?' Pasa los dos a decimal para compararlos: '+m.Ah+' = '+decStr(x)+' y '+m.Bh+' = '+decStr(y)+'.':'');
+  }
+  return 'Escribe uno de los dos números del enunciado: el que sea mayor.';
+ },
+ pot:(m,v)=>{
+  if(m.v===1){
+    if(isV(v,m.m*m.n)) return 'Has multiplicado los exponentes. Al <b>multiplicar</b> potencias de la misma base, los exponentes se <b>suman</b>: '+m.m+' + '+m.n+' = '+(m.m+m.n)+'.';
+    if(isV(v,Math.pow(m.a,m.m+m.n))) return 'Solo hay que escribir el exponente (el número pequeño de arriba), no calcular la potencia.';
+    return ''; }
+  if(m.v===2){ const E=m.m+m.n;
+    if(isV(v,E+m.n)) return 'Al <b>dividir</b> potencias de la misma base, los exponentes se <b>restan</b>: '+E+' − '+m.n+' = '+m.m+'.';
+    if(isV(v,F(E,m.n))) return 'Los exponentes no se dividen: se restan. '+E+' − '+m.n+' = '+m.m+'.';
+    return ''; }
+  if(m.v===3){
+    if(isV(v,m.m+m.n)) return 'Has sumado los exponentes. En una potencia de otra potencia se <b>multiplican</b>: '+m.m+' · '+m.n+' = '+(m.m*m.n)+'. (Se suman cuando multiplicas dos potencias de la misma base.)';
+    if(isV(v,Math.pow(m.m,m.n))) return 'Un exponente no se eleva al otro: se multiplican, '+m.m+' · '+m.n+' = '+(m.m*m.n)+'.';
+    return ''; }
+  if(m.v===4){ const b=m.b;
+    if(m.e===0) return isV(v,0)?'Cualquier número (menos el 0) elevado a 0 da <b>1</b>, no 0.':(isV(v,b)?'Elevar a 0 no deja el número igual: siempre da 1.':'Cualquier número (menos el 0) elevado a 0 da 1.');
+    const k=-m.e, D=Math.pow(b,k);
+    if(isV(v,-D)) return 'El exponente negativo <b>no</b> hace negativo el resultado: le da la vuelta. '+mm(b+'<sup>'+M+k+'</sup> = '+frH(1,b+(k>1?'<sup>'+k+'</sup>':''))+' = '+fr(1,D))+'.';
+    if(isV(v,D)) return 'Te ha faltado darle la vuelta. Con exponente negativo queda 1 partido por la potencia: '+mm(fr(1,D))+'.';
+    if(isV(v,F(-1,D))) return 'La vuelta está bien, pero el resultado es positivo: el signo menos del exponente no pasa al número.';
+    if(isV(v,-b*k)||isV(v,b*k)||isV(v,F(1,b*k))) return 'Una potencia no es base por exponente. '+mm(b+'<sup>'+k+'</sup>')+' = '+Array(k).fill(b).join(' · ')+' = '+D+', y con el exponente negativo se le da la vuelta: '+mm(fr(1,D))+'.';
+    return ''; }
+  const b=m.b,e=m.e,P=Math.pow(b,e);
+  if(b*e!==P&&(isV(v,b*e)||isV(v,-b*e))) return 'Una potencia no es base por exponente: '+mm(b+'<sup>'+e+'</sup>')+' = '+Array(e).fill(b).join(' · ')+' = '+P+'.';
+  if(m.neg){ if(e%2===0&&isV(v,P)) return 'Sin paréntesis, la potencia solo afecta al '+b+'; el menos se queda delante: '+mm(M+b+'<sup>'+e+'</sup> = '+M+'('+b+' · '+b+') = '+M+P)+'. Solo con paréntesis, '+mm('('+M+b+')<sup>2</sup>')+', daría positivo.'; return ''; }
+  if(e%2===0&&isV(v,-P)) return 'Con paréntesis, el signo también se eleva: '+mm('('+M+b+') · ('+M+b+') = '+P)+'. Menos por menos da más.';
+  if(e%2===1&&isV(v,P)) return 'Tres números negativos multiplicados dan negativo: '+mm('('+M+b+') · ('+M+b+') · ('+M+b+') = '+M+P)+'.';
+  return '';
+ },
+ raiz:(m,v)=>{
+  if(m.v===1){ const k=m.k,N=k*k,V=v.n/v.d;
+    if(isV(v,F(N,2))) return 'La raíz no es la mitad. Busca el número que multiplicado por sí mismo da '+N+': '+k+' · '+k+' = '+N+'.';
+    if(isV(v,N)) return 'Falta hacer la raíz: busca el número que multiplicado por sí mismo da '+N+'.';
+    if(Number.isInteger(V)&&V>0) return 'Compruébalo multiplicando: '+V+' · '+V+' = '+(V*V)+', no '+N+'.';
+    return ''; }
+  const a=m.a,b=m.b;
+  if(m.v===2){
+    if(isV(v,a+b)) return 'Has sumado las raíces, pero es un producto: '+mm(rad(a*a)+' · '+rad(b*b))+' = '+a+' · '+b+' = '+(a*b)+'.';
+    if(isV(v,a*a*b*b)) return 'Has multiplicado lo de dentro, pero falta la raíz: '+mm(rad(a*a))+' = '+a+' y '+mm(rad(b*b))+' = '+b+'.';
+    if(isV(v,F(a*a*b*b,2))||isV(v,F(a*a+b*b,2))) return 'La raíz no es la mitad. Haz cada raíz por separado: '+mm(rad(a*a))+' = '+a+' y '+mm(rad(b*b))+' = '+b+'.';
+    return ''; }
+  if(isV(v,F(a*a,b*b))) return 'Falta hacer la raíz, arriba y abajo: '+mm(rad(a*a))+' = '+a+' y '+mm(rad(b*b))+' = '+b+'.';
+  if(isV(v,F(a*a,b))||isV(v,F(a,b*b))) return 'Hay que hacer la raíz de los dos, arriba y abajo: '+mm(rad(a*a))+' = '+a+' y '+mm(rad(b*b))+' = '+b+'.';
+  return '';
+ },
+ porc:(m,v)=>{
+  const p=m.p,N=m.N,part=m.part;
+  if(m.v===1){
+    if(isV(v,N*p)) return 'Has multiplicado por '+p+' pero no has dividido entre 100. El '+p+' % es '+p+' de cada 100: '+N+' · '+p+' : 100 = '+part+'.';
+    if(isV(v,N/p)) return 'No se divide entre el porcentaje. El '+p+' % de '+N+' es '+N+' · '+p+' : 100 = '+part+'.';
+    if(isV(v,N-part)) return 'Eso es lo que queda al quitar el '+p+' %. Te piden el '+p+' %: '+part+'.';
+    if(isV(v,N*p/10)||isV(v,N*p/1000)) return 'Se te ha movido la coma: hay que dividir entre 100. '+N+' · '+p+' = '+(N*p)+' y '+(N*p)+' : 100 = '+part+'.';
+    return ''; }
+  if(m.v===2){
+    if(isV(v,part)) return 'Eso es lo que te descuentan ('+part+' €). Lo que pagas es el precio menos el descuento: '+N+' − '+part+' = '+(N-part)+' €.';
+    if(isV(v,N+part)) return 'Has sumado el descuento. Un descuento se <b>resta</b>: '+N+' − '+part+' = '+(N-part)+' €.';
+    if(isV(v,N-p)) return 'Has restado '+p+' euros, pero el descuento es el '+p+' %, no '+p+' €. Primero calcula el '+p+' % de '+N+': '+part+' €.';
+    return ''; }
+  if(isV(v,part)) return 'Eso es solo lo que sube ('+part+' €). El sueldo nuevo es el de antes más la subida: '+N+' + '+part+' = '+(N+part)+' €.';
+  if(isV(v,N-part)) return 'Subir es <b>sumar</b>: has restado la subida. '+N+' + '+part+' = '+(N+part)+' €.';
+  if(isV(v,N+p)) return 'Has sumado '+p+' euros, pero sube un '+p+' %: el '+p+' % de '+N+' son '+part+' €.';
+  return '';
+ },
+ ec1:(m,v,vals,ex)=>{ const a=ex.fields[0].ans; if(a.n!==0&&isV(v,F(-a.n,a.d))) return 'Te sale el número bien pero con el signo cambiado. Casi siempre es por pasar un término al otro lado sin cambiarle el signo (o cambiándoselo dos veces).'; return ''; }
+};
+const DG_NOMETA={ec1:1};
+const DGX={
+ sp:(m,v)=>{
+  if(m.v===1){ const a=m.a,e=m.e,b=m.b,c=m.c,P=Math.pow(-a,e),t=-b*c;
+    if(e%2===0&&isV(v,-P+t)) return 'Con paréntesis y exponente par, la potencia da <b>positivo</b>: '+mm('('+M+a+')<sup>'+e+'</sup> = '+P)+'.';
+    if(e%2===1&&isV(v,-P+t)) return 'Base negativa con exponente impar da <b>negativo</b>: '+mm('('+M+a+')<sup>'+e+'</sup> = '+num(P))+'.';
+    if(isV(v,P-t)) return 'Falla el signo de la multiplicación: '+mm(b+' · ('+M+c+') = '+num(t))+' (más por menos da menos).';
+    if(isV(v,(P+b)*(-c))) return 'Has sumado antes de multiplicar. El orden es: potencias, después multiplicaciones y al final sumas y restas.';
+    if(isV(v,-a*e+t)||isV(v,a*e+t)) return 'Una potencia no es base por exponente: '+mm('('+M+a+')<sup>'+e+'</sup>')+' es '+mm('('+M+a+')')+' multiplicado por sí mismo '+e+' veces = '+num(P)+'.';
+    return ''; }
+  const a=m.a,b=m.b,c=m.c,d=m.d,A=a*a,s=b-c,t=s*d;
+  if(isV(v,A+t)) return 'Sin paréntesis, '+mm(M+a+'<sup>2</sup>')+' es '+mm(M+A)+': la potencia solo afecta al '+a+' y el menos se queda delante.';
+  if(isV(v,-A-t)) return 'El paréntesis da negativo ('+b+' − '+c+' = '+num(s)+'), así que la multiplicación también: '+mm('('+num(s)+') · '+d+' = '+num(t))+'.';
+  if(isV(v,(-A+s)*d)) return 'Has sumado antes de multiplicar. Primero se hace '+mm('('+num(s)+') · '+d)+' y al final la suma.';
+  if(isV(v,-A+b-c*d)) return 'El '+d+' multiplica a todo el paréntesis: primero '+b+' − '+c+' = '+num(s)+' y después · '+d+'.';
+  if(isV(v,-2*a+t)||isV(v,2*a+t)) return 'Una potencia no es base por exponente: '+mm(a+'<sup>2</sup> = '+a+' · '+a+' = '+A)+'.';
+  return '';
+ },
+ fc:(m,v)=>{
+  const x=m.x,y=m.y,z=m.z;
+  if(m.v===1){ const P=qMul(y,z);
+    if(isV(v,qMul(qAdd(x,y),z))) return 'Has hecho la suma antes que la multiplicación. Aunque esté a la izquierda, la multiplicación va primero: '+mm(frF(y)+' · '+frF(z)+' = '+frF(P))+', y después se suma '+mm(frF(x))+'.';
+    if(x.d!==P.d&&isV(v,F(x.n+P.n,x.d+P.d))) return 'En la suma final has sumado también los denominadores. Primero pon las dos fracciones con el mismo denominador.';
+    if(isV(v,qAdd(x,F(y.n*z.d,y.d*z.n)))) return 'La multiplicación de fracciones es recta, no en cruz: arriba por arriba y abajo por abajo.';
+    return ''; }
+  const D=qSub(x,y);
+  if(isV(v,qSub(x,qMul(y,z)))) return 'No has respetado el paréntesis: primero se hace '+mm(frF(x)+' − '+frF(y)+' = '+frF(D))+' y después se multiplica todo por '+mm(frF(z))+'.';
+  if(x.d!==y.d&&isV(v,qMul(F(x.n-y.n,lcm(x.d,y.d)),z))) return 'Al restar has puesto el denominador común, pero sin cambiar los numeradores.';
+  if(x.d!==y.d&&(isV(v,qMul(F(x.n-y.n,x.d+y.d),z))||isV(v,qMul(F(x.n-y.n,x.d-y.d),z)))) return 'En la resta has operado también los denominadores. Primero pon las dos fracciones con el mismo denominador.';
+  return '';
+ },
+ pd:(m,v)=>{
+  const N=m.N,p1=m.p1,p2=m.p2,mid=m.v===1?N*(100-p1)/100:N*(100+p1)/100,fin=mid*(100-p2)/100;
+  if(m.v===1){
+    if(isV(v,N*(100-p1-p2)/100)) return 'Has quitado el '+(p1+p2)+' % de golpe. El segundo descuento se calcula sobre el precio <b>ya rebajado</b> ('+mid+' €), no sobre los '+N+' €.';
+    if(isV(v,mid)) return 'Te has quedado en la primera rebaja. Falta quitar el '+p2+' % de '+mid+' €.';
+    if(isV(v,N-fin)) return 'Eso es lo que te descuentan en total. Te piden lo que pagas.';
+    return ''; }
+  if(isV(v,N*(100+p1-p2)/100)) return (p1===p2?'Subir un '+p1+' % y luego bajar un '+p2+' % no te deja igual. ':'Has juntado los dos porcentajes de golpe. ')+'La bajada se calcula sobre el precio <b>ya subido</b> ('+mid+' €), que es más alto que el original.';
+  if(isV(v,mid)) return 'Te has quedado en la subida. Falta bajar el '+p2+' % de '+mid+' €.';
+  if(isV(v,N*(100-p2)/100)) return 'Has aplicado la bajada sobre el precio original. Primero se sube el '+p1+' % ('+mid+' €) y la bajada se calcula sobre ese precio.';
+  return '';
+ },
+ fq:(m,v,vals)=>{
+  const S=m.S,f1=m.f1,f2=m.f2,G=qAdd(f1,f2),Rr=F(G.d-G.n,G.d),X=S*Rr.n/Rr.d,v0=vals[0],v1=vals[1],w=[];
+  if(!eqQ(v0,Rr)){
+    if(isV(v0,G)) w.push('En la fracción has puesto lo que <b>gastas</b> ('+mm(frF(G))+'). Lo que queda es el total menos eso: '+mm('1 − '+frF(G)+' = '+frF(Rr))+'.');
+    else if(isV(v0,F(f1.n+f2.n,f1.d+f2.d))) w.push('Al sumar '+mm(frF(f1)+' + '+frF(f2))+' has sumado los denominadores. Primero hay que ponerlas con el mismo denominador.');
+  }
+  if(!eqQ(v1,F(X))){
+    if(isV(v1,S*G.n/G.d)) w.push('En los euros has calculado lo que gastas ('+(S*G.n/G.d)+' €), no lo que te queda.');
+    else if(!eqQ(v0,Rr)&&isV(v1,S*v0.n/v0.d)) w.push('Los euros están bien calculados a partir de tu fracción: el fallo viene de la fracción.');
+    else if(isV(v1,S*Rr.d/Rr.n)) w.push('Para sacar una fracción de una cantidad, divide entre el de abajo y multiplica por el de arriba: '+S+' : '+Rr.d+' · '+Rr.n+'.');
+  }
+  return w.join(' ');
+ }
+};
+function diagOne(v,a){
+  if(!v||!a) return '';
+  if(a.n!==0&&eqQ(v,F(-a.n,a.d))) return 'El número está bien, pero el <b>signo</b> no. Repasa los signos paso a paso.';
+  if(a.n!==0&&v.n!==0&&Math.abs(a.n)!==a.d&&v.n*a.n===v.d*a.d) return 'Lo has puesto <b>al revés</b>: lo de arriba va abajo y lo de abajo, arriba. Es '+mm(frF(a))+'.';
+  const x=v.n/v.d, y=a.n/a.d;
+  if(!v.raw&&a.d!==1&&Math.abs(x-y)<0.011) return 'Te has acercado con decimales, pero el resultado exacto es la fracción '+mm(frF(a))+'. Escríbela con la barra: '+frTxt(a)+'.';
+  if(y!==0&&(Math.abs(x-y*10)<1e-9||Math.abs(x-y/10)<1e-9)) return 'Se te ha movido la coma: revisa los decimales.';
+  if(Number.isInteger(x)&&Number.isInteger(y)&&Math.abs(x-y)===1) return 'Te has quedado a 1 del resultado. Suele ser un despiste en la última cuenta: repásala.';
+  return '';
+}
+const DIAG_DEF='Compara tu papel con la resolución de abajo línea a línea: el fallo está en la primera línea que no coincide.';
+function diagGen(ex,vals){
+  const fs=ex.fields;
+  if(fs.length>1){
+    if(ex.unordered){
+      const rest=fs.map(f=>f.ans); let hit=0;
+      vals.forEach(v=>{ const i=rest.findIndex(a=>eqQ(v,a)); if(i>=0){ hit++; rest.splice(i,1); } });
+      if(vals.length===2&&eqQ(vals[0],vals[1])&&hit===1) return 'Has puesto dos veces la misma solución. Esta ecuación tiene dos soluciones distintas: te falta '+mm(frF(rest[0]))+'.';
+      if(hit>0) return 'Tienes bien '+(hit===1?'una de las soluciones':'algunas soluciones')+', pero te falta '+rest.map(a=>mm(frF(a))).join(' y ')+'.';
+      return DIAG_DEF;
+    }
+    const bad=fs.map((f,i)=>!eqQ(vals[i],f.ans)), lab=i=>'«'+(fs[i].label||'casilla '+(i+1))+'»';
+    const one=fs.map((f,i)=>bad[i]?diagOne(vals[i],f.ans):'').filter(Boolean);
+    if(fs.length===2&&bad[0]&&bad[1]&&eqQ(vals[0],fs[1].ans)&&eqQ(vals[1],fs[0].ans)) return 'Los dos números están bien, pero los has puesto en las casillas cambiadas.';
+    if(bad.some(b=>!b)) return 'Tienes bien '+fs.map((f,i)=>bad[i]?null:lab(i)).filter(Boolean).join(' y ')+', pero '+fs.map((f,i)=>bad[i]?lab(i):null).filter(Boolean).join(' y ')+' no. '+(one.length?one.join(' '):'Revisa esa parte en la resolución.');
+    return one.length?one.join(' '):DIAG_DEF;
+  }
+  return diagOne(vals[0],fs[0].ans)||DIAG_DEF;
+}
+function diagnose(topic,ex,vals){
+  let w='';
+  try{
+    const m=ex.meta, v=vals[0];
+    if(m&&m.k&&DGX[m.k]) w=DGX[m.k](m,v,vals,ex);
+    else if(DG[topic]&&(m||DG_NOMETA[topic])) w=DG[topic](m||{},v,vals,ex);
+  }catch(e){ w=''; }
+  return w||diagGen(ex,vals);
+}
+
 
 /* ---------- Lecciones (explicaciones de cada tema) ---------- */
 // Temas con procedimiento: se hacen en papel y se escribe solo el resultado.
@@ -1207,11 +1581,26 @@ function parseQ(s){
 }
 const eqQ=(a,b)=>a.n*b.d===b.n*a.d;
 function multisetEq(vals,ans){ const rest=ans.slice(); for(const v of vals){ const i=rest.findIndex(a=>eqQ(v,a)); if(i<0) return false; rest.splice(i,1); } return rest.length===0; }
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Corrige un ejercicio con lo que se ha escrito en cada casilla */
+function judge(ex,raws){
+  const vals=ex.fields.map((f,i)=>parseQ(normAns(raws[i]==null?'':raws[i],f)));
+  if(vals.some(v=>v===null)) return {vals:vals,ok:false,note:'',missing:true};
+  let ok = ex.unordered ? multisetEq(vals,ex.fields.map(f=>f.ans)) : vals.every((v,i)=>eqQ(v,ex.fields[i].ans));
+  let note='';
+  if(ok && ex.simplest){
+    const v=vals[0];
+    if(!v.raw && ex.fields[0].ans.d!==1){ ok=false; note='<p>El valor es correcto, pero aquí hay que escribirlo como fracción, por ejemplo 3/4.</p>'; }
+    else if(v.raw && (gcd(v.n,v.d)!==1||v.d<0)){ ok=false; note='<p>Es equivalente, pero todavía se puede simplificar más.</p>'; }
+  }
+  else if(ok && vals.some(v=>v.raw&&(gcd(v.n,v.d)!==1||v.d<0))) note='<p>Bien, pero simplifica la fracción hasta el final: '+ex.fields.map(f=>frTxt(f.ans)).join(', ')+'.</p>';
+  return {vals:vals,ok:ok,note:note,missing:false};
+}
 
 /* ---------- Estado ---------- */
 const KEY='mates0a100-v1';
-let S={done:{},stats:{},best:{},last:null,recent:{}};
-try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&typeof o==='object'){ S.done=o.done||{}; S.stats=o.stats||{}; S.best=o.best||{}; S.last=o.last||null; S.recent=o.recent||{}; } } }catch(e){}
+let S={done:{},stats:{},best:{},last:null,recent:{},exams:[]};
+try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&typeof o==='object'){ S.done=o.done||{}; S.stats=o.stats||{}; S.best=o.best||{}; S.last=o.last||null; S.recent=o.recent||{}; S.exams=Array.isArray(o.exams)?o.exams.filter(x=>x&&x.t):[]; } } }catch(e){}
 if(!Object.keys(S.stats).length&&!Object.keys(S.done).length){ S.stats={mul:{n:41,ok:32},neg:{n:5,ok:5}}; S.last=S.last||'mul'; }
 let remoteRef=null, writing=false, again=false, wTimer=null;
 const $=id=>document.getElementById(id);
@@ -1239,6 +1628,10 @@ function mergeIn(o){
   if(!S.last&&o&&o.last) S.last=o.last;
   const rc=(o&&o.recent)||{}; if(!S.recent) S.recent={};
   for(const k in rc){ if(Array.isArray(rc[k])&&(!S.recent[k]||rc[k].length>S.recent[k].length)) S.recent[k]=rc[k].slice(-10); }
+  const xs=(o&&Array.isArray(o.exams))?o.exams.filter(x=>x&&x.t):[]; if(!Array.isArray(S.exams)) S.exams=[];
+  for(const x of S.exams) if(!xs.some(y=>y.t===x.t)) localExtra=true;
+  for(const x of xs) if(!S.exams.some(y=>y.t===x.t)) S.exams.push(x);
+  S.exams.sort((p,q)=>p.t-q.t); while(S.exams.length>20) S.exams.shift();
   return localExtra;
 }
 async function initRemote(){ try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){} setSave('local'); }
@@ -1310,7 +1703,7 @@ function renderPhases(){
     }
     let ctrl='<div class="ctrl"><p class="ctrl-txt">'+ic('award')+'<span><b>Control de fase.</b> '+p.control+'</span></p>';
     if(p.id<=1){ const b=S.best['f'+p.id]; ctrl+='<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+(b?'<span class="badge '+(b>=17?'badge-green':'badge-red')+'">Mejor: '+b+'/20</span>':'')+'<button class="btn btn-primary btn-sm" type="button" data-control="'+p.id+'">Hacer el control</button></span>'; }
-    ctrl+='</div>';
+    ctrl+='</div>'+(p.id===0?examRowHtml(0):'');
     h+='<details class="card phase'+(p.id===cp?' cur':'')+'" id="ph-'+p.id+'"'+(p.id===cp?' open':'')+'><summary><span class="ph-num">'+p.id+'</span>'+
       '<span class="ph-txt"><h3>'+p.name+' <span class="badge">'+p.level+'</span></h3><p>Semanas '+p.from+'–'+p.to+' · '+fmtD(s)+' – '+fmtD(ee)+'</p></span>'+
       '<span class="ph-right"><span class="ph-prog"><span class="mono" id="pc-'+p.id+'">0/'+tot+'</span><span class="bar"><span id="pb-'+p.id+'"></span></span></span>'+ic('chev','chev')+'</span></summary>'+
@@ -1350,19 +1743,29 @@ function scrollToEl(el){ if(!el) return; const y=el.getBoundingClientRect().top+
 
 /* ---------- Práctica ---------- */
 let curTopic=null, cur=null, ctrl=null, streak=0;
+/* Examen final: el que está a medias se guarda aparte para no inflar la copia de seguridad */
+let exam=null, examUI=null, examLast=null, exSaveT=null;
+const EXKEY=KEY+'-examen', MISSKEY=KEY+'-fallos';
+try{ const o=JSON.parse(localStorage.getItem(EXKEY)||'null'); if(o&&Array.isArray(o.qs)&&o.qs.length&&Array.isArray(o.ans)) exam=o; }catch(e){}
+function saveExam(){ clearTimeout(exSaveT); exSaveT=null; try{ if(exam) localStorage.setItem(EXKEY,JSON.stringify(exam)); else localStorage.removeItem(EXKEY); }catch(e){} }
+function saveExamSoon(){ clearTimeout(exSaveT); exSaveT=setTimeout(saveExam,400); }
+/* Últimos fallos, para poder volver a verlos con la explicación */
+let misses=[], missIdx=0;
+try{ const m=JSON.parse(localStorage.getItem(MISSKEY)||'[]'); if(Array.isArray(m)) misses=m.filter(x=>x&&typeof x.q==='string').slice(0,15); }catch(e){}
 function mixPool(){ const lim=Math.min(curPhaseId(),2); const pool=Object.keys(TOPICS).filter(k=>TOPICS[k].fase<=lim); return pool.length?pool:topicsForFase(0); }
 function lvl(p){ return p===null?'':(p>=85?'good':(p>=60?'mid':'low')); }
 function renderTopicList(){
-  let h='<button class="tchip mixb'+(curTopic==='mix'&&!ctrl?' on':'')+'" type="button" data-topic="mix"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('shuffle')+'Mezcla de lo que llevas</span></button>';
+  let h='<button class="tchip mixb'+(curTopic==='mix'&&!ctrl&&!examUI?' on':'')+'" type="button" data-topic="mix"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('shuffle')+'Mezcla de lo que llevas</span></button>';
   [0,1,2].forEach(f=>{
     h+='<div class="tgroup"><p class="tg-h">Fase '+f+' · '+PHASES[f].name+'</p><div class="tchips">';
     topicsForFase(f).forEach(k=>{ const s=S.stats[k], p=s&&s.n?Math.round(s.ok/s.n*100):null;
       const dm=mastery(k).done;
-      h+='<button class="tchip'+(curTopic===k&&!ctrl?' on':'')+'" type="button" data-topic="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp '+(dm?'good':lvl(p))+'">'+(dm?'✓ dominado':(p===null?'—':p+'%'))+'</span><span class="tbar"><span class="lvl-'+lvl(p)+'" style="width:'+(p===null?0:p)+'%"></span></span></button>'; });
+      h+='<button class="tchip'+(curTopic===k&&!ctrl&&!examUI?' on':'')+'" type="button" data-topic="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp '+(dm?'good':lvl(p))+'">'+(dm?'✓ dominado':(p===null?'—':p+'%'))+'</span><span class="tbar"><span class="lvl-'+lvl(p)+'" style="width:'+(p===null?0:p)+'%"></span></span></button>'; });
     h+='</div></div>';
   });
   h+='<div class="tgroup"><p class="tg-h">Controles de fase</p><div class="tchips">';
   [0,1].forEach(f=>{ const b=S.best['f'+f]; h+='<button class="tchip'+(ctrl&&ctrl.fase===f?' on':'')+'" type="button" data-control="'+f+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('award')+'Control Fase '+f+'</span><span class="tp '+(b?(b>=17?'good':'low'):'')+'">'+(b?b+'/20':'—')+'</span></button>'; });
+  h+=examChipHtml(0);
   h+='</div></div>';
   $('topicList').innerHTML=h;
 }
@@ -1370,8 +1773,8 @@ function statsLine(t){
   const s=S.stats[t]||{n:0,ok:0};
   return s.n?(s.ok+'/'+s.n+' bien · '+Math.round(s.ok/s.n*100)+'%'+(streak>1?' · racha '+streak:'')):'sin intentos';
 }
-function startTopic(t){ ctrl=null; curTopic=t; S.last=t; nextEx(); renderTopicList(); }
-function startControl(f){ ctrl={fase:f,i:0,ok:0,total:20}; curTopic=null; nextEx(); renderTopicList(); }
+function startTopic(t){ examLeave(); ctrl=null; curTopic=t; S.last=t; nextEx(); renderTopicList(); }
+function startControl(f){ examLeave(); ctrl={fase:f,i:0,ok:0,total:20}; curTopic=null; nextEx(); renderTopicList(); }
 function nextEx(){
   if(ctrl&&ctrl.i>=ctrl.total){ endControl(); return; }
   let t;
@@ -1396,7 +1799,7 @@ function topicOrder(){ const o=[]; WEEKS.forEach(w=>w.gen.forEach(t=>{ if(o.inde
 function nextTopicAfter(k){ const o=topicOrder(), i=o.indexOf(k); for(let j=i+1;j<o.length;j++) if(!mastery(o[j]).done) return o[j]; for(let j=0;j<o.length;j++) if(o[j]!==k&&!mastery(o[j]).done) return o[j]; return 'mix'; }
 function renderGoal(){
   const el=$('exGoal');
-  if(!cur||ctrl){ el.hidden=true; return; }
+  if(!cur||ctrl||examUI){ el.hidden=true; return; }
   const k=cur.topic, m=mastery(k);
   let dots=''; for(let i=0;i<GOAL_N;i++){ const v=m.r[i]; dots+='<i class="'+(v===undefined?'':(v?'ok':'ko'))+'"></i>'; }
   let txt;
@@ -1422,12 +1825,14 @@ function renderEx(){
   setCtrlBar();
   const q=$('exQ'); q.innerHTML=ex.q; q.classList.toggle('text',!!ex.text);
   const ph=fracTopic()?'ej. 3/4':'?';
-  $('exFields').innerHTML=ex.fields.map((f,i)=>'<label class="fld'+(KP&&i===0?' active':'')+'" for="ans-'+i+'"><span>'+(f.label||'Tu respuesta')+'</span><input id="ans-'+i+'" type="text" inputmode="'+(KP?'none':'text')+'" autocomplete="off" spellcheck="false" placeholder="'+ph+'"></label>').join('');
+  $('exFields').innerHTML=ex.fields.map((f,i)=>'<label class="fld'+(KP&&i===0?' active':'')+'" for="ans-'+i+'"><span>'+(f.label||'Tu respuesta')+'</span><input id="ans-'+i+'" type="text" inputmode="'+(KP?'none':'text')+'" autocomplete="off" spellcheck="false" placeholder="'+(f.label==='Euros'?'?':ph)+'"></label>').join('');
   kpIdx=0; $('kpTab').disabled=ex.fields.length<2;
+  if(examUI==='run'&&exam){ const a=exam.ans[exam.i]||[]; ex.fields.forEach((f,i)=>{ const el=$('ans-'+i); if(el&&a[i]) el.value=a[i]; }); }
   updPrev();
   $('exFb').hidden=true; $('btnCheck').hidden=false; $('btnSol').hidden=false;
   $('exHelp').hidden=true; $('btnHelp').setAttribute('aria-expanded','false'); $('btnHelp').hidden=!LESSONS[cur.topic];
   $('exPaper').hidden=!PAPER[cur.topic];
+  renderMiss(); examDecor();
   if(activeTab==='practicar'){ const i0=$('ans-0'); if(i0) i0.focus({preventScroll:true}); }
 }
 /* Vista previa de lo que escribe: 6/5 se ve como fracción */
@@ -1453,6 +1858,7 @@ function pvVal(raw,f){
   return '<span class="pv-bad">'+(isExpField(f)?EXP_HINT:'Usa solo números, el signo − y la barra /')+'</span>';
 }
 function updPrev(){
+  if(examUI==='run') examStore();
   const p=$('ansPrev'); if(!p) return;
   if(!cur){ p.hidden=true; return; }
   const fs=cur.ex.fields, ft=fracTopic();
@@ -1491,28 +1897,22 @@ function showFb(kind,head,body){
 }
 function onCheck(e){
   e.preventDefault();
-  if(!cur) return;
+  if(exam&&examUI==='run'){ examSave(); return; }
+  if(!cur||examUI) return;
   if(cur.answered){ nextEx(); return; }
-  const ex=cur.ex;
-  const vals=ex.fields.map((f,i)=>parseQ(normAns($('ans-'+i).value,f)));
-  if(vals.some(v=>v===null)){
-    const expBad=ex.fields.some((f,i)=>vals[i]===null&&isExpField(f));
+  const ex=cur.ex, raws=ex.fields.map((f,i)=>$('ans-'+i).value), J=judge(ex,raws);
+  if(J.missing){
+    const expBad=ex.fields.some((f,i)=>J.vals[i]===null&&isExpField(f));
     showFb('warn','Falta un número',expBad?'<p>'+EXP_HINT+'. Si el exponente es negativo, ponle el signo delante: -2.</p>':'<p>Escribe un número en cada casilla. Ejemplos: 5, -3, 0,25. Una fracción se escribe con la barra: 3/4.</p>'); return; }
-  let ok = ex.unordered ? multisetEq(vals,ex.fields.map(f=>f.ans)) : vals.every((v,i)=>eqQ(v,ex.fields[i].ans));
-  let note='';
-  if(ok && ex.simplest){
-    const v=vals[0];
-    if(!v.raw && ex.fields[0].ans.d!==1){ ok=false; note='<p>El valor es correcto, pero aquí hay que escribirlo como fracción, por ejemplo 3/4.</p>'; }
-    else if(v.raw && (gcd(v.n,v.d)!==1||v.d<0)){ ok=false; note='<p>Es equivalente, pero todavía se puede simplificar más.</p>'; }
-  }
-  else if(ok && vals.some(v=>v.raw&&(gcd(v.n,v.d)!==1||v.d<0))) note='<p>Bien, pero simplifica la fracción hasta el final: '+ex.fields.map(f=>frTxt(f.ans)).join(', ')+'.</p>';
-  record(ok); cur.answered=true; afterAnswer(ok,note,false);
+  const why=(!J.ok&&!J.note)?diagnose(cur.topic,ex,J.vals):'';
+  if(!J.ok) addMiss(cur.topic,ex,raws,why||J.note.replace(/<\/?p>/g,''));
+  record(J.ok); cur.answered=true; afterAnswer(J.ok,J.note,false,why);
 }
-function afterAnswer(ok,note,gaveUp){
+function afterAnswer(ok,note,gaveUp,why){
   const ex=cur.ex;
   const nx='<div><button class="btn btn-primary btn-sm" type="button" id="fbNext">Siguiente'+ic('arrow')+'</button></div>';
   if(ok) showFb('ok',streak>2?'¡Bien! Racha de '+streak:'¡Bien!',note+'<details><summary>'+ic('chev')+'Ver la resolución completa</summary><div class="sol sol-box">'+ex.sol+'</div></details>'+nx);
-  else showFb('bad',gaveUp?'Solución paso a paso':'No es correcto',note+'<p>La respuesta correcta es <span class="sol">'+fmtAns(ex)+'</span></p><div class="sol sol-box">'+ex.sol+'</div>'+(LESSONS[cur.topic]?'<p class="muted" style="font-size:13px">Repasa el método con el botón «Cómo se hace».</p>':'')+nx);
+  else showFb('bad',gaveUp?'Solución paso a paso':'No es correcto',note+whyHtml(why)+'<p>La respuesta correcta es <span class="sol">'+fmtAns(ex)+'</span></p><div class="sol sol-box">'+ex.sol+'</div>'+(LESSONS[cur.topic]?'<p class="muted" style="font-size:13px">Repasa el método con el botón «Cómo se hace».</p>':'')+nx);
   $('fbNext').addEventListener('click',()=>nextEx());
   if(cur.justMastered&&!ctrl){
     const nt=nextTopicAfter(cur.topic);
@@ -1540,6 +1940,220 @@ $('exForm').addEventListener('submit',onCheck);
 $('exFields').addEventListener('input',updPrev);
 $('btnSol').addEventListener('click',onGiveUp);
 $('btnNext').addEventListener('click',()=>nextEx());
+
+/* ---------- Examen final de fase ---------- */
+const HINT0=$('exHint').innerHTML;
+const EXAM_HINT='<span class="kbd">Intro</span> guarda y pasa a la siguiente · puedes volver a cualquier pregunta antes de entregar';
+const EXAM_MIN=60, EXAM_TOPICS=['neg','mul','jer','comp','mcm','simp','fsum','fmul','fdiv','pot','raiz','porc'];
+$('ebPrev').innerHTML=ic('back')+'Anterior';
+$('ebNext').innerHTML='Siguiente'+ic('arrow');
+$('ebSubmit').innerHTML=ic('check')+'Entregar';
+const fmtNota=x=>String(Math.round(x*10)/10).replace('.',',');
+const fmtTime=s=>{ const m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; };
+const filled=a=>!!a&&a.length>0&&a.every(v=>String(v==null?'':v).trim()!=='');
+const anyFilled=a=>!!a&&a.some(v=>String(v==null?'':v).trim()!=='');
+function notaCls(n){ return n>=8?'good':(n>=5?'mid':'low'); }
+function buildExam(f){
+  const qs=EXAM_TOPICS.map(k=>({topic:k,tema:TOPICS[k].name,ex:TOPICS[k].gen()}));
+  qs.push({topic:'jer',tema:'Potencias, signos y orden de las operaciones',ex:exSignPot()});
+  qs.push({topic:'fsum',tema:'Operaciones combinadas con fracciones',ex:exFracComb()});
+  qs.push({topic:'porc',tema:'Porcentajes encadenados',ex:exPorcDoble()});
+  qs.push({topic:'fsum',tema:'Problema con fracciones',ex:exFracCantidad()});
+  return {v:1,fase:f,qs:qs,ans:qs.map(q=>q.ex.fields.map(()=>'')),i:0,spent:0,t0:Date.now()};
+}
+function examChipHtml(f){
+  const b=S.best['e'+f], prog=exam&&exam.fase===f;
+  const txt=prog?'en curso':(b!==undefined?fmtNota(b/10):'—'), cls=prog?'mid':(b!==undefined?notaCls(b/10):'');
+  return '<button class="tchip'+(examUI?' on':'')+'" type="button" data-exam="'+f+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('award')+'Examen final Fase '+f+'</span><span class="tp '+cls+'">'+txt+'</span></button>';
+}
+function examRowHtml(f){
+  const b=S.best['e'+f], prog=exam&&exam.fase===f;
+  return '<div class="ctrl"><p class="ctrl-txt">'+ic('award')+'<span><b>Examen final de la fase.</b> 16 preguntas de toda la fase, también problemas que mezclan temas. No ves la corrección hasta entregarlo y sacas una nota del 0 al 10. Con un 8 o más, fase superada.</span></p>'+
+    '<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+(b!==undefined?'<span class="badge '+(b>=80?'badge-green':(b>=50?'badge-amber':'badge-red'))+'">Mejor nota: '+fmtNota(b/10)+'</span>':'')+'<button class="btn btn-primary btn-sm" type="button" data-exam="'+f+'">'+(prog?'Seguir el examen':'Hacer el examen')+'</button></span></div>';
+}
+function examHistHtml(f){
+  const L=(S.exams||[]).filter(x=>x&&x.f===f).slice(-6).reverse();
+  if(!L.length) return '';
+  return '<div class="ex-rep"><h3>Tus exámenes</h3><ul class="ex-hist">'+L.map(x=>'<li><span>'+fmtD(new Date(x.t))+'</span><b class="'+notaCls(x.nota)+'">'+fmtNota(x.nota)+'</b><span>'+x.ok+' de '+x.n+' bien · '+x.min+' min</span></li>').join('')+'</ul></div>';
+}
+function examHead(f){
+  $('exHeadL').innerHTML='<span class="badge badge-accent">'+ic('award')+'Examen</span><b style="font-size:14px;font-weight:600">Fase '+f+' · '+PHASES[f].name+'</b>';
+  $('exStats').textContent='';
+}
+function examHideMain(){ $('exMain').hidden=true; $('ctrlBanner').hidden=true; $('exGoal').hidden=true; $('examBar').hidden=true; }
+function openExam(f){
+  if(exam&&examUI==='run'){ examStore(); saveExam(); }
+  ctrl=null; examUI='intro';
+  examHideMain(); examHead(f);
+  const prog=exam&&exam.fase===f;
+  const rules=['<b>16 preguntas</b> de toda la fase: una de cada tema y 4 problemas que mezclan varios.',
+    'Hazlo <b>en papel y sin calculadora</b>, como en un examen de verdad. Aquí escribes solo el resultado.',
+    '<b>No verás si aciertas</b> hasta entregarlo. Puedes saltar preguntas, volver atrás y cambiar respuestas.',
+    'Tiempo orientativo: <b>'+EXAM_MIN+' minutos</b>. El reloj solo corre mientras tienes abierta la pestaña Practicar.',
+    'Si cierras la app a medias, se guarda y puedes seguir después.',
+    'Nota del 0 al 10: <b>aprobado con 5</b>. Con <b>8 o más</b>, la Fase '+f+' está superada.'];
+  const r=$('ctrlResult'); r.hidden=false;
+  r.innerHTML='<div class="ex-intro"><span class="badge badge-accent">'+ic('award')+'Examen final</span><h2>Fase '+f+' · '+PHASES[f].name+'</h2>'+
+    (prog?'<p class="note">'+ic('clock')+'Tienes un examen a medias: '+exam.ans.filter(filled).length+' de '+exam.qs.length+' preguntas contestadas y '+fmtTime(exam.spent)+' de tiempo.</p>':'')+
+    '<ul class="ex-rules">'+rules.map(t=>'<li>'+ic('check')+'<span>'+t+'</span></li>').join('')+'</ul>'+
+    '<div class="ex-foot">'+(prog?'<button class="btn btn-primary" type="button" data-exam-go>Seguir el examen'+ic('arrow')+'</button><button class="btn btn-secondary" type="button" data-exam-new>Empezar otro (se borra este)</button>':'<button class="btn btn-primary" type="button" data-exam-go>Empezar el examen'+ic('arrow')+'</button>')+'<button class="btn btn-ghost" type="button" data-exam-close>Ahora no</button></div>'+
+    examHistHtml(f)+'</div>';
+  renderTopicList();
+}
+function examStart(fresh){
+  if(fresh||!exam) exam=buildExam(0);
+  examUI='run'; ctrl=null; saveExam();
+  $('ctrlResult').hidden=true;
+  examShow(); renderTopicList(); renderPhases(); updateProgress();
+  scrollToEl($('exCard'));
+}
+function examShow(){
+  if(!exam.qs[exam.i]) exam.i=0;
+  const q=exam.qs[exam.i];
+  cur={topic:q.topic, ex:q.ex, answered:false};
+  renderEx();
+}
+function examStore(){
+  if(!exam||examUI!=='run'||!cur) return;
+  exam.ans[exam.i]=cur.ex.fields.map((f,i)=>{ const el=$('ans-'+i); return el?el.value:''; });
+  saveExamSoon(); renderExamBar();
+}
+function examGo(i){ if(!exam||examUI!=='run') return; examStore(); exam.i=Math.max(0,Math.min(exam.qs.length-1,i)); saveExam(); examShow(); }
+function examLeave(){
+  if(exam&&examUI==='run'){ examStore(); saveExam(); }
+  if(examUI){ examUI=null; $('examBar').hidden=true; $('ctrlResult').hidden=true; }
+}
+function examClose(){ examLeave(); startTopic(S.last&&(S.last==='mix'||TOPICS[S.last])?S.last:'mix'); }
+function examDecor(){
+  const on=!!exam&&examUI==='run';
+  $('examBar').hidden=!on;
+  $('ebPrev').hidden=!on; $('ebNext').hidden=!on; $('ebSubmit').hidden=!on;
+  $('btnNext').hidden=on;
+  $('btnCheck').textContent=on?'Guardar y seguir':'Comprobar';
+  $('exHint').innerHTML=on?EXAM_HINT:HINT0;
+  if(!on) return;
+  $('btnSol').hidden=true; $('btnHelp').hidden=true; $('exPaper').hidden=true; $('exHelp').hidden=true;
+  examHead(exam.fase);
+  $('ebPrev').disabled=exam.i===0; $('ebNext').disabled=exam.i>=exam.qs.length-1;
+  renderExamBar();
+}
+function renderExamBar(){
+  if(!exam) return;
+  const n=exam.qs.length, done=exam.ans.filter(filled).length;
+  $('ebLbl').innerHTML='<b>Pregunta '+(exam.i+1)+' de '+n+'</b> · '+done+' contestadas';
+  $('ebPills').innerHTML=exam.qs.map((q,i)=>{ const a=exam.ans[i], st=filled(a)?' ans':(anyFilled(a)?' half':'');
+    return '<button type="button" class="'+(i===exam.i?'cur':'')+st+'" data-exq="'+i+'" aria-label="Pregunta '+(i+1)+(st===' ans'?', contestada':'')+'"'+(i===exam.i?' aria-current="step"':'')+'>'+(i+1)+'</button>'; }).join('');
+  updTimer();
+}
+function updTimer(){
+  if(!exam) return;
+  const el=$('ebTime');
+  el.innerHTML=ic('clock')+fmtTime(exam.spent)+'<span class="muted"> / '+EXAM_MIN+':00</span>';
+  el.classList.toggle('over',exam.spent>EXAM_MIN*60);
+}
+function examSave(){
+  examStore();
+  const ex=cur.ex, a=exam.ans[exam.i]||[];
+  const bad=ex.fields.some((f,i)=>{ const r=String(a[i]||'').trim(); return r!==''&&parseQ(normAns(r,f))===null; });
+  if(bad){ showFb('warn','Revisa lo que has escrito','<p>'+(ex.fields.some(isExpField)?EXP_HINT+'. ':'')+'Usa solo números, el signo − y la barra /. Ejemplos: 5, -3, 0,25, 3/4.</p>'); return; }
+  $('exFb').hidden=true;
+  if(exam.i<exam.qs.length-1) examGo(exam.i+1);
+  else examAskSubmit();
+}
+function examAskSubmit(){
+  if(!exam||examUI!=='run') return;
+  examStore(); saveExam();
+  const left=exam.ans.filter(a=>!filled(a)).length;
+  showFb('warn','¿Entregar el examen?','<p>'+(left?'Te '+(left===1?'queda <b>1</b> pregunta':'quedan <b>'+left+'</b> preguntas')+' sin contestar del todo; contarán como mal.':'Has contestado todas las preguntas.')+' Después de entregar ya no podrás cambiar nada.</p><div class="fb-actions"><button class="btn btn-primary btn-sm" type="button" id="ebConfirm">'+ic('check')+'Entregar y ver la nota</button><button class="btn btn-secondary btn-sm" type="button" id="ebCancel">Seguir revisando</button></div>');
+  $('ebConfirm').addEventListener('click',examFinish);
+  $('ebCancel').addEventListener('click',()=>{ $('exFb').hidden=true; const i0=$('ans-0'); if(i0) i0.focus({preventScroll:true}); });
+  $('exFb').scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'});
+}
+function examFinish(){
+  if(!exam) return;
+  examStore();
+  const E=exam, res=E.qs.map((q,i)=>judge(q.ex,E.ans[i]||[]));
+  const n=E.qs.length, ok=res.filter(r=>r.ok).length, nota=Math.round(ok/n*100)/10, min=Math.max(1,Math.round(E.spent/60));
+  E.qs.forEach((q,i)=>{ const s=S.stats[q.topic]||{n:0,ok:0}; s.n++; if(res[i].ok) s.ok++; S.stats[q.topic]=s; });
+  if(!Array.isArray(S.exams)) S.exams=[];
+  S.exams.push({f:E.fase,t:Date.now(),ok:ok,n:n,nota:nota,min:min});
+  while(S.exams.length>20) S.exams.shift();
+  const k='e'+E.fase; S.best[k]=Math.max(S.best[k]||0,Math.round(nota*10));
+  persist();
+  examLast={E:E,res:res,ok:ok,n:n,nota:nota,min:min};
+  exam=null; saveExam(); examUI='result';
+  renderExamResult();
+  renderTopicList(); renderPhases(); updateProgress();
+  scrollToEl($('exCard'));
+}
+/* Lo que se escribió, dibujado como en el enunciado */
+function rawShow(v,f){
+  const s=String(v==null?'':v).trim(); if(!s) return '<span class="muted">sin contestar</span>';
+  const p=parseQ(normAns(s,f));
+  if(!p) return escH(s);
+  if(p.raw) return fr(p.n,p.d);
+  return (p.n<0?M:'')+String(Math.abs(p.n)/p.d).replace('.',',');
+}
+function youHtml(ex,raws){ return ex.fields.map((f,i)=>{ const l=f.label||'', v=rawShow(raws[i],f); if(!l) return v; return /=$/.test(l)?l+' '+v:l+': '+v; }).join(' &nbsp; '); }
+function whyHtml(w,title){ return w?'<div class="why">'+ic('bulb')+'<div><b>'+(title||'En qué has fallado')+'</b><div>'+w+'</div></div></div>':''; }
+function missBody(q,text,ansH,youH,ok,why,sol){
+  return '<div class="mq'+(text?' text':'')+'">'+q+'</div>'+
+    '<div class="mrows"><span class="lbl">Tu respuesta</span><span class="v '+(ok?'ok':'ko')+'">'+youH+'</span>'+(ok?'':'<span class="lbl">Correcta</span><span class="v ok">'+ansH+'</span>')+'</div>'+
+    whyHtml(why,ok?'Ojo':'En qué has fallado')+
+    '<details class="msol"><summary>'+ic('chev','chev')+'Resolución paso a paso</summary><div class="sol sol-box">'+sol+'</div></details>';
+}
+function revWhy(q,raws,J){
+  if(J.ok) return J.note||'';
+  if(J.missing) return anyFilled(raws)?'Hay una casilla vacía o con algo que no es un número, así que cuenta como mal.':'La dejaste sin contestar.';
+  return J.note||diagnose(q.topic,q.ex,J.vals);
+}
+function renderExamResult(){
+  const L=examLast; if(!L) return;
+  const E=L.E, f=E.fase, band=L.nota>=8?2:(L.nota>=5?1:0);
+  examHideMain(); examHead(f);
+  const wrong=[]; E.qs.forEach((q,i)=>{ if(!L.res[i].ok&&wrong.indexOf(q.topic)<0) wrong.push(q.topic); });
+  const msg=['Todavía no. Repasa los temas de abajo: lee la explicación, practica hasta dominarlos y repite el examen dentro de unos días.',
+             'Aprobado. Para pasar de fase con seguridad apunta a un 8: repasa los temas que has fallado y repite el examen.',
+             '¡Fase '+f+' superada! Pasa a la Fase 1 y repasa de vez en cuando lo que has fallado.'][band];
+  const badge=['<span class="badge badge-red">'+ic('x')+'Suspenso</span>','<span class="badge badge-amber">'+ic('check')+'Aprobado</span>','<span class="badge badge-green">'+ic('award')+'Fase '+f+' superada</span>'][band];
+  let s=badge+'<p class="big">'+fmtNota(L.nota)+'<span class="muted" style="font-size:28px">/10</span></p>'+
+    '<p class="muted">'+L.ok+' de '+L.n+' bien · '+L.min+' min</p><p class="muted" style="max-width:52ch">'+msg+'</p>';
+  if(wrong.length) s+='<div class="ex-rep"><h3>Repasa estos temas</h3><div class="chips">'+wrong.map(k=>'<button class="btn btn-sm btn-secondary" type="button" data-learn="'+k+'">'+ic('bulb')+TOPICS[k].name+'</button>').join('')+'</div></div>';
+  s+='<div class="ex-foot"><button class="btn btn-primary" type="button" data-exam-new>Hacer otro examen</button><button class="btn btn-secondary" type="button" data-topic="mix">Práctica libre</button></div>';
+  s+='<div class="ex-rep"><h3>Corrección pregunta a pregunta</h3>'+E.qs.map((q,i)=>{ const J=L.res[i], raws=E.ans[i]||[], w=revWhy(q,raws,J);
+    return '<details class="ex-rev"'+(J.ok?'':' open')+'><summary><span class="mk '+(J.ok?'ok':'ko')+'">'+ic(J.ok?'check':'x')+'</span><span class="er-t">'+(i+1)+'. '+q.tema+'</span>'+ic('chev','chev')+'</summary><div class="er-b">'+
+      missBody(q.ex.q,q.ex.text,fmtAns(q.ex),youHtml(q.ex,raws),J.ok,w,q.ex.sol)+'</div></details>'; }).join('')+'</div>';
+  s+=examHistHtml(f);
+  const r=$('ctrlResult'); r.hidden=false; r.innerHTML=s;
+}
+$('ebPrev').addEventListener('click',()=>{ if(exam) examGo(exam.i-1); });
+$('ebNext').addEventListener('click',()=>{ if(exam) examGo(exam.i+1); });
+$('ebSubmit').addEventListener('click',examAskSubmit);
+$('ebPills').addEventListener('click',e=>{ const b=e.target.closest('[data-exq]'); if(b) examGo(+b.dataset.exq); });
+setInterval(()=>{ if(exam&&examUI==='run'&&activeTab==='practicar'&&!document.hidden){ exam.spent++; updTimer(); if(exam.spent%10===0) saveExamSoon(); } },1000);
+window.addEventListener('pagehide',()=>{ if(exam){ if(examUI==='run') examStore(); saveExam(); } });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&exam){ if(examUI==='run') examStore(); saveExam(); } });
+
+/* ---------- Error anterior: los últimos fallos con la explicación ---------- */
+function addMiss(topic,ex,raws,why){
+  misses.unshift({t:Date.now(),topic:topic,q:ex.q,text:!!ex.text,you:youHtml(ex,raws),ans:fmtAns(ex),why:why||'',sol:ex.sol});
+  if(misses.length>15) misses.length=15;
+  missIdx=0;
+  try{ localStorage.setItem(MISSKEY,JSON.stringify(misses)); }catch(e){}
+}
+function agoTxt(t){ const s=Math.max(0,(Date.now()-t)/1000); if(s<90) return 'hace un momento'; if(s<3600) return 'hace '+Math.round(s/60)+' min'; if(s<86400) return 'hace '+Math.round(s/3600)+' h'; return fmtD(new Date(t)); }
+function renderMiss(){
+  const el=$('exMiss');
+  if(!misses.length||examUI){ el.hidden=true; return; }
+  if(missIdx>=misses.length) missIdx=0;
+  const m=misses[missIdx], T=TOPICS[m.topic], n=misses.length;
+  el.hidden=false;
+  el.innerHTML='<summary><span class="mx">'+ic('x')+'</span><span class="mt"><b>'+(missIdx===0?'Error anterior':'Fallos anteriores')+'</b><span>'+(T?T.name+' · ':'')+agoTxt(m.t)+'</span></span>'+ic('chev','chev')+'</summary>'+
+    '<div class="mb">'+missBody(m.q,m.text,m.ans,m.you,false,m.why,m.sol)+
+    (n>1?'<div class="mnav"><button class="btn btn-ghost btn-sm" type="button" data-mnav="1"'+(missIdx>=n-1?' disabled':'')+'>'+ic('back')+'Más antiguo</button><span class="mono">'+(missIdx+1)+' de '+n+'</span><button class="btn btn-ghost btn-sm" type="button" data-mnav="-1"'+(missIdx===0?' disabled':'')+'>Más reciente'+ic('arrow')+'</button></div>':'')+'</div>';
+}
+$('exMiss').addEventListener('click',e=>{ const b=e.target.closest('[data-mnav]'); if(!b) return; e.preventDefault(); missIdx=Math.max(0,Math.min(misses.length-1,missIdx+(+b.dataset.mnav))); renderMiss(); });
+
 
 /* ---------- Claude ---------- */
 let sampleFn=null, clCtl=null, clDif='media';
@@ -1618,7 +2232,11 @@ document.addEventListener('change',e=>{
   persist(); updateProgress();
 });
 document.addEventListener('click',e=>{
-  const t=e.target.closest&&e.target.closest('[data-practice],[data-topic],[data-control],[data-claude],[data-phase],[data-learn],[data-explain]'); if(!t) return;
+  const t=e.target.closest&&e.target.closest('[data-practice],[data-topic],[data-control],[data-claude],[data-phase],[data-learn],[data-explain],[data-exam],[data-exam-go],[data-exam-new],[data-exam-close]'); if(!t) return;
+  if(t.dataset.exam!==undefined){ openExam(+t.dataset.exam||0); if(activeTab!=='practicar') goTab('practicar'); scrollToEl($('exCard')); return; }
+  if(t.dataset.examGo!==undefined){ examStart(false); return; }
+  if(t.dataset.examNew!==undefined){ examStart(true); return; }
+  if(t.dataset.examClose!==undefined){ examClose(); return; }
   if(t.dataset.learn){ showLesson(t.dataset.learn); goTab('aprender'); return; }
   if(t.dataset.explain){ $('xpWeek').value=t.dataset.explain; goTab('aprender'); scrollToEl($('explainBox')); if(sampleFn) xpGenerate(); return; }
   if(t.dataset.phase!==undefined){ goTab('ruta'); const d=$('ph-'+t.dataset.phase); if(d){ d.open=true; scrollToEl(d); } return; }
