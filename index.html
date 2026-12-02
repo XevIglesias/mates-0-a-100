@@ -272,7 +272,12 @@ button{font-family:inherit}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;font-size:.82em;line-height:1.15}
 .fr>span{display:block;padding:0 .18em}
 .fr>span:first-child{border-bottom:1.5px solid currentColor}
-.rad{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
+.sqrt{display:inline-flex;align-items:stretch;margin:0 .06em;white-space:nowrap}
+.sqrt>.sq-s{width:.58em;height:auto;flex:none;align-self:stretch;overflow:visible}
+.sqrt>.sq-s path{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.sqrt>.rad{display:inline-block;align-self:baseline;background:linear-gradient(currentColor,currentColor) top left/100% 1.6px no-repeat;padding:.14em .1em 0 .06em}
+.sqrt>.rad:has(sup){padding-top:.34em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .blank{display:inline-block;min-width:1.4em;border-bottom:2.5px solid var(--accent);color:var(--accent-text);text-align:center;font-size:.78em;line-height:1.2;border-radius:2px}
 /* Exponentes: más pequeños y claramente arriba, pegados a la base (también el − de un exponente negativo) */
 sup{font-size:.64em;line-height:0;position:relative;top:-.78em;vertical-align:baseline;margin-left:.04em;white-space:nowrap;letter-spacing:0}
@@ -391,7 +396,9 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .err-pair .row{display:flex;gap:8px;align-items:center;font-family:var(--f-math);font-size:17px;padding:8px 12px;border-radius:10px;min-width:0}
 .err-pair .row .i{width:15px;height:15px;flex:none}
 .err-pair .no{background:var(--red-soft);color:var(--red-text)}
-.err-pair .no span{text-decoration:line-through}
+.err-pair .tag{font-family:var(--f-ui);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;flex:none}
+.err-pair .row>span:last-child{min-width:0}
+.ls-sub{font-size:13.5px;font-weight:600;margin-top:6px}
 .err-pair .yes{background:var(--green-soft);color:var(--green-text)}
 .ex-help{border:1px solid var(--border);border-radius:12px;background:var(--subtle);padding:16px;display:flex;flex-direction:column;gap:16px}
 .ex-help .stage{background-color:var(--panel)}
@@ -894,7 +901,7 @@ function frH(top,bot){ return '<span class="fr"><span>'+top+'</span><span>'+bot+
 function fr(n,d){ const neg=(n<0)!==(d<0); n=Math.abs(n); d=Math.abs(d); if(d===1) return (neg?M:'')+n; return (neg&&n!==0?M:'')+frH(n,d); }
 function frF(f){ return fr(f.n,f.d); }
 function frTxt(f){ return f.d===1 ? num(f.n) : num(f.n)+'/'+f.d; }
-function rad(x){ return '√<span class="rad">'+x+'</span>'; }
+function rad(x){ return '<span class="sqrt"><span class="vh">√</span><svg class="sq-s" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 14.6 3 13.2 6.6 23.2 11.6.75H12.6"/></svg><span class="rad">'+x+'</span></span>'; }
 function sysH(a,b){ return '<span class="sys"><span>'+a+'</span><span>'+b+'</span></span>'; }
 function blank(){ return '<span class="blank">?</span>'; }
 function chk(s){ return '<br><span class="muted" style="font-family:var(--f-ui);font-size:13px">Comprobación: '+s+' ✓</span>'; }
@@ -1006,7 +1013,7 @@ function genRaiz(){
   if(v===1){ const k=R(2,15); return {q:rad(k*k), fields:[{ans:F(k)}], sol:'Busca el número que multiplicado por sí mismo da '+(k*k)+': '+k+' · '+k+' = '+(k*k)+'.<br>Resultado: <b>'+k+'</b>'}; }
   if(v===2){ const a=R(2,6), b=R(2,6); return {q:rad(a*a+' · '+b*b), fields:[{ans:F(a*b)}], sol:'La raíz de un producto es el producto de las raíces: '+rad(a*a)+' · '+rad(b*b)+' = '+a+' · '+b+' = <b>'+(a*b)+'</b>'}; }
   let a=R(1,9), b=R(2,10); while(gcd(a,b)!==1){ a=R(1,9); b=R(2,10); }
-  return {q:rad(fr(a*a,b*b)), fields:[{ans:F(a,b)}], sol:'Raíz de arriba entre raíz de abajo: '+frH(rad(a*a),rad(b*b))+' = <b>'+fr(a,b)+'</b>'};
+  return {q:rad(fr(a*a,b*b)), fields:[{ans:F(a,b)}], sol:'Separa: raíz de arriba entre raíz de abajo → '+frH(rad(a*a),rad(b*b))+'<br>Arriba: '+a+' · '+a+' = '+(a*a)+' → '+rad(a*a)+' = '+a+'<br>Abajo: '+b+' · '+b+' = '+(b*b)+' → '+rad(b*b)+' = '+b+'<br>Resultado: <b>'+fr(a,b)+'</b>'};
 }
 function genPorc(){
   const v=R(1,3);
@@ -1127,19 +1134,19 @@ const LESSONS={
  simp:{idea:'Simplificar es dividir el de arriba y el de abajo entre el mismo número. La fracción vale lo mismo, pero con números más pequeños: 6/8 = 3/4.',
   pasos:['Busca un número que divida exacto al de arriba y al de abajo.','Prueba en este orden: el 2 (si los dos son pares), el 3 (si las cifras de cada uno suman 3, 6, 9, 12…) y el 5 (si los dos acaban en 0 o en 5).','Divide los dos entre ese número y escribe la fracción nueva.','Repite con la fracción nueva hasta que ningún número divida a los dos. Entonces está simplificada del todo.'],
   ej:{q:fr(18,24),pasos:['Los dos son pares: ÷2 → '+fr(9,12),'9 y 12 están en la tabla del 3: ÷3 → '+fr(3,4),'3 y 4 ya no tienen divisor común → <b>'+fr(3,4)+'</b>']},
-  mal:'18/24 = 9/12 (y parar)',bien:'18/24 = 3/4',por:'9/12 no está mal, pero todavía se puede simplificar. Hay que seguir hasta el final.'},
+  mal:fr(18,24)+' = '+fr(9,12)+' (y parar)',bien:fr(18,24)+' = '+fr(3,4),por:'9/12 no está mal, pero todavía se puede simplificar. Hay que seguir hasta el final.'},
  fsum:{idea:'Solo se pueden sumar o restar fracciones que tengan el mismo denominador (el número de abajo).',
   pasos:['Calcula el mínimo común múltiplo (m.c.m.) de los denominadores: el número más pequeño que está en la tabla de multiplicar de los dos. Si no te acuerdas de cómo se hace: '+lnk('mcm','lección del m.c.m.')+'.','Pasa cada fracción a ese denominador: divide el m.c.m. entre su denominador y multiplica el numerador por lo que salga.','Suma o resta los numeradores y deja el denominador igual.','Simplifica el resultado: '+lnk('simp','cómo simplificar')+'.'],
   ej:{q:fr(5,6)+' − '+fr(1,4),pasos:['m.c.m.(6, 4) = 12','12 : 6 = 2 → '+fr(5,6)+' = '+fr(10,12)+' &nbsp; · &nbsp; 12 : 4 = 3 → '+fr(1,4)+' = '+fr(3,12),fr(10,12)+' − '+fr(3,12)+' = <b>'+fr(7,12)+'</b> (no se puede simplificar)']},
-  mal:'1/2 + 1/3 = 2/5',bien:'1/2 + 1/3 = 5/6',por:'Los denominadores nunca se suman.'},
+  mal:fr(1,2)+' + '+fr(1,3)+' = '+fr(2,5),bien:fr(1,2)+' + '+fr(1,3)+' = '+fr(5,6),por:'Los denominadores nunca se suman.'},
  fmul:{idea:'Es la operación más fácil con fracciones: en recto, arriba con arriba y abajo con abajo.',
   pasos:['Multiplica los numeradores.','Multiplica los denominadores.','Simplifica: divide arriba y abajo por el mismo número ('+lnk('simp','cómo simplificar')+').','Truco: si antes de multiplicar un número de arriba y uno de abajo tienen divisor común, simplifícalos ya.'],
   ej:{q:fr(3,4)+' · '+fr(2,9),pasos:['3 · 2 = 6 y 4 · 9 = 36 → '+fr(6,36),'Divide arriba y abajo entre 6 → <b>'+fr(1,6)+'</b>']},
-  mal:'2 · 3/5 = 6/10',bien:'2 · 3/5 = 6/5',por:'Un número entero es una fracción con un 1 abajo: 2/1 · 3/5 = 6/5.'},
+  mal:'2 · '+fr(3,5)+' = '+fr(6,10),bien:'2 · '+fr(3,5)+' = '+fr(6,5),por:'Un número entero es una fracción con un 1 abajo: 2/1 · 3/5 = 6/5.'},
  fdiv:{idea:'Dividir entre una fracción es multiplicar por esa fracción dada la vuelta.',
   pasos:['Deja la primera fracción igual.','Da la vuelta a la segunda: el de abajo sube y el de arriba baja.','Multiplica en recto y simplifica.','Atajo: en cruz. Arriba, el primero por el último; abajo, los dos del medio.'],
   ej:{q:fr(2,3)+' : '+fr(4,5),pasos:[fr(2,3)+' · '+fr(5,4)+' = '+fr(10,12),'Divide arriba y abajo entre 2 → <b>'+fr(5,6)+'</b>']},
-  mal:'2/3 : 4/5 = 3/2 · 4/5',bien:'2/3 : 4/5 = 2/3 · 5/4',por:'Solo se da la vuelta a la segunda fracción.'},
+  mal:fr(2,3)+' : '+fr(4,5)+' = '+fr(3,2)+' · '+fr(4,5),bien:fr(2,3)+' : '+fr(4,5)+' = '+fr(2,3)+' · '+fr(5,4),por:'Solo se da la vuelta a la segunda fracción.'},
  comp:{idea:'En la recta numérica, el número que está más a la derecha es el mayor.',
   pasos:['Pasa todo a decimal: una fracción es dividir el de arriba entre el de abajo.','Cualquier positivo es mayor que cualquier negativo y que el 0.','Entre dos negativos, es mayor el que está más cerca del 0.'],
   ej:{q:M+fr(1,2)+' &nbsp;o&nbsp; −0,25',pasos:[M+fr(1,2)+' = −0,5','−0,25 está más cerca del 0 → el mayor es <b>−0,25</b>']},
@@ -1147,11 +1154,12 @@ const LESSONS={
  pot:{idea:'Una potencia es una multiplicación repetida: 2<sup>3</sup> = 2 · 2 · 2 = 8.',
   pasos:['Misma base multiplicando: se suman los exponentes. '+mm('a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>'),'Misma base dividiendo: se restan. '+mm('a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup>'),'Potencia de una potencia: se multiplican. '+mm('(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup>'),'Cualquier número elevado a 0 vale 1. Exponente negativo: se da la vuelta, '+mm('a<sup>−n</sup> = '+frH(1,'a<sup>n</sup>'))+'.','Ojo con el signo: '+mm('(−2)<sup>2</sup> = 4')+', pero '+mm('−2<sup>2</sup> = −4')+'.'],
   ej:{q:'2<sup>3</sup> · 2<sup>4</sup>',pasos:['Misma base: 3 + 4 = 7 → 2<sup>7</sup>','2<sup>7</sup> = <b>128</b>']},
-  mal:'2³ = 6',bien:'2³ = 8',por:'No es 2 · 3: es 2 · 2 · 2.'},
- raiz:{idea:'La raíz cuadrada es lo contrario de elevar al cuadrado: √49 = 7 porque 7 · 7 = 49.',
-  pasos:['Busca qué número multiplicado por sí mismo da el de dentro.','Raíz de un producto = producto de raíces: '+mm(rad('a · b')+' = '+rad('a')+' · '+rad('b'))+'.','Raíz de una fracción = raíz de arriba entre raíz de abajo.','Apréndete los cuadrados del 1 al 15: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.'],
+  mal:'2<sup>3</sup> = 6',bien:'2<sup>3</sup> = 8',por:'No es 2 · 3: es 2 · 2 · 2.'},
+ raiz:{idea:'La raíz cuadrada es lo contrario de elevar al cuadrado: '+rad('49')+' = 7 porque 7 · 7 = 49.',
+  pasos:['Busca qué número multiplicado por sí mismo da el de dentro.','Raíz de un producto = producto de raíces: '+mm(rad('a · b')+' = '+rad('a')+' · '+rad('b'))+'.','Raíz de una fracción = raíz de arriba entre raíz de abajo: '+mm(rad(frH('a','b'))+' = '+frH(rad('a'),rad('b')))+'. Haz cada raíz por separado.','Apréndete los cuadrados del 1 al 15: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.'],
   ej:{q:rad('9 · 16'),pasos:[rad('9')+' · '+rad('16')+' = 3 · 4','= <b>12</b>']},
-  mal:'√(9 + 16) = 3 + 4',bien:'√(9 + 16) = √25 = 5',por:'Con una suma dentro no se puede separar la raíz.'},
+  ej2:{t:'Otro ejemplo: raíz de una fracción',q:rad(fr(81,100)),pasos:['Separa: raíz de arriba entre raíz de abajo → '+frH(rad('81'),rad('100')),'Arriba: ¿qué número por sí mismo da 81? 9 · 9 = 81 → '+rad('81')+' = 9','Abajo: ¿qué número por sí mismo da 100? 10 · 10 = 100 → '+rad('100')+' = 10','Resultado: <b>'+fr(9,10)+'</b> &nbsp;(en la app se escribe 9/10)']},
+  mal:rad('9 + 16')+' = 3 + 4',bien:rad('9 + 16')+' = '+rad('25')+' = 5',por:'Con una suma dentro no se puede separar la raíz.'},
  porc:{idea:'«Por ciento» significa «de cada 100»: 20 % = '+fr(20,100)+' = 0,20.',
   pasos:['El p % de N: multiplica N por p y divide entre 100.','Descuento del p %: pagas el (100 − p) %. Un 25 % de descuento es pagar el 75 %, o sea, multiplicar por 0,75.','Subida del p %: multiplica por 1 + p/100. Subir un 15 % es multiplicar por 1,15.'],
   ej:{q:'80 € con un 25 % de descuento',pasos:['Pagas el 100 − 25 = 75 %','80 · 75 : 100 = 6000 : 100','= <b>60 €</b>']},
@@ -1159,15 +1167,15 @@ const LESSONS={
  sust:{idea:'Calcular el valor numérico es cambiar cada x por su número y hacer la cuenta.',
   pasos:['Copia la expresión cambiando cada x por el número, siempre entre paréntesis.','Calcula primero las potencias.','Luego las multiplicaciones.','Por último suma y resta.'],
   ej:{q:'3x<sup>2</sup> − x + 1 &nbsp;con x = −2',pasos:['3 · (−2)<sup>2</sup> − (−2) + 1','Potencia: (−2)<sup>2</sup> = 4 → 3 · 4 − (−2) + 1','12 + 2 + 1 = <b>15</b>']},
-  mal:'x = −3 → x² = −9',bien:'(−3)² = 9',por:'Sin paréntesis estarías elevando solo el 3.'},
+  mal:'x = −3 → −3<sup>2</sup> = −9',bien:'x = −3 → (−3)<sup>2</sup> = 9',por:'Sin paréntesis estarías elevando solo el 3.'},
  mono:{idea:'Un monomio es un número por una letra con exponente, como 5x<sup>3</sup>. Solo se suman los que tienen exactamente la misma letra y el mismo exponente.',
   pasos:['Sumar y restar: solo términos semejantes. 3x + 2x = 5x, pero 3x + 2x<sup>2</sup> no se puede juntar.','Multiplicar: números con números, y las x suman exponentes: '+mm('3x<sup>2</sup> · 4x<sup>3</sup> = 12x<sup>5</sup>')+'.','Dividir: números entre números, y las x restan exponentes.'],
   ej:{q:'2(x + 4) − 3x',pasos:['Quita el paréntesis: 2x + 8 − 3x','Junta las x: 2x − 3x = −x','= <b>−x + 8</b>']},
-  mal:'x² · x³ = x⁶',bien:'x² · x³ = x⁵',por:'Al multiplicar se suman los exponentes, no se multiplican.'},
+  mal:'x<sup>2</sup> · x<sup>3</sup> = x<sup>6</sup>',bien:'x<sup>2</sup> · x<sup>3</sup> = x<sup>5</sup>',por:'Al multiplicar se suman los exponentes, no se multiplican.'},
  idn:{idea:'Tres fórmulas que salen constantemente. Apréndelas de memoria y te ahorrarás muchas cuentas.',
   pasos:[mm('(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>'),mm('(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>'),mm('(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>'),'En papel: escribe quién es a y quién es b, y sustituye en la fórmula término a término.'],
   ej:{q:'(2x − 5)<sup>2</sup>',pasos:['a = 2x y b = 5 → fórmula (a − b)<sup>2</sup>','(2x)<sup>2</sup> − 2 · 2x · 5 + 5<sup>2</sup>','= <b>4x<sup>2</sup> − 20x + 25</b>']},
-  mal:'(x + 3)² = x² + 9',bien:'(x + 3)² = x² + 6x + 9',por:'Falta el doble producto: 2 · x · 3 = 6x.'},
+  mal:'(x + 3)<sup>2</sup> = x<sup>2</sup> + 9',bien:'(x + 3)<sup>2</sup> = x<sup>2</sup> + 6x + 9',por:'Falta el doble producto: 2 · x · 3 = 6x.'},
  ec1:{idea:'Una ecuación es una balanza: lo que haces en un lado lo haces en el otro. El objetivo es dejar la x sola.',
   pasos:['Quita los paréntesis multiplicando a todo lo de dentro.','Si hay denominadores, multiplica todos los términos por su m.c.m. para quitarlos.','Pasa las x a un lado y los números al otro: lo que suma pasa restando y lo que resta pasa sumando.','Junta términos y lo que multiplica a la x pasa dividiendo.','Comprueba: sustituye tu resultado en la ecuación original.'],
   ej:{q:'2(x − 1) = x + 4',pasos:['Paréntesis: 2x − 2 = x + 4','x a la izquierda, números a la derecha: 2x − x = 4 + 2','x = <b>6</b> &nbsp;(comprueba: 2 · 5 = 10 y 6 + 4 = 10 ✓)']},
@@ -1179,11 +1187,11 @@ const LESSONS={
  ec2:{idea:'Son las ecuaciones con x<sup>2</sup>. Normalmente tienen dos soluciones.',
   pasos:['Pásalo todo a un lado hasta tener ax<sup>2</sup> + bx + c = 0 y apunta a, b y c con su signo.','Si falta el número suelto (c = 0): saca factor común x. Una solución es x = 0.','Si falta la x sola (b = 0): despeja x<sup>2</sup> y haz la raíz con ±.','Si está completa, usa la fórmula: '+mm('x = '+frH('−b ± '+rad('b<sup>2</sup> − 4ac'),'2a'))+'.','Calcula primero lo de dentro de la raíz. Si sale negativo, no tiene solución.'],
   ej:{q:'x<sup>2</sup> − 5x + 6 = 0',pasos:['a = 1, b = −5, c = 6','b<sup>2</sup> − 4ac = 25 − 24 = 1 → '+rad('1')+' = 1','x = '+frH('5 ± 1','2')+' → <b>x = 3 y x = 2</b>']},
-  mal:'x² = 25 → x = 5',bien:'x² = 25 → x = 5 y x = −5',por:'(−5)² también da 25.'},
+  mal:'x<sup>2</sup> = 25 → x = 5',bien:'x<sup>2</sup> = 25 → x = 5 y x = −5',por:'(−5)² también da 25.'},
  log:{idea:'El logaritmo responde a una pregunta: ¿a qué número hay que elevar la base para obtener N?',
   pasos:[mm('log<sub>b</sub> N = k')+' significa '+mm('b<sup>k</sup> = N')+'.','Escribe N como potencia de la base.','El exponente es la respuesta.','Siempre: log<sub>b</sub> 1 = 0 y log<sub>b</sub> b = 1.'],
   ej:{q:'log<sub>2</sub> 8',pasos:['8 = 2 · 2 · 2 = 2<sup>3</sup>','→ <b>3</b>']},
-  mal:'log₂ 8 = 4',bien:'log₂ 8 = 3',por:'No se divide 8 entre 2: se busca el exponente.'}
+  mal:'log<sub>2</sub> 8 = 4',bien:'log<sub>2</sub> 8 = 3',por:'No se divide 8 entre 2: se busca el exponente.'}
 };
 
 /* ---------- Respuestas ---------- */
@@ -1627,8 +1635,9 @@ function nextLessonBtn(k){ const ks=Object.keys(LESSONS), i=ks.indexOf(k); retur
 function lessonHtml(k,compact){
   const L=LESSONS[k]; if(!L) return '';
   const steps='<ol class="ls-steps">'+L.pasos.map(p=>'<li><span>'+p+'</span></li>').join('')+'</ol>';
-  const ej='<div class="stage sm"><div class="ex-q">'+L.ej.q+'</div></div><ol class="ls-work">'+L.ej.pasos.map(p=>'<li><span>'+p+'</span></li>').join('')+'</ol>';
-  const er='<div class="err-pair"><div class="row no">'+ic('x')+'<span>'+L.mal+'</span></div><div class="row yes">'+ic('check')+'<span>'+L.bien+'</span></div></div><p class="muted" style="font-size:13.5px">'+L.por+'</p>';
+  const ejH=e=>'<div class="stage sm"><div class="ex-q">'+e.q+'</div></div><ol class="ls-work">'+e.pasos.map(p=>'<li><span>'+p+'</span></li>').join('')+'</ol>';
+  const ej=ejH(L.ej)+(L.ej2?'<p class="ls-sub">'+L.ej2.t+'</p>'+ejH(L.ej2):'');
+  const er='<div class="err-pair"><div class="row no">'+ic('x')+'<span class="tag">Mal</span><span>'+L.mal+'</span></div><div class="row yes">'+ic('check')+'<span class="tag">Bien</span><span>'+L.bien+'</span></div></div><p class="muted" style="font-size:13.5px">'+L.por+'</p>';
   const paper=PAPER[k]?'<p class="ls-paper">'+ic('pen')+'<span><b>Este tema se hace en papel.</b> Copia el ejercicio, sigue los pasos uno a uno escribiendo cada línea y pasa a la app solo el resultado final.</span></p>':'<p class="ls-paper">'+ic('bulb')+'<span><b>Cálculo rápido.</b> Con práctica lo harás de cabeza directamente en la app.</span></p>';
   if(compact) return '<div class="ls-sec"><h3>Método paso a paso</h3>'+steps+'</div><div class="ls-sec"><h3>Ejemplo resuelto</h3>'+ej+'</div><div class="ls-sec"><h3>Error típico</h3>'+er+'</div>';
   const n=weekOfTopic(k);
