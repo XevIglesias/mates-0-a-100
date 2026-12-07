@@ -458,6 +458,67 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .cim-i .m{font-size:1.12em}
 @media (prefers-reduced-motion:reduce){.cim>summary>.i:last-child{transition:none}}
 
+/* Bonus de física e ingeniería */
+.bx,.bq{display:flex;flex-direction:column;gap:12px;border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--panel)}
+.bx [hidden],.bq [hidden]{display:none!important}
+.bx-tag{display:flex;gap:6px;align-items:center;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.bx-tag .i{width:14px;height:14px;flex:none}
+.bx-t{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.bx>p{font-size:14.5px;line-height:1.65;max-width:70ch}
+.bx .stage.sm{min-height:84px}
+.bx-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.6}
+.bx-fin{font-weight:500}
+.bx-more{display:flex;flex-direction:column;gap:10px}
+.bx-more .cim-i{background:var(--subtle)}
+.bx-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bx-c{font-size:12.5px;color:var(--muted);font-family:var(--f-mono)}
+.bx-ctl [data-bx-all]{margin-left:auto}
+.bq{scroll-margin-top:96px}
+#bonusEj{scroll-margin-top:96px}
+.bq-intro{font-size:14px;color:var(--muted);max-width:70ch}
+.bq-prog{font-size:13.5px;font-weight:600}
+.bq-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bq-n{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-family:var(--f-mono);font-size:12.5px;font-weight:600;flex:none}
+.bq-h b{font-size:15.5px;font-weight:600}
+.bq-h .bq-st{margin-left:auto}
+.badge-red{background:var(--red-soft);color:var(--red-text);border-color:transparent}
+.bq-q{font-size:14.5px;line-height:1.65;max-width:70ch}
+.bq-parts{display:flex;flex-direction:column;gap:14px}
+.bq-p{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.bq-l{font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:flex-start;padding:0;line-height:1.45}
+.bq-l .i{width:15px;height:15px;color:var(--accent-text);flex:none;margin-top:2px}
+.bq-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bq-f .m{font-size:18px}
+.bq-in{font-family:var(--f-math);font-size:19px;height:44px;width:130px;padding:0 12px;text-align:center;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel);color:var(--fg);box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.bq-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.bq-in.ok{border-color:var(--green);background:var(--green-soft)}
+.bq-in.ko{border-color:var(--red);background:var(--red-soft)}
+.bq-in:disabled{opacity:1;color:var(--fg)}
+.bq-pm{all:unset;box-sizing:border-box;width:44px;height:44px;border:1px solid var(--border);border-radius:10px;display:grid;place-items:center;font-family:var(--f-math);font-size:19px;cursor:pointer;background:var(--subtle);color:var(--fg);touch-action:manipulation}
+.bq-pm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bq-pm:disabled{opacity:.4;cursor:default}
+.bq-u{font-size:14px;color:var(--muted)}
+.bq-o{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;line-height:1.45;cursor:pointer;background:var(--panel)}
+.bq-o input{margin:3px 0 0;accent-color:var(--accent);flex:none}
+.bq-o.right{border-color:var(--green);background:var(--green-soft)}
+.bq-o.wrong{border-color:var(--red);background:var(--red-soft)}
+.bq-mc .bq-o+.bq-o{margin-top:6px}
+.bq-mc legend{margin-bottom:6px}
+.bq-v{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:500}
+.bq-v.good{color:var(--green-text)}
+.bq-v.bad{color:var(--red-text)}
+.bq-v .i{width:14px;height:14px;flex:none}
+.bq-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bq-msg{font-size:13.5px}
+.bq-msg.good{color:var(--green-text);font-weight:600}
+.bq-msg.bad{color:var(--red-text);font-weight:600}
+.bq-msg.warn{color:var(--muted)}
+.bq-sol{display:flex;flex-direction:column;gap:8px;background:var(--subtle);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.bq-sol p{font-size:14.5px;line-height:1.7;max-width:70ch}
+.bq-sol .bq-sh{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);line-height:1.3}
+.bq-sh .i{width:15px;height:15px;flex:none}
+@media (max-width:560px){.bx,.bq{padding:14px}.bx-ctl [data-bx-all]{margin-left:0}}
+
 /* Examen final y repaso de fallos */
 .exam-bar{padding:12px 18px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--border);background:var(--subtle)}
 .eb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
@@ -2862,7 +2923,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.examGo!==undefined){ examStart(false); return; }
   if(t.dataset.examNew!==undefined){ examStart(true); return; }
   if(t.dataset.examClose!==undefined){ examClose(); return; }
-  if(t.dataset.learn){ showLesson(t.dataset.learn); goTab('aprender'); return; }
+  if(t.dataset.learn){ showLesson(t.dataset.learn); goTab('aprender'); if(t.dataset.go){ const el=$(t.dataset.go); if(el) requestAnimationFrame(()=>el.scrollIntoView({block:'start'})); } return; }
   if(t.dataset.explain){ $('xpWeek').value=t.dataset.explain; goTab('aprender'); scrollToEl($('explainBox')); if(sampleFn) xpGenerate(); return; }
   if(t.dataset.phase!==undefined){ goTab('ruta'); const d=$('ph-'+t.dataset.phase); if(d){ d.open=true; scrollToEl(d); } return; }
   if(t.dataset.practice){ startTopic(t.dataset.practice); goTab('practicar'); return; }
@@ -3013,18 +3074,197 @@ function lessonHtml(k,compact){
     cimHtml(k)+
     '<div class="ls-sec"><h3>Método paso a paso</h3>'+steps+'</div>'+
     '<div class="ls-sec"><h3>Ejemplo resuelto</h3>'+ej+'</div>'+
+    bonusIn(k)+
     '<div class="ls-sec"><h3>Error típico</h3>'+er+'</div>'+
     '<div class="today-actions"><button class="btn btn-primary" type="button" data-practice="'+k+'">'+ic('pen')+'Practicar este tema</button><a class="btn btn-secondary" href="'+ytUrl(TOPICS[k].name+' explicacion matematicas')+'" target="_blank" rel="noopener">'+ic('play')+'Vídeos</a>'+nextLessonBtn(k)+'</div>';
 }
+/* Bonus F0: física e ingeniería (contenido del tutor, cuentas comprobadas) */
+const BX=[
+ {id:1,lesson:'sust',t:'Ejemplo 1 · La pelota: ¿por qué el cuadrado solo afecta a la t?',
+  sit:'<b>Situación.</b> Lanzas una pelota hacia arriba a 10 m/s desde la mano, a 2 m del suelo. Su altura en metros a los t segundos es:',
+  f:'h(t) = −5t<sup>2</sup> + 10t + 2',
+  trozos:['<b>+2</b>: la altura de salida (tu mano).','<b>+10t</b>: el impulso; cada segundo subiría 10 m si nada tirase de ella.','<b>−5t<sup>2</sup></b>: la gravedad. El <b>menos</b> es porque te quita altura; el 5 es la mitad de g ≈ 10 m/s<sup>2</sup>.'],
+  pt:'Paso a paso, para t = 2 s:',
+  pasos:['Primero la potencia: '+mm('t<sup>2</sup> = 2 · 2 = 4')+'.','Luego por el número de delante: '+mm('−5 · 4 = −20')+'.','El impulso: '+mm('10 · 2 = 20')+'.','Sumas los trozos: '+mm('−20 + 20 + 2 = 2')+' m. La pelota ha vuelto a la altura de tu mano.'],
+  fin:'Con t = 1 s sale h = 7 m, que es el punto más alto.',
+  porque:'Lo que crece al cuadrado es el <b>tiempo</b>, no la gravedad. Si elevaras también el −5, te quedaría '+mm('(−5 · 2)<sup>2</sup> = 100')+', ¡positivo! La gravedad empujaría hacia arriba y la pelota no caería nunca. Es absurdo; por eso '+mm('−5t<sup>2</sup>')+' significa '+mm('−5 · (t · t)')+'.',
+  hist:'Hacia 1604, <b>Galileo</b> dejaba rodar bolas por planos inclinados para que fueran lo bastante lentas como para medirlas. Vio que en 1 s recorrían 1 unidad, en 2 s 4 unidades y en 3 s 9 unidades: la distancia crece con el <b>cuadrado del tiempo</b>. Lo publicó en 1638, en los <i>Discorsi</i>.'},
+ {id:2,lesson:'pot',t:'Ejemplo 2 · La resistencia que se calienta: (−3)<sup>2</sup> no es −3<sup>2</sup>',
+  sit:'<b>Situación.</b> Por una resistencia de 10 Ω circula una corriente I = −3 A. El menos solo dice que la corriente va al revés de la flecha que dibujaste en el esquema. La potencia que se convierte en calor es:',
+  f:'P = I<sup>2</sup> · R',
+  pt:'Paso a paso:',
+  pasos:['Sustituye el negativo <b>entre paréntesis</b>: '+mm('P = (−3)<sup>2</sup> · 10')+'.','Potencia: '+mm('(−3)<sup>2</sup> = (−3) · (−3) = 9')+'. Menos por menos, más.','Por la resistencia: '+mm('9 · 10 = 90')+' W.'],
+  porque:'Una resistencia se calienta pase la corriente en un sentido o en el otro. Una tostadora funciona con corriente alterna de 50 Hz, que cambia de sentido 100 veces por segundo, y tuesta igual. Si escribieras '+mm('−3<sup>2</sup> · 10 = −90')+' W, la resistencia se <i>enfriaría</i> y <i>produciría</i> energía: imposible. Por eso, al sustituir un número negativo, <b>siempre entre paréntesis</b>.',
+  hist:'<b>Georg Ohm</b> publicó en 1827 la relación entre tensión, corriente y resistencia. En 1841, <b>James Joule</b> midió que el calor que da un cable es proporcional al <b>cuadrado</b> de la corriente. Ese cuadrado es justo el I<sup>2</sup> de la fórmula.'},
+ {id:3,lesson:'neg',t:'Ejemplo 3 · Del congelador a la cocina: restar un negativo',
+  sit:'<b>Situación.</b> Sacas un helado del congelador, que está a −18 °C, y lo dejas en la cocina, a 22 °C. ¿Cuántos grados tiene que subir para ponerse a temperatura ambiente?',
+  f:'ΔT = T<sub>final</sub> − T<sub>inicial</sub> = 22 − (−18)',
+  pt:'Paso a paso:',
+  pasos:['Restar un negativo es sumar: '+mm('22 − (−18) = 22 + 18')+'.',mm('22 + 18 = 40')+' °C.'],
+  porque:'Míralo en el termómetro: del −18 al 0 hay 18 grados, y del 0 al 22, otros 22. En total, 40. Es la misma idea que el saldo: quitarte una deuda de 18 € es ganar 18 €. Y en ingeniería, los incrementos (Δ) siempre se calculan igual, <i>final menos inicial</i>, aunque alguno sea negativo.',
+  hist:'<b>Anders Celsius</b> propuso su escala en 1742, ¡al revés que hoy: 0 era el agua hirviendo y 100 el hielo! Poco después se le dio la vuelta. Gracias a eso, «bajo cero» se escribe con números negativos.'},
+ {id:4,lesson:'pot',t:'Ejemplo 4 · Miliamperios y kilohmios: potencias de 10',
+  sit:'<b>Situación.</b> En un circuito con un LED, la corriente es I = 2 mA y la resistencia R = 4 kΩ. ¿Qué tensión cae en la resistencia? (Ley de Ohm: V = I · R.)',
+  f:'V = I · R',
+  pt:'Paso a paso:',
+  pasos:['Traduce los prefijos: mili = '+mm('10<sup>−3</sup>')+' y kilo = '+mm('10<sup>3</sup>')+'. Así, '+mm('I = 2 · 10<sup>−3</sup>')+' A y '+mm('R = 4 · 10<sup>3</sup>')+' Ω.','Multiplica los números por un lado y las potencias por otro: '+mm('V = (2 · 4) · (10<sup>−3</sup> · 10<sup>3</sup>)')+'.','Las potencias de la misma base se multiplican <b>sumando exponentes</b>: '+mm('10<sup>−3</sup> · 10<sup>3</sup> = 10<sup>−3+3</sup> = 10<sup>0</sup> = 1')+'.',mm('V = 8 · 1 = 8')+' V.'],
+  porque:mm('10<sup>−3</sup>')+' es dividir entre 1000 y '+mm('10<sup>3</sup>')+' es multiplicar por 1000: se anulan. Es la misma regla que '+mm('3<sup>4</sup> · 3<sup>5</sup> = 3<sup>9</sup>')+': cuentas cuántos factores hay en total. Gracias a esto, un electrónico calcula mA × kΩ = V de cabeza.',
+  hist:'Los prefijos kilo- y mili- nacieron con el <b>sistema métrico</b>, en Francia, en 1795, para acabar con el lío de medidas distintas en cada pueblo. En 1960 se convirtieron en el <b>Sistema Internacional (SI)</b> que usan hoy todos los ingenieros.'}
+];
+/* Ejercicios: num = casilla numérica (ans), mc = opción múltiple (ok = índice correcto) */
+const BQ=[
+ {n:1,t:'La pelota desde el suelo',q:'Lanzas una pelota desde el suelo a 20 m/s. Su altura es '+mm('h(t) = −5t<sup>2</sup> + 20t')+'.',
+  parts:[{k:'num',l:'a) ¿A qué altura está a los 3 s?',pre:'h(3) =',u:'m',ans:15},{k:'num',l:'b) ¿Y a los 4 s?',pre:'h(4) =',u:'m',ans:0},{k:'mc',l:'¿Qué le ha pasado a la pelota a los 4 s?',o:['Está en lo más alto','Ha vuelto al suelo','Sigue subiendo'],ok:1}],
+  sol:'<p><b>1a.</b> '+mm('t<sup>2</sup> = 9')+'; '+mm('−5 · 9 = −45')+'; '+mm('20 · 3 = 60')+'; '+mm('−45 + 60 = 15')+' m.</p><p><b>1b.</b> '+mm('t<sup>2</sup> = 16')+'; '+mm('−5 · 16 = −80')+'; '+mm('20 · 4 = 80')+'; '+mm('−80 + 80 = 0')+' m. La pelota ha vuelto al suelo.</p>'},
+ {n:2,t:'Resistencia de frenado',q:'Por una resistencia de 5 Ω circula I = −2 A. Calcula la potencia '+mm('P = I<sup>2</sup> · R')+'. ¿Puede salir negativa? ¿Por qué?',
+  parts:[{k:'num',l:'Potencia',pre:'P =',u:'W',ans:20},{k:'mc',l:'¿Puede salir negativa?',o:['Sí, cuando la corriente es negativa','No: el cuadrado nunca es negativo y la resistencia se calienta vaya la corriente en el sentido que vaya','Solo si la resistencia es muy pequeña'],ok:1}],
+  sol:'<p>'+mm('P = (−2)<sup>2</sup> · 5 = 4 · 5 = 20')+' W. No puede salir negativa: el cuadrado de cualquier número es positivo o cero, y la resistencia se calienta vaya la corriente en el sentido que vaya.</p>'},
+ {n:3,t:'Polaridad invertida',q:'Con la ley de Ohm '+mm('V = I · R')+', calcula la tensión si I = −3 A y R = 4 Ω. ¿Qué significa en el circuito el signo del resultado?',
+  parts:[{k:'num',l:'Tensión',pre:'V =',u:'V',ans:-12},{k:'mc',l:'¿Qué significa el signo del resultado?',o:['Que la resistencia está generando energía','Que la polaridad real es la contraria a la que se supuso en el esquema','Que la tensión es tan pequeña que el circuito no funciona'],ok:1}],
+  sol:'<p>'+mm('V = (−3) · 4 = −12')+' V. El menos indica que la polaridad real es la contraria a la que se supuso en el esquema: el borne que creías positivo es el negativo.</p>'},
+ {n:4,t:'Cámara frigorífica',q:'Un sensor dentro de una cámara frigorífica marca −25 °C y fuera hace 15 °C. ¿Cuál es la diferencia de temperatura <i>fuera menos dentro</i>?',
+  parts:[{k:'num',l:'Diferencia',pre:'ΔT =',u:'°C',ans:40}],
+  sol:'<p>'+mm('15 − (−25) = 15 + 25 = 40')+' °C.</p>'},
+ {n:5,t:'Una mañana de invierno',q:'A las 6:00 el termómetro marca −4 °C y a las 14:00, 9 °C. ¿Cuántos grados ha subido la temperatura?',
+  parts:[{k:'num',l:'Subida',pre:'Subida =',u:'°C',ans:13}],
+  sol:'<p>Subida = final − inicial = '+mm('9 − (−4) = 9 + 4 = 13')+' °C.</p>'},
+ {n:6,t:'Motor paso a paso',q:'Cada paso del motor gira −90° (el signo menos significa sentido horario). El autómata (PLC) ordena <i>deshacer</i> 2 pasos, que se escribe −2 pasos. ¿Cuánto gira el motor en total, y en qué sentido? Pista: giro total = pasos × giro por paso.',
+  parts:[{k:'num',l:'Giro total',pre:'Giro =',u:'°',ans:180},{k:'mc',l:'¿En qué sentido?',o:['Horario','Antihorario'],ok:1}],
+  sol:'<p>'+mm('(−2) · (−90°) = +180°')+': media vuelta en sentido antihorario. Deshacer giros horarios es girar en sentido antihorario; menos por menos, más.</p>'},
+ {n:7,t:'El LED',q:'Una resistencia de 2 kΩ lleva una corriente de 3 mA. ¿Qué tensión cae en ella? Usa potencias de 10 como en el ejemplo 4.',
+  parts:[{k:'num',l:'Tensión',pre:'V =',u:'V',ans:6}],
+  sol:'<p>'+mm('V = (3 · 10<sup>−3</sup>) · (2 · 10<sup>3</sup>) = 6 · 10<sup>0</sup> = 6')+' V.</p>'},
+ {n:8,t:'Carro que va hacia la izquierda',q:'Un carro de 2 kg se mueve a v = −3 m/s (el menos significa hacia la izquierda). Su energía cinética es '+mm('E = '+frH(1,2)+' m v<sup>2</sup>')+'. Calcúlala. ¿Por qué no sale negativa?',
+  parts:[{k:'num',l:'Energía cinética',pre:'E =',u:'J',ans:9},{k:'mc',l:'¿Por qué no sale negativa?',o:['Porque la masa siempre es positiva','Porque hacia la izquierda la energía no cuenta','Porque la velocidad va al cuadrado: la energía es la misma vaya hacia la izquierda o hacia la derecha'],ok:2}],
+  sol:'<p>'+mm('E = '+frH(1,2)+' · 2 · (−3)<sup>2</sup> = 1 · 9 = 9')+' J. No sale negativa porque la velocidad va al cuadrado: la energía de movimiento es la misma vaya hacia la izquierda o hacia la derecha.</p>'},
+ {n:9,t:'Reto: la frecuencia',q:'Una señal se repite cada T = 10<sup>−3</sup> s (un milisegundo). Su frecuencia es '+mm('f = '+frH(1,'T'))+', en hercios. Calcúlala usando lo que sabes de exponentes negativos.',
+  parts:[{k:'num',l:'Frecuencia',pre:'f =',u:'Hz',ans:1000}],
+  sol:'<p>'+mm('f = '+frH(1,'10<sup>−3</sup>')+' = 10<sup>3</sup> = 1000')+' Hz = 1 kHz. Dividir entre 10<sup>−3</sup> deshace el «dividir entre 1000», así que multiplica por 1000.</p>'},
+ {n:10,t:'Reto: ¿se atraen o se repelen?',q:'En la ley de <b>Coulomb</b> (1785) aparece el producto de las dos cargas, '+mm('q₁ · q₂')+'. Si ese producto es positivo, las cargas se repelen; si es negativo, se atraen.',
+  parts:[{k:'mc',l:'a) ¿Qué pasa con dos electrones (los dos con carga negativa)?',o:['Se atraen','Se repelen'],ok:1},{k:'mc',l:'b) ¿Y con un protón (positivo) y un electrón?',o:['Se atraen','Se repelen'],ok:0},{k:'think',l:'c) ¿Qué tiene que ver esto con «menos por menos es más»? Piénsalo antes de comprobar: la explicación sale al corregir.'}],
+  sol:'<p><b>a)</b> (−) · (−) = (+): dos electrones se <b>repelen</b>.</p><p><b>b)</b> (+) · (−) = (−): un protón y un electrón se <b>atraen</b>.</p><p><b>c)</b> Es la misma regla de signos: dos cargas del mismo signo dan un producto positivo, repulsión. La naturaleza «usa» que menos por menos es más.</p>'}
+];
+/* Bonus: ejemplos que se revelan paso a paso y ejercicios con corrección */
+/* Espacio irrompible entre número y unidad («−2 A» no se parte en dos líneas) */
+const bNb=s=>typeof s==='string'?s.replace(/(\d) (?=(?:m\/s|kΩ|mA|kHz|Hz|°C|kg|Ω|A|V|W|J|m|s|€)(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9]))/g,'$1&nbsp;'):s;
+BX.forEach(e=>{ ['sit','fin','porque','hist'].forEach(k=>{ e[k]=bNb(e[k]); }); if(e.trozos) e.trozos=e.trozos.map(bNb); e.pasos=e.pasos.map(bNb); });
+BQ.forEach(x=>{ x.q=bNb(x.q); x.sol=bNb(x.sol); x.parts.forEach(p=>{ p.l=bNb(p.l); if(p.o) p.o=p.o.map(bNb); }); });
+function bxHtml(e){
+  const n=e.pasos.length;
+  return '<div class="bx" data-bx="'+e.id+'" data-step="0">'+
+    '<p class="bx-tag">'+ic('bolt')+'Bonus · física e ingeniería</p>'+
+    '<h4 class="bx-t">'+e.t+'</h4>'+
+    '<p>'+e.sit+'</p>'+
+    '<div class="stage sm"><div class="ex-q">'+e.f+'</div></div>'+
+    (e.trozos?'<p class="ls-sub">¿Qué significa cada trozo?</p><ul class="bx-list">'+e.trozos.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
+    '<p class="ls-sub">'+e.pt+'</p>'+
+    '<ol class="ls-steps bx-steps">'+e.pasos.map(p=>'<li hidden><span>'+p+'</span></li>').join('')+'</ol>'+
+    (e.fin?'<p class="bx-fin" hidden>'+e.fin+'</p>':'')+
+    '<div class="bx-more" hidden><div class="cim-i"><p class="cim-h">'+ic('bulb')+'¿Por qué tiene que ser así?</p><p>'+e.porque+'</p></div><div class="cim-i"><p class="cim-h">'+ic('book')+'Historia</p><p>'+e.hist+'</p></div></div>'+
+    '<div class="bx-ctl"><button class="btn btn-primary btn-sm" type="button" data-bx-next>Siguiente paso</button><span class="bx-c">Paso 0 de '+n+'</span><button class="btn btn-ghost btn-sm" type="button" data-bx-all>Verlo todo</button></div>'+
+  '</div>';
+}
+function bxSet(b,s){
+  const lis=[...b.querySelectorAll('.bx-steps li')], n=lis.length;
+  s=Math.max(0,Math.min(s,n+1)); b.dataset.step=s;
+  lis.forEach((li,i)=>{ li.hidden=i>=s; });
+  const fin=b.querySelector('.bx-fin'); if(fin) fin.hidden=s<n;
+  b.querySelector('.bx-more').hidden=s<=n;
+  const btn=b.querySelector('[data-bx-next]'), c=b.querySelector('.bx-c'), all=b.querySelector('[data-bx-all]');
+  if(s<n){ btn.textContent='Siguiente paso'; c.textContent='Paso '+s+' de '+n; all.hidden=false; }
+  else if(s===n){ btn.textContent='¿Por qué tiene que ser así?'; c.textContent='Paso '+n+' de '+n; all.hidden=false; }
+  else { btn.textContent='Empezar de nuevo'; c.textContent='Completo'; all.hidden=true; }
+}
+function bonusIn(k){
+  const xs=BX.filter(e=>e.lesson===k); if(!xs.length) return '';
+  return '<div class="ls-sec"><h3>Bonus: física e ingeniería</h3>'+xs.map(bxHtml).join('')+
+    '<button class="btn btn-secondary btn-sm" type="button" data-learn="bonus0" data-go="bonusEj" style="align-self:flex-start">'+ic('pen')+'Haz los 10 ejercicios del bonus</button></div>';
+}
+let BQS={}; try{ const o=JSON.parse(localStorage.getItem('mates-bonus0')||'{}'); if(o&&typeof o==='object') BQS=o; }catch(e){}
+const bqFmt=n=>(n<0?M:'')+Math.abs(n);
+function bqBadge(n){ return BQS[n]===true?'<span class="badge badge-green bq-st">'+ic('check')+'Bien</span>':BQS[n]===false?'<span class="badge badge-red bq-st">Repasar</span>':'<span class="bq-st" hidden></span>'; }
+function bqProg(){ const ok=BQ.filter(x=>BQS[x.n]===true).length, hechos=BQ.filter(x=>BQS[x.n]!==undefined).length; return hechos?'Llevas '+ok+' de '+BQ.length+' bien'+(hechos>ok?' ('+(hechos-ok)+' para repasar)':'')+'.':'Todavía no has hecho ninguno.'; }
+function bqHtml(x){
+  const parts=x.parts.map((p,i)=>{
+    if(p.k==='num') return '<div class="bq-p" data-i="'+i+'"><span class="bq-l">'+p.l+'</span><span class="bq-f"><span class="m">'+p.pre+'</span><input class="bq-in" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+p.l+'"><button class="bq-pm" type="button" data-bq-pm aria-label="Cambiar el signo">±</button><span class="bq-u">'+p.u+'</span></span><span class="bq-v" hidden></span></div>';
+    if(p.k==='mc') return '<fieldset class="bq-p bq-mc" data-i="'+i+'"><legend class="bq-l">'+p.l+'</legend>'+p.o.map((o,j)=>'<label class="bq-o"><input type="radio" name="bq'+x.n+'-'+i+'" value="'+j+'"><span>'+o+'</span></label>').join('')+'<span class="bq-v" hidden></span></fieldset>';
+    return '<div class="bq-p"><span class="bq-l">'+ic('bulb')+'<span>'+p.l+'</span></span></div>';
+  }).join('');
+  return '<div class="bq" id="bq'+x.n+'" data-bq="'+x.n+'">'+
+    '<div class="bq-h"><span class="bq-n">'+x.n+'</span><b>'+x.t+'</b>'+bqBadge(x.n)+'</div>'+
+    '<p class="bq-q">'+x.q+'</p><div class="bq-parts">'+parts+'</div>'+
+    '<div class="bq-ctl"><button class="btn btn-primary btn-sm" type="button" data-bq-check>'+ic('check')+'Comprobar</button><span class="bq-msg" role="status"></span></div>'+
+    '<div class="bq-sol" hidden></div></div>';
+}
+function bqNum(s){
+  s=String(s||'').trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/(°c|ºc|°|º|hz|m|w|v|j)$/i,'');
+  if(/^[+-]?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
+  return parseQ(s);
+}
+function bqCheck(card){
+  const x=BQ.find(q=>q.n===+card.dataset.bq); if(!x) return;
+  const res=[]; let missing=false;
+  x.parts.forEach((p,i)=>{
+    if(p.k==='num'){ const v=bqNum(card.querySelector('.bq-p[data-i="'+i+'"] .bq-in').value); if(!v){ missing=true; return; } res[i]=eqQ(v,{n:p.ans,d:1}); }
+    else if(p.k==='mc'){ const r=card.querySelector('input[name="bq'+x.n+'-'+i+'"]:checked'); if(!r){ missing=true; return; } res[i]=(+r.value===p.ok); }
+  });
+  const msg=card.querySelector('.bq-msg');
+  if(missing){ msg.className='bq-msg warn'; msg.textContent='Contesta todas las partes antes de comprobar (escribe solo el número).'; return; }
+  x.parts.forEach((p,i)=>{
+    const box=card.querySelector('.bq-p[data-i="'+i+'"]'); if(!box) return;
+    const v=box.querySelector('.bq-v'); v.hidden=false; v.className='bq-v '+(res[i]?'good':'bad');
+    if(p.k==='num'){
+      const inp=box.querySelector('.bq-in'); inp.classList.add(res[i]?'ok':'ko'); inp.disabled=true; box.querySelector('.bq-pm').disabled=true;
+      v.innerHTML=res[i]?ic('check')+'Bien':ic('x')+'La respuesta es '+bqFmt(p.ans)+' '+p.u;
+    } else {
+      box.querySelectorAll('.bq-o').forEach((lab,j)=>{ const r=lab.querySelector('input'); r.disabled=true; if(j===p.ok) lab.classList.add('right'); else if(r.checked) lab.classList.add('wrong'); });
+      v.innerHTML=res[i]?ic('check')+'Bien':ic('x')+'Es la marcada en verde';
+    }
+  });
+  const allOk=res.every(r=>r!==false);
+  BQS[x.n]=allOk; try{ localStorage.setItem('mates-bonus0',JSON.stringify(BQS)); }catch(e){}
+  msg.className='bq-msg '+(allOk?'good':'bad'); msg.textContent=allOk?'¡Todo bien!':'Hay algo que repasar: lee la explicación.';
+  card.querySelector('[data-bq-check]').hidden=true;
+  const st=card.querySelector('.bq-st'); if(st) st.outerHTML=bqBadge(x.n);
+  const sol=card.querySelector('.bq-sol');
+  sol.innerHTML='<p class="bq-sh">'+ic('bulb')+'Solución explicada</p>'+x.sol+'<button class="btn btn-ghost btn-sm" type="button" data-bq-reset style="align-self:flex-start">Repetir este ejercicio</button>';
+  sol.hidden=false;
+  const pr=$('bqProg'); if(pr) pr.textContent=bqProg();
+}
+function bonusHtml(){
+  return '<div class="ls-head"><span style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge badge-accent">Fase 0</span><span class="badge">Bonus</span></span><h2>Bonus: física e ingeniería</h2></div>'+
+    '<p class="ls-paper">'+ic('bolt')+'<span><b>Enteros y potencias en física e ingeniería:</b> restar negativos, menos por menos, potencias con signo, valor numérico y potencias de 10. Primero, cuatro ejemplos explicados; después, diez ejercicios para ti.</span></p>'+
+    '<div class="ls-sec"><h3>Parte 1 · Ejemplos explicados</h3>'+BX.map(bxHtml).join('')+'</div>'+
+    '<div class="ls-sec" id="bonusEj"><h3>Parte 2 · Ahora tú</h3><p class="bq-intro">Hazlos en orden y en papel: escribe los pasos y <b>di por qué</b> haces cada uno. Luego pon aquí el resultado (solo el número) y pulsa «Comprobar». La explicación sale al corregir, nunca antes.</p><p class="bq-prog" id="bqProg">'+bqProg()+'</p>'+BQ.map(bqHtml).join('')+'</div>';
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-bx-next],[data-bx-all],[data-bq-check],[data-bq-reset],[data-bq-pm]'); if(!t) return;
+  if(t.hasAttribute('data-bx-next')||t.hasAttribute('data-bx-all')){
+    const b=t.closest('.bx'); const s=+b.dataset.step, n=b.querySelectorAll('.bx-steps li').length;
+    if(t.hasAttribute('data-bx-all')) bxSet(b,n+1); else bxSet(b,s>n?0:s+1);
+    const shown=s>n?null:(+b.dataset.step>n?b.querySelector('.bx-more'):b.querySelectorAll('.bx-steps li')[+b.dataset.step-1]);
+    if(shown&&shown.scrollIntoView) shown.scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'});
+    return;
+  }
+  const card=t.closest('.bq'); if(!card) return;
+  if(t.hasAttribute('data-bq-check')){ bqCheck(card); return; }
+  if(t.hasAttribute('data-bq-reset')){ const x=BQ.find(q=>q.n===+card.dataset.bq); card.outerHTML=bqHtml(x); const c=$('bq'+x.n); if(c){ c.scrollIntoView({block:'nearest'}); const i=c.querySelector('.bq-in,input'); if(i) i.focus({preventScroll:true}); } return; }
+  if(t.hasAttribute('data-bq-pm')){ const inp=t.parentNode.querySelector('.bq-in'); if(!inp||inp.disabled) return; const v=inp.value.trim(); inp.value=/^[-−]/.test(v)?v.slice(1):M+v; inp.focus(); return; }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.classList||!e.target.classList.contains('bq-in')) return;
+  e.preventDefault(); const card=e.target.closest('.bq'); const b=card&&card.querySelector('[data-bq-check]'); if(b&&!b.hidden) bqCheck(card);
+});
 let curLesson=null;
 function firstLesson(){ const w=WEEKS[Math.max(curWeek,1)-1]; return (w&&w.gen[0]&&LESSONS[w.gen[0]])?w.gen[0]:'neg'; }
-function showLesson(k){ if(!LESSONS[k]) k=firstLesson(); curLesson=k; $('lessonCard').innerHTML=lessonHtml(k,false); renderLessonList(); }
+function showLesson(k){ if(k==='bonus0'){ curLesson=k; $('lessonCard').innerHTML=bonusHtml(); renderLessonList(); return; } if(!LESSONS[k]) k=firstLesson(); curLesson=k; $('lessonCard').innerHTML=lessonHtml(k,false); renderLessonList(); }
 function renderLessonList(){
   let h='';
   [0,1,2].forEach(f=>{
     h+='<div class="tgroup"><p class="tg-h">Fase '+f+' · '+PHASES[f].name+'</p><div class="tchips">';
     topicsForFase(f).forEach(k=>{ if(!LESSONS[k]) return; const n=weekOfTopic(k);
       h+='<button class="tchip'+(curLesson===k?' on':'')+'" type="button" data-learn="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp">'+(PAPER[k]?'papel':'')+(n?' · S'+n:'')+'</span></button>'; });
+    if(f===0) h+='<button class="tchip'+(curLesson==='bonus0'?' on':'')+'" type="button" data-learn="bonus0"><span>Bonus: física e ingeniería</span><span class="tp">10 ejercicios</span></button>';
     h+='</div></div>';
   });
   h+='<div class="tgroup"><p class="tg-h">Fase 3 en adelante</p><div class="tchips"><button class="tchip" type="button" data-explain="'+Math.min(Math.max(curWeek,15),TOTAL)+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('spark')+'Explicación con Claude</span></button></div></div>';
