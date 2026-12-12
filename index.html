@@ -438,6 +438,28 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .ls-paper{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;background:var(--accent-soft);padding:10px 12px;border-radius:12px}
 .ls-paper .i{color:var(--accent-text);margin-top:2px;flex:none}
 
+/* Vídeo de Daniel Carreón en cada lección: no carga YouTube hasta que se pulsa */
+.ls-sec h3 .i{width:13px;height:13px;vertical-align:-2px;margin-right:6px}
+.vid{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.vid-box{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--border)}
+.vid-play{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;display:block}
+.vid-play img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .2s}
+.vid-play:hover img{filter:brightness(.8)}
+.vid-play:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.vid-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:8px;align-items:center;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:600 14px/1 var(--f-ui);white-space:nowrap}
+.vid-btn .i{width:22px;height:22px;fill:#fff;stroke:none}
+.vid-dur{position:absolute;right:8px;bottom:8px;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font:500 12px/1.2 var(--f-mono)}
+.vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-t{font-size:14.5px;font-weight:600;line-height:1.45}
+.vid-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.vid-note{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.55;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--fg);max-width:640px;box-sizing:border-box}
+.vid-note .i{width:16px;height:16px;color:var(--accent-text);flex:none;margin-top:2px}
+.vid-hint{font-size:13px;color:var(--muted)}
+.vid-links{display:flex;gap:8px;flex-wrap:wrap}
+.vid-links .i{width:14px;height:14px}
+.vid-none{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted)}
+.vid-none .i{width:14px;height:14px}
+
 /* Cimientos de cada lección */
 .cim{border:1px solid var(--border);border-radius:14px;background:var(--subtle)}
 .cim>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;-webkit-tap-highlight-color:transparent}
@@ -3110,6 +3132,29 @@ const CIM={
 };
 
 let cimOpen=true; try{ cimOpen=localStorage.getItem('mates-cim')!=='0'; }catch(e){}
+/* Vídeo de Daniel Carreón para cada lección (lista elegida y comprobada por el tutor) */
+const VID={"neg":{"tipo":"directo","id":"dayfz0ff1Mc","t":"SUMA Y RESTA DE NUMEROS ENTEROS MÉTODO DEBO Y TENGO Super facil - Para principiantes","fecha":"12 abr 2023","dur":"3:51","nota":"","p2":null},"mul":{"tipo":"directo","id":"szknLJ3G0kY","t":"LOS AMIGOS DE MIS AMIGOS - Regla de los signos - Superfácil para principiantes","fecha":"18 ago 2024","dur":"2:18","nota":"","p2":null},"jer":{"tipo":"directo","id":"enBEKjYHQ-I","t":"JERARQUIA DE LAS OPERACIONES Super facil, Para principaintes","fecha":"18 oct 2023","dur":"4:32","nota":"","p2":null},"mcm":{"tipo":"directo","id":"KDcIFLiiIXU","t":"MÍNIMO COMÚN MÚLTIPLO (MCM) Super Super super facil.","fecha":"22 nov 2023","dur":"7:29","nota":"","p2":null},"simp":{"tipo":"directo","id":"cb6axtQw7G0","t":"COMO SIMPLIFICAR FRACCIONES - Superfacil - Para principiantes","fecha":"23 abr 2026","dur":"10:35","nota":"","p2":null},"fsum":{"tipo":"directo","id":"vihxJo2Fo6I","t":"Aprende a SUMAR y RESTAR FRACCIONES con MCM","fecha":"25 sep 2026","dur":"26:29","nota":"Largo (26 min): puedes ir saltando a los ejemplos.","p2":null},"fmul":{"tipo":"directo","id":"8rF4M5jos2Y","t":"COMO MULTIPLICAR FRACCIONES - Super facil - para principiantes","fecha":"28 ene 2026","dur":"3:03","nota":"","p2":null},"fdiv":{"tipo":"directo","id":"prvhZXtfK0c","t":"LEY DEL SANDWICH División de fracciones - Superfacil - Para principiantes","fecha":"25 jun 2026","dur":"2:59","nota":"","p2":null},"comp":{"tipo":"directo","id":"dp8oGOQ0kcs","t":"COMPARAR Y ORDENAR NÚMEROS CON SIGNO | Superfácil - Para principiantes","fecha":"14 may 2025","dur":"3:39","nota":"","p2":null},"pot":{"tipo":"directo","id":"ainnlQ_Owq8","t":"TODAS LAS LEYES DE LOS EXPONENTES Super fácil - Para principiantes","fecha":"24 jul 2023","dur":"11:55","nota":"","p2":null},"raiz":{"tipo":"directo","id":"SPMASdxmyTk","t":"CÓMO HACER UNA RAIZ CUADRADA SIN CALCULADORA? -Super facil - Para principiantes","fecha":"3 oct 2023","dur":"9:25","nota":"","p2":null},"porc":{"tipo":"directo","id":"EZ4QZEUb5ls","t":"¿QUÉ ES UN PORCENTAJE Y CÓMO CALCULARLO? Super facil - Para principiantes","fecha":"10 ene 2024","dur":"4:22","nota":"","p2":null},"sust":{"tipo":"directo","id":"UtKbXTUMGnQ","t":"VALOR NUMÉRICO DE UN POLINOMIO Super facil -Para principiantes","fecha":"12 feb 2020","dur":"8:26","nota":"","p2":null},"mono":{"tipo":"directo","id":"y1n4QqylZqA","t":"MULTIPLICACIÓN DE MONOMIOS Super facil - Para principiantes","fecha":"13 ene 2026","dur":"9:18","nota":"","p2":null},"idn":{"tipo":"directo","id":"6xGq9M1XW0U","t":"BINOMIO AL CUADRADO (SUMA) - Super facil - Para principiantes","fecha":"18 may 2023","dur":"6:23","nota":"","p2":null},"ec1":{"tipo":"directo","id":"6Y2_dstRTfQ","t":"ECUACIONES LINEALES Super facil - Para principiantes","fecha":"7 nov 2023","dur":"7:16","nota":"","p2":null},"sis":{"tipo":"directo","id":"NXzVsTvmXTo","t":"Cómo plantear y resolver SISTEMAS DE ECUACIONES 2x2 - Curso - Parte1","fecha":"13 mar 2025","dur":"5:24","nota":"","p2":null},"ec2":{"tipo":"directo","id":"ZC67c5ar9mA","t":"ECUACIONES DE SEGUNDO GRADO POR FORMULA GENERAL Super facil -Para principiantes","fecha":"1 mar 2020","dur":"9:17","nota":"","p2":null},"pdiv":{"tipo":"directo","id":"bU9m3PF71Oo","t":"DIVISIÓN DE POLINOMIOS PARTE 1 Super facil - Para princnipiantes","fecha":"2 may 2023","dur":"4:14","nota":"","p2":null},"ruf":{"tipo":"relacionado","id":"ZPrTUwQQDk4","t":"DIVISÓN DE POLINOMIOS PARTE 2 Super facil - Para principiantes","fecha":"3 may 2023","dur":"5:45","nota":"No tiene vídeo de Ruffini. Ruffini es un atajo de la división de polinomios, que es lo que explica este.","p2":null},"fact":{"tipo":"directo","id":"CPKJA5CfBwk","t":"FACTORIZACIÓN POR FACTOR COMÚN Super facil - Para principiantes","fecha":"28 nov 2023","dur":"6:28","nota":"","p2":null},"falg":{"tipo":"relacionado","id":"CPKJA5CfBwk","t":"FACTORIZACIÓN POR FACTOR COMÚN Super facil - Para principiantes","fecha":"28 nov 2023","dur":"6:28","nota":"No tiene vídeo de fracciones algebraicas. Para simplificarlas, primero se saca factor común: eso explica este.","p2":null},"fasum":{"tipo":"relacionado","id":"micTohopTqo","t":"SUMA Y RESTA DE FRACCIONES USANDO Mínimo común múltiplo - Superfácil - Para principiantes","fecha":"25 ago 2025","dur":"26:01","nota":"No tiene vídeo con letras. Es lo mismo con números: el mcm se hace igual.","p2":null},"famul":{"tipo":"relacionado","id":"swr3NAW3D5k","t":"MULTIPLICACIÓN DE POLINOMIOS ALGEBRAICOS - Super facil - Para principiantes","fecha":"20 ene 2026","dur":"7:48","nota":"No tiene vídeo de fracciones algebraicas. Este explica cómo multiplicar expresiones con letras.","p2":null},"radp":{"tipo":"directo","id":"grsKn95Yw_s","t":"MULTIPLICACIÓN DE RADICALES CON EL MISMO ÍNDICE Super facil - Para principiantes","fecha":"13 mar 2023","dur":"9:08","nota":"","p2":null},"racio":{"tipo":"relacionado","id":"Eqxx5gYau1Q","t":"DIVISIÓN DE RADICALES CON EL MISMO ÍNDICE Super facil - Para principiantes","fecha":"15 mar 2023","dur":"6:51","nota":"No tiene vídeo de racionalizar. Este explica las raíces en una división, el paso previo.","p2":null},"ecx":{"tipo":"relacionado","id":"ZC67c5ar9mA","t":"ECUACIONES DE SEGUNDO GRADO POR FORMULA GENERAL Super facil -Para principiantes","fecha":"1 mar 2020","dur":"9:17","nota":"No tiene vídeo de estas ecuaciones. Una bicuadrada, al cambiar t = x², se resuelve con la fórmula general de este vídeo.","p2":null},"inec":{"tipo":"directo","id":"gMDAtLLW5lM","t":"INECUACIONES DE PRIMER GRADO pte1 Super facil - Para principiantes","fecha":"21 feb 2022","dur":"5:40","nota":"","p2":"Uu5DD5gW8H0"},"log":{"tipo":"directo","id":"q4MftG2Xu_M","t":"¿QUÉ SON LOS LOGARITMOS? Super fácil - Para principiantes","fecha":"14 nov 2024","dur":"6:16","nota":"","p2":null},"logp":{"tipo":"relacionado","id":"kcWwLcvb2-4","t":"LOGARITMOS Super fácil - Para principiantes","fecha":"5 dic 2022","dur":"5:31","nota":"No tiene vídeo solo de propiedades. Este repasa los logaritmos.","p2":null},"grad":{"tipo":"directo","id":"TJu_rWIZ4-Q","t":"¡Sistemas de medida angular!","fecha":"23 nov 2022","dur":"0:32","nota":"Vídeo corto (Short) de 32 s: es el único que tiene sobre esto.","p2":null},"trig":{"tipo":"directo","id":"bBBcKPEx0N4","t":"¿QUE ES LA TRIGONOMETRÍA? Super facil - para principiantes","fecha":"22 sep 2021","dur":"2:56","nota":"","p2":null},"trit":{"tipo":"directo","id":"8zVW0U2jn8U","t":"FUNCIONES TRIGONOMETRICAS Super facil | Para principiantes | Encontrar medida del angulo","fecha":"4 jun 2018","dur":"13:27","nota":"","p2":null},"fdom":{"tipo":"ninguno"},"recta":{"tipo":"directo","id":"TO-cXk8UckA","t":"PENDIENTE DE UNA RECTA A PARTIR DE DOS PUNTOS Super facil - Para principiantes","fecha":"4 sep 2023","dur":"7:11","nota":"","p2":null},"parab":{"tipo":"directo","id":"W_QWaDzdVyo","t":"GRAFICAR ECUACIÓN CUADRATICA PT1 Super facil - Para principiantes","fecha":"21 mar 2022","dur":"8:56","nota":"","p2":"g0Hn_axLLV8"},"fexp":{"tipo":"ninguno"}};
+function vidHtml(k){
+  const v=VID[k]; if(!v) return '';
+  if(v.tipo==='ninguno') return '<p class="vid-none">'+ic('play')+'Daniel Carreón no tiene vídeo de este tema.</p>';
+  const t=escH(v.t), yt='https://www.youtube.com/watch?v=';
+  return '<div class="ls-sec"><h3>'+ic('play')+'Vídeo: Daniel Carreón</h3>'+
+    (v.tipo==='relacionado'?'<p class="vid-note">'+ic('alert')+'<span>'+escH(v.nota)+'</span></p>':'')+
+    '<div class="vid"><div class="vid-box"><button class="vid-play" type="button" data-vid="'+v.id+'" data-vid-t="'+t+'" aria-label="Ver el vídeo: '+t+'">'+
+      '<img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">'+
+      '<span class="vid-btn">'+ic('play')+'Ver el vídeo</span><span class="vid-dur">'+v.dur+'</span></button></div>'+
+    '<div><p class="vid-t">'+t+'</p><p class="vid-sub">Daniel Carreón · '+v.dur+' · '+v.fecha+'</p>'+(v.tipo!=='relacionado'&&v.nota?'<p class="vid-hint">'+escH(v.nota)+'</p>':'')+'</div>'+
+    '<div class="vid-links"><a class="btn btn-ghost btn-sm" href="'+yt+v.id+'" target="_blank" rel="noopener">'+ic('ext')+'Abrir en YouTube</a>'+
+      (v.p2?'<a class="btn btn-ghost btn-sm" href="'+yt+v.p2+'" target="_blank" rel="noopener">'+ic('ext')+'Parte 2</a>':'')+'</div></div></div>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-vid]'); if(!b) return;
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.vid+'?autoplay=1&rel=0';
+  f.title=b.dataset.vidT; f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+  b.replaceWith(f); f.focus();
+});
 function cimHtml(k){
   const C=CIM[k]; if(!C) return '';
   const part=(icon,t,txt)=>'<div class="cim-i"><p class="cim-h">'+ic(icon)+t+'</p><p>'+txt+'</p></div>';
@@ -3130,6 +3175,7 @@ function lessonHtml(k,compact){
     paper+
     '<div class="ls-sec"><h3>La idea</h3><p>'+L.idea+'</p></div>'+
     cimHtml(k)+
+    vidHtml(k)+
     '<div class="ls-sec"><h3>Método paso a paso</h3>'+steps+'</div>'+
     '<div class="ls-sec"><h3>Ejemplo resuelto</h3>'+ej+'</div>'+
     bonusIn(k)+

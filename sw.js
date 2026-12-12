@@ -19,6 +19,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // Vídeos de YouTube: siempre de la red, sin guardar copia.
+  if (/(^|\.)(ytimg\.com|youtube\.com|youtube-nocookie\.com|googlevideo\.com)$/.test(url.hostname)) return;
   const isPage = url.origin === location.origin &&
     (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html') || url.pathname.endsWith('historial.json'));
 
