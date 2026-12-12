@@ -461,16 +461,70 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 /* Bonus de física e ingeniería */
 .bx,.bq{display:flex;flex-direction:column;gap:12px;border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--panel)}
 .bx [hidden],.bq [hidden]{display:none!important}
+.bx{gap:14px}
 .bx-tag{display:flex;gap:6px;align-items:center;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
 .bx-tag .i{width:14px;height:14px;flex:none}
 .bx-t{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
-.bx>p{font-size:14.5px;line-height:1.65;max-width:70ch}
-.bx .stage.sm{min-height:84px}
-.bx-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.6}
-.bx-fin{font-weight:500}
-.bx-more{display:flex;flex-direction:column;gap:10px}
-.bx-more .cim-i{background:var(--subtle)}
-.bx-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bx-s{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--border);animation:bxIn .25s ease both}
+@keyframes bxIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.bx-sh{margin:0;font-size:13.5px;font-weight:600;color:var(--accent-text);line-height:1.35}
+.bx-s>p{font-size:15px;line-height:1.7;max-width:70ch}
+.bx-dat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.bx-dat li{position:relative;padding:8px 12px 8px 28px;background:var(--subtle);border-radius:10px;font-size:14.5px;line-height:1.6}
+.bx-dat li::before{content:"";position:absolute;left:12px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.bx-words{font-size:15px;line-height:1.6;font-weight:500;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;max-width:70ch}
+ul.bx-words{list-style:none;margin:0;display:flex;flex-direction:column;gap:4px}
+.bx .stage.bx-f{min-height:0;flex-direction:column;gap:6px;padding:14px 12px}
+.bx-f .ex-q{font-size:clamp(20px,3.8vw,27px)}
+.bx-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bx-fig svg{width:100%;max-width:260px;height:auto;overflow:visible}
+.bx-fig figcaption{font-size:12.5px;color:var(--muted);text-align:center}
+.bx-fig .q0{fill:var(--subtle);stroke:var(--border-strong);stroke-width:1.5}
+.bx-fig .q1{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.bx-fig .q2{fill:var(--accent);fill-opacity:.35;stroke:var(--accent);stroke-width:1.5}
+.bx-fig .ln{fill:none;stroke:var(--accent);stroke-width:1.5}
+.bx-fig text{fill:var(--fg);font-family:var(--f-math);text-anchor:middle}
+.bx-fig .ft{font-size:15px;font-style:italic;fill:var(--muted)}
+.bx-fig .fb{font-size:22px}
+.bx-fig .fs{font-size:15px}
+.bx-fig .fu{font-family:var(--f-ui);font-size:12.5px}
+.bx-fig .st{text-anchor:start}
+.bx-tab{min-width:0;width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:12px;font-size:14.5px;counter-reset:bxr}
+.bx-tab th,.bx-tab td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.55}
+.bx-tab thead th{background:var(--subtle);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 14px}
+.bx-tab thead th:first-child{border-top-left-radius:11px}
+.bx-tab thead th:last-child{border-top-right-radius:11px}
+.bx-tab tbody tr{counter-increment:bxr}
+.bx-tab tbody th{position:relative;padding-left:46px;font-size:14.5px;font-weight:500;color:var(--fg);background:none;width:32%}
+.bx-tab tbody th::before{content:counter(bxr);position:absolute;left:14px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font:600 11.5px/1 var(--f-mono)}
+.bx-tab td:last-child{font-weight:600}
+.bx-tab .m{font-size:1.15em}
+@media (min-width:601px){.bx-tab tbody tr:last-child>*{border-bottom:0}}
+@media (max-width:600px){
+  .bx-tab,.bx-tab tbody,.bx-tab tr,.bx-tab th,.bx-tab td{display:block}
+  .bx-tab thead{display:none}
+  .bx-tab{border:0;border-radius:0}
+  .bx-tab tbody{display:flex;flex-direction:column;gap:8px}
+  .bx-tab tr{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .bx-tab tbody th{width:auto;background:var(--subtle);padding:9px 12px 9px 44px}
+  .bx-tab tbody th::before{left:12px}
+  .bx-tab td{padding:8px 12px}
+  .bx-tab td::before{content:attr(data-l);display:block;font:600 10.5px/1.5 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .bx-tab td:last-child,.bx-tab td:has(+td:empty){border-bottom:0}
+  .bx-tab td:empty{display:none}
+}
+.bx-ok,.bx-ko,.bx-pt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px}
+.bx-ok{background:var(--green-soft);box-shadow:inset 3px 0 0 var(--green)}
+.bx-ko{background:var(--red-soft);box-shadow:inset 3px 0 0 var(--red)}
+.bx-pt{background:var(--subtle)}
+.bx-ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;flex:none;margin-top:1px}
+.bx-ic.ok{background:var(--green)}
+.bx-ic.ko{background:var(--red)}
+.bx-ic .i{width:14px;height:14px;stroke-width:3}
+.bx-ic.sm{width:18px;height:18px;margin:0 1px;vertical-align:-3px}
+.bx-ic.sm .i{width:11px;height:11px}
+.bx-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);margin:10px 9px 0}
+.bx-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:4px}
 .bx-c{font-size:12.5px;color:var(--muted);font-family:var(--f-mono)}
 .bx-ctl [data-bx-all]{margin-left:auto}
 .bq{scroll-margin-top:96px}
@@ -485,7 +539,8 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .bq-q{font-size:14.5px;line-height:1.65;max-width:70ch}
 .bq-parts{display:flex;flex-direction:column;gap:14px}
 .bq-p{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
-.bq-l{font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:flex-start;padding:0;line-height:1.45}
+.bq-l{font-size:13.5px;font-weight:600;display:block;padding:0;line-height:1.5}
+.bq-l.bq-th{display:flex;gap:6px;align-items:flex-start}
 .bq-l .i{width:15px;height:15px;color:var(--accent-text);flex:none;margin-top:2px}
 .bq-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bq-f .m{font-size:18px}
@@ -498,8 +553,10 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .bq-pm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .bq-pm:disabled{opacity:.4;cursor:default}
 .bq-u{font-size:14px;color:var(--muted)}
+.bq-u .m{font-size:1.1em;color:var(--fg)}
 .bq-o{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;line-height:1.45;cursor:pointer;background:var(--panel)}
 .bq-o input{margin:3px 0 0;accent-color:var(--accent);flex:none}
+.bq-o .m{font-size:1.15em}
 .bq-o.right{border-color:var(--green);background:var(--green-soft)}
 .bq-o.wrong{border-color:var(--red);background:var(--red-soft)}
 .bq-mc .bq-o+.bq-o{margin-top:6px}
@@ -518,6 +575,7 @@ td .when{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .bq-sol .bq-sh{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);line-height:1.3}
 .bq-sh .i{width:15px;height:15px;flex:none}
 @media (max-width:560px){.bx,.bq{padding:14px}.bx-ctl [data-bx-all]{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.bx-s{animation:none}}
 
 /* Examen final y repaso de fallos */
 .exam-bar{padding:12px 18px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--border);background:var(--subtle)}
@@ -3078,47 +3136,257 @@ function lessonHtml(k,compact){
     '<div class="ls-sec"><h3>Error típico</h3>'+er+'</div>'+
     '<div class="today-actions"><button class="btn btn-primary" type="button" data-practice="'+k+'">'+ic('pen')+'Practicar este tema</button><a class="btn btn-secondary" href="'+ytUrl(TOPICS[k].name+' explicacion matematicas')+'" target="_blank" rel="noopener">'+ic('play')+'Vídeos</a>'+nextLessonBtn(k)+'</div>';
 }
-/* Bonus F0: física e ingeniería (contenido del tutor, cuentas comprobadas) */
+/* Bonus de física e ingeniería (contenido del tutor, cuentas comprobadas con SymPy).
+   Cada ejemplo tiene 6 partes: pasa, datos, f3 (fórmula en palabras), f4 (tabla Paso | Cuenta | Resultado),
+   f5 (¿tiene sentido?: «✅ …», «❌ …», «• …» o párrafo) e hist. */
+const R2=rad('2'), SUP2='<sup>2</sup>';
+const FIG_PLACA='<svg viewBox="0 0 230 222" role="img" aria-label="Cuadrado grande partido en cuatro trozos: el cuadrado original a², dos tiras ab y un cuadradito b² en la esquina">'+
+  '<text x="95" y="14" class="ft">a</text><text x="190" y="14" class="ft">b</text><text x="6" y="100" class="ft">a</text><text x="6" y="194" class="ft">b</text>'+
+  '<rect x="20" y="22" width="150" height="150" class="q0"/><rect x="170" y="22" width="40" height="150" class="q1"/><rect x="20" y="172" width="150" height="40" class="q1"/><rect x="170" y="172" width="40" height="40" class="q2"/>'+
+  '<text x="95" y="103" class="fb">a²</text><text x="190" y="103" class="fs">ab</text><text x="95" y="197" class="fs">ab</text><text x="190" y="197" class="fs">b²</text></svg>'+
+  '<figcaption>Dibujo sin escala: en la placa de verdad, las tiras son finísimas.</figcaption>';
+const FIG_CINTA='<svg viewBox="0 0 270 160" role="img" aria-label="Triángulo rectángulo: la cinta de 8 m es la hipotenusa, inclinada 30 grados; la altura es el lado vertical y el suelo, el horizontal">'+
+  '<polygon points="24,132 224,132 224,17" class="q1"/><path d="M212 132V120H224" class="ln"/><path d="M58 132A34 34 0 0 0 53.4 115" class="ln"/>'+
+  '<text x="66" y="126" class="fu st">30°</text>'+
+  '<text x="112" y="64" class="fu" transform="rotate(-30 112 64)">cinta: 8 m</text>'+
+  '<text x="232" y="80" class="fu st">altura</text><text x="124" y="152" class="fu">suelo</text></svg>';
 const BX=[
- {id:1,lesson:'sust',t:'Ejemplo 1 · La pelota: ¿por qué el cuadrado solo afecta a la t?',
-  sit:'<b>Situación.</b> Lanzas una pelota hacia arriba a 10 m/s desde la mano, a 2 m del suelo. Su altura en metros a los t segundos es:',
-  f:'h(t) = −5t<sup>2</sup> + 10t + 2',
-  trozos:['<b>+2</b>: la altura de salida (tu mano).','<b>+10t</b>: el impulso; cada segundo subiría 10 m si nada tirase de ella.','<b>−5t<sup>2</sup></b>: la gravedad. El <b>menos</b> es porque te quita altura; el 5 es la mitad de g ≈ 10 m/s<sup>2</sup>.'],
-  pt:'Paso a paso, para t = 2 s:',
-  pasos:['Primero la potencia: '+mm('t<sup>2</sup> = 2 · 2 = 4')+'.','Luego por el número de delante: '+mm('−5 · 4 = −20')+'.','El impulso: '+mm('10 · 2 = 20')+'.','Sumas los trozos: '+mm('−20 + 20 + 2 = 2')+' m. La pelota ha vuelto a la altura de tu mano.'],
-  fin:'Con t = 1 s sale h = 7 m, que es el punto más alto.',
-  porque:'Lo que crece al cuadrado es el <b>tiempo</b>, no la gravedad. Si elevaras también el −5, te quedaría '+mm('(−5 · 2)<sup>2</sup> = 100')+', ¡positivo! La gravedad empujaría hacia arriba y la pelota no caería nunca. Es absurdo; por eso '+mm('−5t<sup>2</sup>')+' significa '+mm('−5 · (t · t)')+'.',
-  hist:'Hacia 1604, <b>Galileo</b> dejaba rodar bolas por planos inclinados para que fueran lo bastante lentas como para medirlas. Vio que en 1 s recorrían 1 unidad, en 2 s 4 unidades y en 3 s 9 unidades: la distancia crece con el <b>cuadrado del tiempo</b>. Lo publicó en 1638, en los <i>Discorsi</i>.'},
- {id:2,lesson:'pot',t:'Ejemplo 2 · La resistencia que se calienta: (−3)<sup>2</sup> no es −3<sup>2</sup>',
-  sit:'<b>Situación.</b> Por una resistencia de 10 Ω circula una corriente I = −3 A. El menos solo dice que la corriente va al revés de la flecha que dibujaste en el esquema. La potencia que se convierte en calor es:',
-  f:'P = I<sup>2</sup> · R',
-  pt:'Paso a paso:',
-  pasos:['Sustituye el negativo <b>entre paréntesis</b>: '+mm('P = (−3)<sup>2</sup> · 10')+'.','Potencia: '+mm('(−3)<sup>2</sup> = (−3) · (−3) = 9')+'. Menos por menos, más.','Por la resistencia: '+mm('9 · 10 = 90')+' W.'],
-  porque:'Una resistencia se calienta pase la corriente en un sentido o en el otro. Una tostadora funciona con corriente alterna de 50 Hz, que cambia de sentido 100 veces por segundo, y tuesta igual. Si escribieras '+mm('−3<sup>2</sup> · 10 = −90')+' W, la resistencia se <i>enfriaría</i> y <i>produciría</i> energía: imposible. Por eso, al sustituir un número negativo, <b>siempre entre paréntesis</b>.',
-  hist:'<b>Georg Ohm</b> publicó en 1827 la relación entre tensión, corriente y resistencia. En 1841, <b>James Joule</b> midió que el calor que da un cable es proporcional al <b>cuadrado</b> de la corriente. Ese cuadrado es justo el I<sup>2</sup> de la fórmula.'},
- {id:3,lesson:'neg',t:'Ejemplo 3 · Del congelador a la cocina: restar un negativo',
-  sit:'<b>Situación.</b> Sacas un helado del congelador, que está a −18 °C, y lo dejas en la cocina, a 22 °C. ¿Cuántos grados tiene que subir para ponerse a temperatura ambiente?',
-  f:'ΔT = T<sub>final</sub> − T<sub>inicial</sub> = 22 − (−18)',
-  pt:'Paso a paso:',
-  pasos:['Restar un negativo es sumar: '+mm('22 − (−18) = 22 + 18')+'.',mm('22 + 18 = 40')+' °C.'],
-  porque:'Míralo en el termómetro: del −18 al 0 hay 18 grados, y del 0 al 22, otros 22. En total, 40. Es la misma idea que el saldo: quitarte una deuda de 18 € es ganar 18 €. Y en ingeniería, los incrementos (Δ) siempre se calculan igual, <i>final menos inicial</i>, aunque alguno sea negativo.',
-  hist:'<b>Anders Celsius</b> propuso su escala en 1742, ¡al revés que hoy: 0 era el agua hirviendo y 100 el hielo! Poco después se le dio la vuelta. Gracias a eso, «bajo cero» se escribe con números negativos.'},
- {id:4,lesson:'pot',t:'Ejemplo 4 · Miliamperios y kilohmios: potencias de 10',
-  sit:'<b>Situación.</b> En un circuito con un LED, la corriente es I = 2 mA y la resistencia R = 4 kΩ. ¿Qué tensión cae en la resistencia? (Ley de Ohm: V = I · R.)',
-  f:'V = I · R',
-  pt:'Paso a paso:',
-  pasos:['Traduce los prefijos: mili = '+mm('10<sup>−3</sup>')+' y kilo = '+mm('10<sup>3</sup>')+'. Así, '+mm('I = 2 · 10<sup>−3</sup>')+' A y '+mm('R = 4 · 10<sup>3</sup>')+' Ω.','Multiplica los números por un lado y las potencias por otro: '+mm('V = (2 · 4) · (10<sup>−3</sup> · 10<sup>3</sup>)')+'.','Las potencias de la misma base se multiplican <b>sumando exponentes</b>: '+mm('10<sup>−3</sup> · 10<sup>3</sup> = 10<sup>−3+3</sup> = 10<sup>0</sup> = 1')+'.',mm('V = 8 · 1 = 8')+' V.'],
-  porque:mm('10<sup>−3</sup>')+' es dividir entre 1000 y '+mm('10<sup>3</sup>')+' es multiplicar por 1000: se anulan. Es la misma regla que '+mm('3<sup>4</sup> · 3<sup>5</sup> = 3<sup>9</sup>')+': cuentas cuántos factores hay en total. Gracias a esto, un electrónico calcula mA × kΩ = V de cabeza.',
-  hist:'Los prefijos kilo- y mili- nacieron con el <b>sistema métrico</b>, en Francia, en 1795, para acabar con el lío de medidas distintas en cada pueblo. En 1960 se convirtieron en el <b>Sistema Internacional (SI)</b> que usan hoy todos los ingenieros.'}
+ /* ---------- Fase 0 ---------- */
+ {fase:0,n:1,lesson:['sust'],t:'La pelota que lanzas hacia arriba',
+  pasa:'Lanzas una pelota hacia arriba. Primero sube, cada vez más despacio, y luego cae. Queremos saber a qué altura está en cada momento.',
+  datos:['La lanzas desde tu mano, a <b>2 metros</b> del suelo.','La lanzas a <b>10 metros por segundo</b> hacia arriba.','La gravedad tira de ella hacia abajo. Por eso, en la fórmula, ese trozo lleva un <b>menos</b>.',mm('t')+' es el tiempo que ha pasado desde que la lanzas, en segundos.'],
+  f3:{words:'altura = (lo que baja por la gravedad) + (lo que sube por el impulso) + (la altura de tu mano)',f:'h(t) = −5t'+SUP2+' + 10t + 2'},
+  f4:{h:' (a los 2 segundos, '+mm('t = 2')+')',rows:[
+   ['Primero, la potencia',mm('t'+SUP2+' = 2 · 2'),mm('4')],
+   ['Por el número de delante',mm('−5 · 4'),mm('−20')+' (baja 20 m)'],
+   ['El impulso',mm('10 · 2'),mm('20')+' (sube 20 m)'],
+   ['Sumar los trozos',mm('−20 + 20 + 2'),mm('2')+' m']]},
+  f5:['Sí: a los 2 segundos la pelota ha vuelto a tu mano, a 2 m.',
+   '✅ El cuadrado solo afecta a la '+mm('t')+': lo que crece al cuadrado es el <b>tiempo</b>, no la gravedad.',
+   '❌ Si elevaras también el '+mm('−5')+': '+mm('(−5 · 2)'+SUP2+' = 100')+', ¡positivo! La gravedad empujaría hacia arriba y la pelota no caería nunca.'],
+  hist:'Hacia 1604, Galileo dejaba rodar bolas por rampas y medía cuánto avanzaban. Vio que en el doble de tiempo recorrían el cuádruple: el tiempo va <b>al cuadrado</b>. Lo publicó en 1638.'},
+ {fase:0,n:2,lesson:['pot'],t:'La estufa eléctrica',
+  pasa:'Una estufa eléctrica tiene dentro un hilo de metal. Cuando pasa electricidad por él, se calienta. Ese hilo se llama <b>resistencia</b>. Cuanta más electricidad pasa, más calienta.',
+  datos:['<b>Corriente</b> (cuánta electricidad pasa), en amperios (A): el aparato marca <b>−3 A</b>.','¿Por qué el menos? Porque lo conectaste al revés: la electricidad va en el sentido contrario al que pensabas. Es como un coche marcha atrás: va igual de rápido, solo que hacia el otro lado.','<b>Resistencia</b> del hilo, en ohmios (Ω): <b>10 Ω</b>.'],
+  f3:{words:'calor = corriente × corriente × resistencia',f:'P = I'+SUP2+' · R',post:mm('P')+' es el calor que da cada segundo, en vatios (W). '+mm('I')+' es la corriente y '+mm('R')+', la resistencia.'},
+  f4:{rows:[
+   ['Corriente × corriente',mm('(−3) · (−3)'),mm('9')+' (menos por menos, más)'],
+   ['Por la resistencia',mm('9 · 10'),mm('90')+' W']]},
+  f5:['90 W es lo que gasta una bombilla antigua. Y si conectas una estufa al revés, ¿enfría? No, calienta igual. Por eso el '+mm('−3')+' va <b>entre paréntesis</b>:',
+   '✅ '+mm('(−3)'+SUP2+' = 9')+': calienta.',
+   '❌ '+mm('−3'+SUP2+' = −9')+': «enfriaría». Absurdo.'],
+  hist:'En 1841, el inglés James Joule midió el calor de cables con distinta corriente. Vio que si doblas la corriente, el calor no se dobla: <b>se multiplica por 4</b>. Por eso va al cuadrado.'},
+ {fase:0,n:3,lesson:['neg'],t:'Del congelador a la cocina',
+  pasa:'Sacas un helado del congelador y lo dejas en la cocina. Se va calentando hasta estar a la temperatura de la cocina. ¿Cuántos grados tiene que subir?',
+  datos:['En el congelador está a <b>−18 °C</b>: el menos significa <b>bajo cero</b>.','La cocina está a <b>22 °C</b>.'],
+  f3:{words:'lo que sube = temperatura final − temperatura inicial',f:'ΔT = 22 − (−18)',post:'('+mm('Δ')+', «delta», significa «cuánto cambia».)'},
+  f4:{rows:[
+   ['Restar un negativo es sumar',mm('22 − (−18)'),mm('22 + 18')],
+   ['Sumar',mm('22 + 18'),mm('40')+' °C']]},
+  f5:['Míralo en un termómetro: del '+mm('−18')+' al '+mm('0')+' sube 18 grados, y del '+mm('0')+' al '+mm('22')+', otros 22. En total, 40.',
+   '✅ '+mm('22 − (−18) = 40')+': quitarle 18 grados de frío es ganar 18 grados.',
+   '❌ '+mm('22 − 18 = 4')+': como si el helado ya estuviera casi a la temperatura de la cocina. Falso.'],
+  hist:'Anders Celsius inventó su escala en 1742, ¡al revés que hoy: 0 era el agua hirviendo y 100 el hielo! Poco después se le dio la vuelta, y «bajo cero» pasó a escribirse con negativos.'},
+ {fase:0,n:4,lesson:['pot'],t:'La resistencia del LED: miliamperios por kilohmios',
+  pasa:'Un LED es una lucecita. Para que no se queme, se pone delante una resistencia que frena la electricidad. Queremos saber cuántos voltios «se come» esa resistencia.',
+  datos:['<b>Corriente:</b> 2 mA (miliamperios). <i>Mili</i> significa «entre mil»: '+mm('2 mA = 2 · 10<sup>−3</sup>')+' A.','<b>Resistencia:</b> 4 kΩ (kilohmios). <i>Kilo</i> significa «por mil»: '+mm('4 kΩ = 4 · 10<sup>3</sup> Ω')+'.'],
+  f3:{words:'voltios = corriente × resistencia (ley de Ohm)',f:'V = I · R'},
+  f4:{rows:[
+   ['Números por un lado',mm('2 · 4'),mm('8')],
+   ['Potencias por otro (se suman los exponentes)',mm('10<sup>−3</sup> · 10<sup>3</sup> = 10<sup>−3+3</sup>'),mm('10<sup>0</sup> = 1')],
+   ['Juntar',mm('8 · 1'),mm('8')+' V']]},
+  f5:['«Entre mil» y «por mil» se anulan. Por eso un electricista hace mA × kΩ = V de cabeza: '+mm('2 × 4 = 8')+' V.',
+   '✅ '+mm('10<sup>−3</sup> · 10<sup>3</sup> = 10<sup>0</sup> = 1')+'.',
+   '❌ '+mm('10<sup>−3</sup> · 10<sup>3</sup> = 10<sup>−9</sup>')+': si multiplicas los exponentes en vez de sumarlos, sale una tensión mil millones de veces más pequeña.'],
+  hist:'Los prefijos <i>kilo</i> y <i>mili</i> nacieron con el sistema métrico, en Francia, en 1795, para acabar con las medidas distintas de cada pueblo. Hoy son el Sistema Internacional (1960).'},
+
+ /* ---------- Fase 1 ---------- */
+ {fase:1,n:1,lesson:['mono'],t:'El alargador que se quema (monomios)',
+  pasa:'Un alargador es un cable con enchufes. Si enchufas demasiadas cosas a la vez, el cable se calienta y puede quemarse. ¿Por qué tanto, si solo has «doblado» lo que enchufas?',
+  datos:['<b>Corriente</b> (cuánta electricidad pasa por el cable), en amperios (A): primero <b>10 A</b>; luego enchufas el doble de aparatos y pasan <b>20 A</b>.','<b>Resistencia</b> del cable (cuánto frena a la electricidad), en ohmios: <b>0,5 Ω</b>.'],
+  f3:{words:'calor = corriente × corriente × resistencia',f:'P = I'+SUP2+' · R',post:mm('I'+SUP2+' · R')+' es un <b>monomio</b>: un número por una letra elevada a algo.'},
+  f4:{rows:[
+   ['Con 10 A',mm('10'+SUP2+' · 0,5 = 100 · 0,5'),mm('50')+' W'],
+   ['Con 20 A',mm('20'+SUP2+' · 0,5 = 400 · 0,5'),mm('200')+' W'],
+   ['En general, doblar la corriente',mm('(2I)'+SUP2+' = 2'+SUP2+' · I'+SUP2),mm('4I'+SUP2)+': <b>4 veces</b> más calor']]},
+  f5:['Sí, y es peligroso: doblas lo que enchufas y el cable se calienta <b>4 veces</b> más, no 2.',
+   '✅ '+mm('(2I)'+SUP2+' = 4I'+SUP2)+': el exponente afecta al 2 y a la '+mm('I')+', porque están dentro del paréntesis.',
+   '❌ '+mm('(2I)'+SUP2+' = 2I'+SUP2)+': pensarías que solo se calienta el doble y te confiarías.',
+   'Por eso los cables y los fusibles llevan escrito el máximo de amperios.'],
+  hist:'Fue James Joule, en 1841, quien midió que el calor crece con el <b>cuadrado</b> de la corriente. Escribir las potencias con el numerito arriba ('+mm('x'+SUP2)+') lo popularizó Descartes en 1637.'},
+ {fase:1,n:2,lesson:['idn'],t:'La placa que se dilata (identidades notables)',
+  pasa:'Una placa de metal cuadrada se calienta y crece un poquito por cada lado. ¿Cuánto crece su superficie?',
+  datos:['Lado al principio: <b>10 cm</b>.','Lo que crece cada lado: <b>0,1 cm</b>. El lado nuevo mide '+mm('10 + 0,1')+'.'],
+  f3:{words:'superficie de un cuadrado = lado × lado. Con la identidad notable:',f:'(a + b)'+SUP2+' = a'+SUP2+' + 2ab + b'+SUP2,
+   post:'<b>Dibújalo:</b> el cuadrado grande se parte en 4 trozos: el cuadrado original ('+mm('a'+SUP2)+'), dos tiras finas a los lados ('+mm('ab')+' y '+mm('ab')+') y un cuadradito minúsculo en la esquina ('+mm('b'+SUP2)+').',fig:FIG_PLACA},
+  f4:{h:' ('+mm('a = 10')+', '+mm('b = 0,1')+')',rows:[
+   ['Cuadrado original',mm('a'+SUP2+' = 10'+SUP2),mm('100')+' cm'+SUP2],
+   ['Las dos tiras',mm('2ab = 2 · 10 · 0,1'),mm('2')+' cm'+SUP2],
+   ['El cuadradito de la esquina',mm('b'+SUP2+' = 0,1'+SUP2),mm('0,01')+' cm'+SUP2],
+   ['Sumar',mm('100 + 2 + 0,01'),mm('102,01')+' cm'+SUP2]]},
+  f5:['Casi todo lo que crece son <b>las dos tiras</b> (2 cm'+SUP2+'). El cuadradito ('+mm('0,01')+') es tan pequeño que los ingenieros lo desprecian y usan '+mm('a'+SUP2+' + 2ab')+'.',
+   '✅ '+mm('(a + b)'+SUP2+' = a'+SUP2+' + 2ab + b'+SUP2)+'.',
+   '❌ '+mm('(a + b)'+SUP2+' = a'+SUP2+' + b'+SUP2)+' daría '+mm('100,01')+': te olvidarías de las dos tiras, que son casi todo el crecimiento.'],
+  hist:'Euclides ya lo demostró hacia el 300 a. C., en el libro II de los <i>Elementos</i>, y lo hizo con este mismo dibujo de cuadrados y tiras, sin letras.'},
+ {fase:1,n:3,lesson:['ec1'],t:'La resistencia del LED (ecuaciones de primer grado)',
+  pasa:'Quieres encender un LED con una pila. Si lo conectas directamente, se quema. Hay que poner delante una resistencia, pero ¿de cuántos ohmios?',
+  datos:['La pila da <b>9 V</b> (voltios: la «fuerza» de la electricidad).','El LED gasta <b>2 V</b> para encenderse.','El LED quiere una corriente de <b>0,02 A</b> (20 mA).','La resistencia '+mm('R')+' es lo que no sabemos: la <b>incógnita</b>.'],
+  f3:{words:'los voltios de la pila = los del LED + los de la resistencia (corriente × '+mm('R')+')',f:'9 = 2 + 0,02 · R'},
+  f4:{pre:'Piensa en una <b>balanza</b>: lo que hagas a un lado, hazlo al otro.',rows:[
+   ['Quitar 2 a los dos lados',mm('9 − 2 = 0,02 · R'),mm('7 = 0,02 · R')],
+   ['Dividir los dos lados entre 0,02',mm('7 : 0,02'),mm('R = 350')+' Ω']]},
+  f5:['Compruébalo: '+mm('2 + 0,02 · 350 = 2 + 7 = 9')+' V. La balanza cuadra.',
+   '✅ Quitar 2 a los dos lados.',
+   '❌ Quitarlo solo a un lado: la balanza se desequilibra y la '+mm('R')+' sale mal; el LED se quema o no se enciende.'],
+  hist:'Hacia el año 820, al-Juarismi escribió en Bagdad un libro para resolver estas ecuaciones. Su técnica <i>al-jabr</i> («recomponer») le dio nombre al <b>álgebra</b>, y su propio nombre, a la palabra <b>algoritmo</b>.'},
+ {fase:1,n:4,lesson:['sis'],t:'El agua de la ducha (sistemas de ecuaciones)',
+  pasa:'Un termo mezcla agua caliente y fría para que la ducha salga templada. ¿Cuánta de cada una hace falta?',
+  datos:['Quieres <b>100 litros</b> a <b>30 °C</b>.','El agua caliente está a <b>60 °C</b> y la fría a <b>20 °C</b>.','Hay <b>dos</b> incógnitas: '+mm('x')+' = litros de caliente e '+mm('y')+' = litros de fría. Por eso hacen falta <b>dos</b> ecuaciones.'],
+  f3:{h:'3. Las fórmulas, en palabras',words:['Los litros suman 100: '+mm('x + y = 100')+'.','El «calor» de la mezcla es la suma del de cada agua (litros × grados): '+mm('60x + 20y = 30 · 100')+'.']},
+  f4:{rows:[
+   ['De la primera, despeja '+mm('y'),mm('y = 100 − x'),''],
+   ['Sustitúyela en la segunda',mm('60x + 20(100 − x) = 3000'),mm('60x + 2000 − 20x = 3000')],
+   ['Junta las '+mm('x'),mm('40x = 1000'),mm('x = 25')+' L de caliente'],
+   ['Vuelve a la primera',mm('y = 100 − 25'),mm('y = 75')+' L de fría']]},
+  f5:['30 °C está mucho más cerca de 20 que de 60, así que debe haber <b>mucha más agua fría</b>. Y así es: 75 L fría, 25 L caliente.',
+   'Compruébalo: '+mm('60 · 25 + 20 · 75')+' '+mm('= 1500 + 1500 = 3000')+' ✅.',
+   '❌ Mitad y mitad (50 y 50) daría 40 °C, no 30.'],
+  hist:'El libro chino <i>Los nueve capítulos</i> (hacia el s. I) ya resolvía sistemas colocando los números en una tabla de varillas. Es el mismo método que hoy usan los ordenadores.'},
+ {fase:1,n:5,lesson:['ec2'],t:'La pelota desde el balcón (ecuaciones de segundo grado)',
+  pasa:'Desde un balcón lanzas una pelota hacia arriba. Sube, baja y acaba en el suelo. ¿Cuántos segundos tarda en llegar al suelo?',
+  datos:['El balcón está a <b>25 m</b>.','La lanzas a <b>20 m/s</b> hacia arriba.','Su altura es '+mm('h(t) = −5t'+SUP2+' + 20t + 25')+'.','Llega al suelo cuando la altura es <b>0</b>.'],
+  f3:{words:'¿cuándo es la altura igual a cero?',f:'−5t'+SUP2+' + 20t + 25 = 0',post:'Hay una '+mm('t'+SUP2)+': es una ecuación de <b>segundo grado</b>.'},
+  f4:{rows:[
+   ['Dividir todo entre '+mm('−5')+' (más sencilla)',mm('t'+SUP2+' − 4t − 5 = 0'),''],
+   ['Fórmula: '+mm('t = '+frH('−b ± '+rad('b'+SUP2+' − 4ac'),'2a')),mm('t = '+frH('4 ± '+rad('16 + 20'),'2')),mm('t = '+frH('4 ± 6','2'))],
+   ['Con el +',mm(frH('4 + 6','2')),mm('t = 5')+' s'],
+   ['Con el −',mm(frH('4 − 6','2')),mm('t = −1')+' s']]},
+  f5:['Salen <b>dos</b> soluciones, porque una parábola cruza el suelo en dos puntos. Pero '+mm('t = −1')+' significa «1 segundo <b>antes</b> de lanzarla», y entonces la pelota no estaba en el aire.',
+   '✅ Respuesta: <b>5 segundos</b>.',
+   '❌ Quedarte con '+mm('−1')+' s, o dar las dos sin pensar: las matemáticas dan las soluciones, pero eres tú quien decide cuál tiene sentido en la realidad.'],
+  hist:'Hace casi 4000 años, los babilonios ya resolvían problemas de segundo grado en tablillas de barro. Al-Juarismi (hacia 820) explicó cómo hacerlo «completando un cuadrado» con un dibujo.'},
+
+ /* ---------- Fase 2 ---------- */
+ {fase:2,n:1,lesson:['fasum'],t:'Dos resistencias en paralelo',
+  pasa:'Conectas dos resistencias «en paralelo»: una al lado de la otra, para que la electricidad pueda ir por un camino <b>o</b> por el otro. Es como la salida de un cine con dos puertas: la gente sale más rápido que con una. ¿Cuánto frenan las dos juntas?',
+  datos:['Resistencia 1: '+mm('R<sub>1</sub> = 6 Ω')+' (ohmios: cuánto frena a la electricidad).','Resistencia 2: '+mm('R<sub>2</sub> = 3 Ω')+'.'],
+  f3:{words:'lo que <b>deja pasar</b> el conjunto = lo que deja pasar la 1 + lo que deja pasar la 2.',mid:'«Lo que deja pasar» es lo contrario de frenar: '+mm(frH(1,'R'))+'.',
+   f:[frH(1,'R')+' = '+frH(1,'R<sub>1</sub>')+' + '+frH(1,'R<sub>2</sub>'),'⟹ R = '+frH('R<sub>1</sub> · R<sub>2</sub>','R<sub>1</sub> + R<sub>2</sub>')],
+   post:'La segunda forma sale de <b>sumar las fracciones algebraicas</b> con denominador común '+mm('R<sub>1</sub>R<sub>2</sub>')+'.'},
+  f4:{rows:[
+   ['Producto arriba',mm('6 · 3'),mm('18')],
+   ['Suma abajo',mm('6 + 3'),mm('9')],
+   ['Dividir',mm('18 : 9'),mm('R = 2')+' Ω']]},
+  f5:['Sí: juntas frenan <b>menos que la más pequeña</b> (2 &lt; 3), igual que dos puertas dejan salir mejor que la mejor de ellas sola.',
+   '✅ '+mm(frH(1,6)+' + '+frH(1,3)+' = '+frH(1,6)+' + '+frH(2,6))+' '+mm('= '+frH(3,6)+' = '+frH(1,2))+', así que '+mm('R = 2')+'.',
+   '❌ '+mm(frH(1,6)+' + '+frH(1,3)+' = '+frH(2,9))+' (sumar numeradores y denominadores) daría 4,5 Ω, más que una de ellas sola. Imposible.'],
+  hist:'Gustav Kirchhoff publicó en 1845 las reglas de cómo se reparte la corriente en un circuito. De ellas sale esta fórmula.'},
+ {fase:2,n:2,lesson:['racio','radp'],t:'La tensión de casa (racionalizar)',
+  pasa:'La electricidad de un enchufe no es fija como la de una pila: sube hasta un máximo, baja, se hace negativa y vuelve a subir, una y otra vez. Para compararla con una pila se usa su <b>valor eficaz</b>: la tensión de una pila que calentaría lo mismo.',
+  datos:['<b>Valor de pico</b> (el máximo al que llega): <b>10 V</b>.','Regla: eficaz = pico dividido entre '+mm(R2)+', y '+mm(R2+' ≈ 1,414')+'.'],
+  f3:{words:'eficaz = pico : raíz de 2',f:'V<sub>ef</sub> = '+frH('V<sub>pico</sub>',R2)+' = '+frH('10',R2)},
+  f4:{pre:'Racionalizar es quitar la raíz de abajo.',rows:[
+   ['Multiplicar arriba y abajo por '+mm(R2),mm(frH('10 · '+R2,R2+' · '+R2)),mm(frH('10'+R2,'2'))+' (porque '+mm(R2+' · '+R2+' = 2')+')'],
+   ['Simplificar',mm(frH('10','2')+R2),mm('5'+R2)],
+   ['Con decimales',mm('5 · 1,414'),mm('≈ 7,07')+' V']]},
+  f5:['El eficaz es algo menos que el pico, porque la tensión no está siempre arriba. En casa pasa lo mismo: los <b>230 V</b> son el eficaz; el pico es '+mm('230 · '+R2+' ≈ 325')+' V.',
+   '✅ Multiplicar arriba <b>y</b> abajo por '+mm(R2)+': la fracción no cambia de valor.',
+   '❌ Multiplicar solo abajo: cambias el número.',
+   '¿Por qué racionalizar? Antes de las calculadoras, dividir entre 1,41421… a mano era horrible, y multiplicar era fácil.'],
+  hist:'Una tablilla babilónica de barro, la YBC 7289 (hacia 1800–1600 a. C.), ya da '+mm(R2)+' con cinco decimales correctos.'},
+ {fase:2,n:3,lesson:['inec'],t:'El cable demasiado largo (inecuaciones)',
+  pasa:'Un motor se alimenta con una batería mediante un cable. Cuanto más largo es el cable, más voltios se pierden por el camino. Si llegan pocos, el motor no arranca. ¿Cuál es el cable más largo que puedes poner?',
+  datos:['La batería da <b>12 V</b>.','El motor necesita <b>al menos 9 V</b> («al menos» se escribe '+mm('≥')+').','El cable pierde <b>0,5 V por cada metro</b>. '+mm('x')+' = metros de cable.'],
+  f3:{words:'lo que llega = lo que da la batería − lo que se pierde, y tiene que ser al menos 9:',f:'12 − 0,5x ≥ 9'},
+  f4:{rows:[
+   ['Restar 12 a los dos lados',mm('−0,5x ≥ 9 − 12'),mm('−0,5x ≥ −3')],
+   ['Dividir entre '+mm('−0,5')+' (<b>negativo: se da la vuelta al signo</b>)',mm('x ≤ '+frH('−3','−0,5')),mm('x ≤ 6')+' m']]},
+  f5:['Prueba: con 4 m llegan '+mm('12 − 2 = 10')+' V ✅ y con 8 m, '+mm('12 − 4 = 8')+' V ❌. El máximo son 6 m.',
+   '• ¿Por qué se da la vuelta? '+mm('2 &gt; 1')+', pero '+mm('−2 &lt; −1')+': multiplicar o dividir por un negativo pone la recta al revés, como un espejo.',
+   '❌ Sin dar la vuelta saldría '+mm('x ≥ 6')+': «cuanto más largo, mejor». Absurdo.'],
+  hist:'Los símbolos '+mm('&lt;')+' y '+mm('&gt;')+' los usó el inglés Thomas Harriot en un libro publicado en 1631, después de su muerte.'},
+ {fase:2,n:4,lesson:['log','logp'],t:'Los decibelios (logaritmos)',
+  pasa:'Un amplificador hace más grande una señal, por ejemplo la de un micrófono. Si pones dos amplificadores seguidos, las veces que amplifican se <b>multiplican</b>. Los técnicos prefieren <b>sumar</b>, y para eso usan los decibelios (dB).',
+  datos:['Amplificador A: multiplica la potencia por <b>10</b>.','Amplificador B: multiplica la potencia por <b>100</b>.','Regla: dB = '+mm('10 · log(veces)')+'. El logaritmo en base 10 responde a «¿10 elevado a cuánto da este número?». Por ejemplo, '+mm('log 100 = 2')+', porque '+mm('10'+SUP2+' = 100')+'.'],
+  f3:{words:'decibelios = 10 × (cuántos ceros tiene el «por cuánto»)',f:'G<sub>dB</sub> = 10 · log(veces)'},
+  f4:{rows:[
+   ['A en dB',mm('10 · log 10 = 10 · 1'),mm('10')+' dB'],
+   ['B en dB',mm('10 · log 100 = 10 · 2'),mm('20')+' dB'],
+   ['Los dos seguidos, en veces',mm('10 · 100'),mm('× 1000')],
+   ['Los dos seguidos, en dB',mm('10 · log 1000 = 10 · 3'),mm('30')+' dB '+mm('= 10 + 20')]]},
+  f5:['Sí: '+mm('log(a · b) = log a + log b')+'. El logaritmo convierte <b>multiplicar en sumar</b>, que es mucho más fácil.',
+   '✅ '+mm('10 + 20 = 30')+' dB.',
+   '❌ '+mm('10 · 20 = 200')+' dB: sería multiplicar la potencia por un 1 seguido de 20 ceros, y los dos juntos solo multiplican por 1000. Los decibelios se suman, no se multiplican.'],
+  hist:'John Napier inventó los logaritmos en 1614 para que los astrónomos pudieran cambiar multiplicaciones enormes por sumas. El «belio», del que viene el decibelio, se llama así por Alexander Graham Bell.'},
+ {fase:2,n:5,lesson:['grad'],t:'Las vueltas del motor (grados y radianes)',
+  pasa:'La placa de un motor dice «1500 rpm» (revoluciones por minuto: vueltas por minuto). Para calcular a qué velocidad se mueve una correa, los ingenieros pasan eso a <b>radianes por segundo</b>.',
+  datos:['<b>1500 vueltas por minuto.</b>','Una vuelta entera = '+mm('360°')+' = '+mm('2π')+' radianes ('+mm('≈ 6,28')+').','La polea del motor tiene un radio de <b>0,1 m</b>.'],
+  f3:{words:'radianes por segundo = vueltas por segundo × '+mm('2π')},
+  f4:{rows:[
+   ['Vueltas por segundo',mm('1500 : 60'),mm('25')+' vueltas/s'],
+   ['A radianes',mm('25 · 2π'),mm('50π ≈ 157,08')+' rad/s'],
+   ['Velocidad de la correa = radio × radianes/s',mm('0,1 · 50π'),mm('5π ≈ 15,7')+' m/s']]},
+  f5:['Un radián es el ángulo en el que el arco mide <b>lo mismo que el radio</b>. Por eso, en radianes, distancia = radio × ángulo, sin más números. Con grados no funciona:',
+   '✅ '+mm('0,1 · 50π ≈ 15,7')+' m/s.',
+   '❌ Con grados ('+mm('25 · 360 = 9000')+' °/s), '+mm('0,1 · 9000 = 900')+' m/s: ¡más rápido que el sonido!'],
+  hist:'Se cree que los 360° vienen de los astrónomos babilonios, que contaban en base 60. La palabra «radián» apareció impresa en 1873.'},
+ {fase:2,n:6,lesson:['trig','trit'],t:'La cinta transportadora (seno y coseno)',
+  pasa:'En una fábrica, una cinta transportadora sube cajas de una planta a otra. Está inclinada. ¿A qué altura llega y cuánto espacio ocupa en el suelo?',
+  datos:['Largo de la cinta: <b>8 m</b>. Es la <b>hipotenusa</b> de un triángulo rectángulo.','Inclinación: <b>30°</b>.',mm('sin 30° = 0,5')+' y '+mm('cos 30° ≈ 0,866')+'.'],
+  f3:{words:['altura = largo × seno del ángulo','espacio en el suelo = largo × coseno del ángulo'],fig:FIG_CINTA},
+  f4:{rows:[
+   ['Altura',mm('8 · sin 30° = 8 · 0,5'),mm('4')+' m'],
+   ['Suelo',mm('8 · cos 30° ≈ 8 · 0,866'),mm('≈ 6,93')+' m'],
+   ['Comprobar con Pitágoras',mm('4'+SUP2+' + 6,93'+SUP2+' ≈ 16 + 48'),mm('≈ 64 = 8'+SUP2)+' ✅']]},
+  f5:['Todas las rampas de 30° son el mismo triángulo, más grande o más pequeño. Por eso «altura : largo» siempre vale 0,5: eso es el <b>seno</b>. Se calcula una vez y sirve para todas.',
+   '✅ La altura (4 m) es menor que el largo (8 m).',
+   '❌ Si confundes seno y coseno, la altura saldría 6,93 m: una rampa empinadísima.'],
+  hist:'Hiparco (s. II a. C.) hizo las primeras tablas para astronomía. La palabra «seno» viene de un error de traducción: una palabra árabe se leyó como «pliegue», que en latín es <i>sinus</i>.'},
+ {fase:2,n:7,lesson:['recta'],t:'El sensor de 4–20 mA (rectas)',
+  pasa:'En las fábricas, muchos sensores mandan su medida al autómata (PLC) como una corriente eléctrica, entre 4 y 20 mA. Un sensor de temperatura convierte grados en miliamperios siguiendo una <b>recta</b>.',
+  datos:['0 °C → <b>4 mA</b>.','100 °C → <b>20 mA</b>.'],
+  f3:{words:'corriente = donde empieza + lo que sube por cada grado × los grados',f:'I = 4 + m · T',post:mm('m')+' es la <b>pendiente</b>: cuánto sube la corriente por cada grado.'},
+  f4:{rows:[
+   ['Pendiente = lo que sube : lo que avanza',mm(frH('20 − 4','100 − 0')),mm('m = 0,16')+' mA por grado'],
+   ['La recta','',mm('I = 4 + 0,16 T')],
+   ['A 50 °C',mm('4 + 0,16 · 50'),mm('12')+' mA'],
+   ['Al revés: el PLC lee 16 mA',mm('16 = 4 + 0,16 T')+' '+mm('⇒ 12 = 0,16 T'),mm('T = 75')+' °C']]},
+  f5:['50 °C es la mitad del rango, y 12 mA es justo la mitad entre 4 y 20 ✅.',
+   '¿Y por qué empezar en 4 y no en 0? Si el cable se rompe, llegan <b>0 mA</b>: el PLC sabe que es una avería y no lo confunde con «0 grados».'],
+  hist:'Describir una recta con una ecuación es la idea que publicó René Descartes en 1637: juntar la geometría (dibujos) con el álgebra (letras).'},
+ {fase:2,n:8,lesson:['parab'],t:'El punto más alto de la pelota (parábolas)',
+  pasa:'Lanzas una pelota hacia arriba. Sube, se para un instante arriba del todo y baja. Su altura dibuja una <b>parábola</b>. ¿Cuándo llega arriba y a qué altura?',
+  datos:['Altura: '+mm('h(t) = −5t'+SUP2+' + 20t + 1')+' (en metros, con '+mm('t')+' en segundos).','En '+mm('at'+SUP2+' + bt + c')+': '+mm('a = −5')+', '+mm('b = 20')+', '+mm('c = 1')+'.',mm('a')+' es negativo, así que la parábola va <b>hacia abajo</b> (∩): tiene un punto más alto.'],
+  f3:{words:'el punto más alto está en '+mm('t = '+frH('−b','2a'))},
+  f4:{rows:[
+   ['Cuándo',mm(frH('−20','2 · (−5)')+' = '+frH('−20','−10')),mm('t = 2')+' s'],
+   ['A qué altura',mm('h(2) = −5 · 4 + 20 · 2 + 1'),mm('21')+' m']]},
+  f5:['La parábola es <b>simétrica</b>: en '+mm('t = 1')+' y en '+mm('t = 3')+' la pelota está a la misma altura (16 m), una vez subiendo y otra bajando. El punto más alto tiene que estar justo en medio: '+mm('t = 2')+' ✅.',
+   '❌ Olvidar el signo de '+mm('a')+': '+mm(frH('−20','10')+' = −2')+' s, «antes de lanzarla». Absurdo.'],
+  hist:'Galileo demostró en 1638 que un objeto lanzado dibuja una parábola. El nombre «parábola» se lo puso Apolonio de Perga, hacia el 200 a. C.'},
+ {fase:2,n:9,lesson:['fexp'],t:'El condensador que se descarga (exponenciales y logaritmos)',
+  pasa:'Un condensador es como un depósito pequeñito de electricidad. Si lo dejas alimentando un LED, la tensión baja: rápido al principio y cada vez más despacio. Pierde siempre <b>la mitad de lo que le queda</b> en el mismo tiempo.',
+  datos:['Tensión al principio: <b>12 V</b>.','Pierde la mitad <b>cada segundo</b>.','El LED se apaga por debajo de <b>0,75 V</b>.'],
+  f3:{words:'tensión = la inicial × (un medio) tantas veces como segundos',f:'V(t) = 12 · ('+frH(1,2)+')<sup>t</sup>',post:'El tiempo está en el <b>exponente</b>: por eso se llama <b>exponencial</b>.'},
+  f4:{rows:[
+   ['A 1 s',mm('12 · '+frH(1,2)),mm('6')+' V'],
+   ['A 2 s',mm('12 · '+frH(1,4)),mm('3')+' V'],
+   ['A 3 s',mm('12 · '+frH(1,8)),mm('1,5')+' V'],
+   ['¿Cuándo llega a 0,75 V?',mm('12 · ('+frH(1,2)+')<sup>t</sup> = 0,75')+' '+mm('⇒ 2<sup>t</sup> = '+frH('12','0,75')),mm('2<sup>t</sup> = 16')],
+   ['Logaritmo: ¿2 elevado a cuánto da 16?',mm('t = log<sub>2</sub> 16'),mm('t = 4')+' s']]},
+  f5:['12 → 6 → 3 → 1,5 → 0,75: cuatro mitades, 4 segundos ✅. El <b>logaritmo</b> es la operación que «deshace» la exponencial: responde a «¿cuántas veces?».',
+   '❌ Pensar que pierde siempre lo mismo (3 V por segundo) daría 0 V a los 4 s. Un condensador no funciona así: como pierde la mitad de lo que <b>queda</b>, nunca llega exactamente a cero.'],
+  hist:'Jacob Bernoulli estudió el crecimiento exponencial en 1683 con los intereses de un banco, y de ahí salió el famoso número '+mm('e')+'. Los logaritmos (Napier, 1614) son su operación inversa.'}
 ];
-/* Ejercicios: num = casilla numérica (ans), mc = opción múltiple (ok = índice correcto) */
-const BQ=[
- {n:1,t:'La pelota desde el suelo',q:'Lanzas una pelota desde el suelo a 20 m/s. Su altura es '+mm('h(t) = −5t<sup>2</sup> + 20t')+'.',
+
+/* Ejercicios: num = casilla numérica (ans; tol = margen para redondeos; show = cómo se enseña), mc = opción múltiple (ok = índice correcto), think = piénsalo */
+const BQ0=[
+ {n:1,t:'La pelota desde el suelo',q:'Lanzas una pelota desde el suelo a 20 m/s. Su altura es '+mm('h(t) = −5t'+SUP2+' + 20t')+'.',
   parts:[{k:'num',l:'a) ¿A qué altura está a los 3 s?',pre:'h(3) =',u:'m',ans:15},{k:'num',l:'b) ¿Y a los 4 s?',pre:'h(4) =',u:'m',ans:0},{k:'mc',l:'¿Qué le ha pasado a la pelota a los 4 s?',o:['Está en lo más alto','Ha vuelto al suelo','Sigue subiendo'],ok:1}],
-  sol:'<p><b>1a.</b> '+mm('t<sup>2</sup> = 9')+'; '+mm('−5 · 9 = −45')+'; '+mm('20 · 3 = 60')+'; '+mm('−45 + 60 = 15')+' m.</p><p><b>1b.</b> '+mm('t<sup>2</sup> = 16')+'; '+mm('−5 · 16 = −80')+'; '+mm('20 · 4 = 80')+'; '+mm('−80 + 80 = 0')+' m. La pelota ha vuelto al suelo.</p>'},
- {n:2,t:'Resistencia de frenado',q:'Por una resistencia de 5 Ω circula I = −2 A. Calcula la potencia '+mm('P = I<sup>2</sup> · R')+'. ¿Puede salir negativa? ¿Por qué?',
+  sol:'<p><b>1a.</b> '+mm('t'+SUP2+' = 9')+'; '+mm('−5 · 9 = −45')+'; '+mm('20 · 3 = 60')+'; '+mm('−45 + 60 = 15')+' m.</p><p><b>1b.</b> '+mm('t'+SUP2+' = 16')+'; '+mm('−5 · 16 = −80')+'; '+mm('20 · 4 = 80')+'; '+mm('−80 + 80 = 0')+' m. La pelota ha vuelto al suelo.</p>'},
+ {n:2,t:'Resistencia de frenado',q:'Por una resistencia de 5 Ω circula I = −2 A. Calcula la potencia '+mm('P = I'+SUP2+' · R')+'. ¿Puede salir negativa? ¿Por qué?',
   parts:[{k:'num',l:'Potencia',pre:'P =',u:'W',ans:20},{k:'mc',l:'¿Puede salir negativa?',o:['Sí, cuando la corriente es negativa','No: el cuadrado nunca es negativo y la resistencia se calienta vaya la corriente en el sentido que vaya','Solo si la resistencia es muy pequeña'],ok:1}],
-  sol:'<p>'+mm('P = (−2)<sup>2</sup> · 5 = 4 · 5 = 20')+' W. No puede salir negativa: el cuadrado de cualquier número es positivo o cero, y la resistencia se calienta vaya la corriente en el sentido que vaya.</p>'},
+  sol:'<p>'+mm('P = (−2)'+SUP2+' · 5 = 4 · 5 = 20')+' W. No puede salir negativa: el cuadrado de cualquier número es positivo o cero, y la resistencia se calienta vaya la corriente en el sentido que vaya.</p>'},
  {n:3,t:'Polaridad invertida',q:'Con la ley de Ohm '+mm('V = I · R')+', calcula la tensión si I = −3 A y R = 4 Ω. ¿Qué significa en el circuito el signo del resultado?',
   parts:[{k:'num',l:'Tensión',pre:'V =',u:'V',ans:-12},{k:'mc',l:'¿Qué significa el signo del resultado?',o:['Que la resistencia está generando energía','Que la polaridad real es la contraria a la que se supuso en el esquema','Que la tensión es tan pequeña que el circuito no funciona'],ok:1}],
   sol:'<p>'+mm('V = (−3) · 4 = −12')+' V. El menos indica que la polaridad real es la contraria a la que se supuso en el esquema: el borne que creías positivo es el negativo.</p>'},
@@ -3134,9 +3402,9 @@ const BQ=[
  {n:7,t:'El LED',q:'Una resistencia de 2 kΩ lleva una corriente de 3 mA. ¿Qué tensión cae en ella? Usa potencias de 10 como en el ejemplo 4.',
   parts:[{k:'num',l:'Tensión',pre:'V =',u:'V',ans:6}],
   sol:'<p>'+mm('V = (3 · 10<sup>−3</sup>) · (2 · 10<sup>3</sup>) = 6 · 10<sup>0</sup> = 6')+' V.</p>'},
- {n:8,t:'Carro que va hacia la izquierda',q:'Un carro de 2 kg se mueve a v = −3 m/s (el menos significa hacia la izquierda). Su energía cinética es '+mm('E = '+frH(1,2)+' m v<sup>2</sup>')+'. Calcúlala. ¿Por qué no sale negativa?',
+ {n:8,t:'Carro que va hacia la izquierda',q:'Un carro de 2 kg se mueve a v = −3 m/s (el menos significa hacia la izquierda). Su energía cinética es '+mm('E = '+frH(1,2)+' m v'+SUP2)+'. Calcúlala. ¿Por qué no sale negativa?',
   parts:[{k:'num',l:'Energía cinética',pre:'E =',u:'J',ans:9},{k:'mc',l:'¿Por qué no sale negativa?',o:['Porque la masa siempre es positiva','Porque hacia la izquierda la energía no cuenta','Porque la velocidad va al cuadrado: la energía es la misma vaya hacia la izquierda o hacia la derecha'],ok:2}],
-  sol:'<p>'+mm('E = '+frH(1,2)+' · 2 · (−3)<sup>2</sup> = 1 · 9 = 9')+' J. No sale negativa porque la velocidad va al cuadrado: la energía de movimiento es la misma vaya hacia la izquierda o hacia la derecha.</p>'},
+  sol:'<p>'+mm('E = '+frH(1,2)+' · 2 · (−3)'+SUP2+' = 1 · 9 = 9')+' J. No sale negativa porque la velocidad va al cuadrado: la energía de movimiento es la misma vaya hacia la izquierda o hacia la derecha.</p>'},
  {n:9,t:'Reto: la frecuencia',q:'Una señal se repite cada T = 10<sup>−3</sup> s (un milisegundo). Su frecuencia es '+mm('f = '+frH(1,'T'))+', en hercios. Calcúlala usando lo que sabes de exponentes negativos.',
   parts:[{k:'num',l:'Frecuencia',pre:'f =',u:'Hz',ans:1000}],
   sol:'<p>'+mm('f = '+frH(1,'10<sup>−3</sup>')+' = 10<sup>3</sup> = 1000')+' Hz = 1 kHz. Dividir entre 10<sup>−3</sup> deshace el «dividir entre 1000», así que multiplica por 1000.</p>'},
@@ -3144,69 +3412,187 @@ const BQ=[
   parts:[{k:'mc',l:'a) ¿Qué pasa con dos electrones (los dos con carga negativa)?',o:['Se atraen','Se repelen'],ok:1},{k:'mc',l:'b) ¿Y con un protón (positivo) y un electrón?',o:['Se atraen','Se repelen'],ok:0},{k:'think',l:'c) ¿Qué tiene que ver esto con «menos por menos es más»? Piénsalo antes de comprobar: la explicación sale al corregir.'}],
   sol:'<p><b>a)</b> (−) · (−) = (+): dos electrones se <b>repelen</b>.</p><p><b>b)</b> (+) · (−) = (−): un protón y un electrón se <b>atraen</b>.</p><p><b>c)</b> Es la misma regla de signos: dos cargas del mismo signo dan un producto positivo, repulsión. La naturaleza «usa» que menos por menos es más.</p>'}
 ];
-/* Bonus: ejemplos que se revelan paso a paso y ejercicios con corrección */
+const BQ1=[
+ {n:1,t:'El alargador',q:'Un cable de 2 Ω lleva 4 A.',
+  parts:[{k:'num',l:'a) Calcula el calor '+mm('P = I'+SUP2+' · R')+'.',pre:'P =',u:'W',ans:32},
+   {k:'num',l:'b) Si pasas a 8 A, ¿cuánto calor da?',pre:'P =',u:'W',ans:128},
+   {k:'num',l:'c) ¿Cuántas veces más que antes?',pre:'',u:'veces',ans:4},
+   {k:'mc',l:'c) ¿Por qué no es el doble?',o:['Porque la corriente va al cuadrado: '+mm('(2I)'+SUP2+' = 4I'+SUP2),'Porque la resistencia del cable también se dobla','Sí es el doble: con el doble de corriente sale el doble de calor'],ok:0}],
+  sol:'<p><b>a)</b> '+mm('P = 4'+SUP2+' · 2 = 16 · 2 = 32')+' W.</p><p><b>b)</b> '+mm('P = 8'+SUP2+' · 2 = 64 · 2 = 128')+' W.</p><p><b>c)</b> '+mm('128 : 32 = 4')+' veces. No es el doble porque la corriente va al cuadrado: '+mm('(2I)'+SUP2+' = 4I'+SUP2)+'.</p>'},
+ {n:2,t:'El depósito cúbico',q:'El volumen de un cubo de lado '+mm('x')+' es '+mm('x<sup>3</sup>')+'.',
+  parts:[{k:'num',l:'a) ¿Cuál es el volumen de un depósito de 2 m de lado?',pre:'V =',u:'m<sup>3</sup>',ans:8},
+   {k:'num',l:'b) ¿Y si el lado mide el triple, 6 m?',pre:'V =',u:'m<sup>3</sup>',ans:216},
+   {k:'num',l:'c) ¿Cuántas veces más agua cabe?',pre:'',u:'veces',ans:27}],
+  sol:'<p><b>a)</b> '+mm('2<sup>3</sup> = 2 · 2 · 2 = 8')+' m<sup>3</sup>.</p><p><b>b)</b> '+mm('6<sup>3</sup> = 216')+' m<sup>3</sup>.</p><p><b>c)</b> '+mm('216 : 8 = 27')+' veces, porque '+mm('(3x)<sup>3</sup> = 27x<sup>3</sup>')+'. Triplicar el lado multiplica el volumen por '+mm('3 · 3 · 3')+'.</p>'},
+ {n:3,t:'Cálculo de cabeza',q:'Calcula '+mm('21'+SUP2)+' sin calculadora, escribiéndolo como '+mm('(20 + 1)'+SUP2)+'.',
+  parts:[{k:'num',l:'Resultado',pre:'21'+SUP2+' =',u:'',ans:441}],
+  sol:'<p>'+mm('(20 + 1)'+SUP2+' = 20'+SUP2+' + 2 · 20 · 1 + 1'+SUP2)+' '+mm('= 400 + 40 + 1 = 441')+'.</p>'},
+ {n:4,t:'La placa',q:'Una placa cuadrada de lado '+mm('x')+' crece 3 cm por cada lado.',
+  parts:[{k:'mc',l:'a) Desarrolla '+mm('(x + 3)'+SUP2)+'.',o:[mm('x'+SUP2+' + 9'),mm('x'+SUP2+' + 6x + 9'),mm('x'+SUP2+' + 3x + 9')],ok:1},
+   {k:'num',l:'b) ¿Cuánto vale la superficie si '+mm('x = 10')+' cm?',pre:'',u:'cm'+SUP2,ans:169}],
+  sol:'<p><b>a)</b> '+mm('(x + 3)'+SUP2+' = x'+SUP2+' + 6x + 9')+': las dos tiras dan '+mm('2 · 3x = 6x')+'.</p><p><b>b)</b> '+mm('10'+SUP2+' + 6 · 10 + 9')+' '+mm('= 100 + 60 + 9 = 169')+' cm'+SUP2+'. Compruébalo: '+mm('13'+SUP2+' = 169')+'.</p>'},
+ {n:5,t:'Otro LED',q:'Una fuente de 5 V, un LED que gasta 2 V y una corriente de 0,01 A. ¿Qué resistencia necesitas? Plantea: '+mm('5 = 2 + 0,01 · R')+'.',
+  parts:[{k:'num',l:'Resistencia',pre:'R =',u:'Ω',ans:300}],
+  sol:'<p>'+mm('5 − 2 = 0,01 · R')+' '+mm('⇒ 3 = 0,01 · R')+' '+mm('⇒ R = 3 : 0,01 = 300')+' Ω.</p>'},
+ {n:6,t:'Grados Fahrenheit',q:'En EE. UU. usan otra escala: '+mm('F = 1,8 · C + 32')+'.',
+  parts:[{k:'num',l:'a) El agua hierve a 212 °F. ¿Cuántos grados Celsius son?',pre:'C =',u:'°C',ans:100},
+   {k:'num',l:'b) Reto: ¿a qué temperatura marcan lo mismo las dos escalas ('+mm('F = C')+')?',pre:'F = C =',u:'grados',ans:-40}],
+  sol:'<p><b>a)</b> '+mm('212 = 1,8C + 32')+' '+mm('⇒ 180 = 1,8C')+' '+mm('⇒ C = 100')+' °C.</p><p><b>b)</b> '+mm('C = 1,8C + 32')+' '+mm('⇒ −0,8C = 32')+' '+mm('⇒ C = −40')+'. A '+mm('−40')+' grados marcan lo mismo las dos escalas.</p>'},
+ {n:7,t:'El termo',q:'Quieres 80 L a 40 °C mezclando agua a 70 °C y a 10 °C. ¿Cuántos litros de cada una?',
+  parts:[{k:'num',l:'Agua caliente (a 70 °C)',pre:'x =',u:'L',ans:40},{k:'num',l:'Agua fría (a 10 °C)',pre:'y =',u:'L',ans:40}],
+  sol:'<p>'+mm('x + y = 80')+' y '+mm('70x + 10y = 40 · 80 = 3200')+'. Despejando, '+mm('y = 80 − x')+', así que '+mm('70x + 800 − 10x = 3200')+' '+mm('⇒ 60x = 2400')+' '+mm('⇒ x = 40')+' L de caliente e '+mm('y = 40')+' L de fría. Tiene sentido: 40 °C está justo a mitad de camino entre 10 y 70.</p>'},
+ {n:8,t:'Material para el cuadro eléctrico',q:'2 relés y 3 contactores cuestan 55 €. Un relé y un contactor juntos cuestan 20 €. ¿Cuánto cuesta cada uno?',
+  parts:[{k:'num',l:'Un relé',pre:'r =',u:'€',ans:5},{k:'num',l:'Un contactor',pre:'c =',u:'€',ans:15}],
+  sol:'<p>'+mm('2r + 3c = 55')+' y '+mm('r + c = 20')+'. De la segunda, '+mm('r = 20 − c')+', así que '+mm('40 − 2c + 3c = 55')+' '+mm('⇒ c = 15')+' € y '+mm('r = 5')+' €.</p>'},
+ {n:9,t:'Pelota desde una ventana',q:'Lanzas una pelota desde 15 m a 10 m/s: '+mm('h(t) = −5t'+SUP2+' + 10t + 15')+'. ¿Cuándo llega al suelo? ¿Qué haces con la solución negativa?',
+  parts:[{k:'num',l:'¿Cuándo llega al suelo?',pre:'t =',u:'s',ans:3},
+   {k:'mc',l:'¿Qué haces con la solución negativa?',o:['La doy también: las dos son soluciones de la ecuación','La descarto: sería antes de lanzarla','Le quito el signo menos y la doy como otra respuesta'],ok:1}],
+  sol:'<p>Dividiendo entre '+mm('−5')+': '+mm('t'+SUP2+' − 2t − 3 = 0')+', y '+mm('t = '+frH('2 ± '+rad('4 + 12'),'2')+' = '+frH('2 ± 4','2'))+', que da '+mm('t = 3')+' o '+mm('t = −1')+'. Llega al suelo a los <b>3 s</b>. El '+mm('−1')+' se descarta: sería antes de lanzarla.</p>'},
+ {n:10,t:'La placa rectangular',q:'Una placa rectangular tiene 6 cm'+SUP2+' y un lado mide 1 cm más que el otro: '+mm('x(x + 1) = 6')+'. ¿Cuánto miden los lados?',
+  parts:[{k:'num',l:'Lado corto',pre:'x =',u:'cm',ans:2},{k:'num',l:'Lado largo',pre:'x + 1 =',u:'cm',ans:3}],
+  sol:'<p>'+mm('x'+SUP2+' + x − 6 = 0')+', y '+mm('x = '+frH('−1 ± '+rad('1 + 24'),'2')+' = '+frH('−1 ± 5','2'))+', que da '+mm('x = 2')+' o '+mm('x = −3')+'. Un lado no puede medir −3 cm, así que los lados miden <b>2 cm y 3 cm</b>. Compruébalo: '+mm('2 · 3 = 6')+' ✅.</p>'}
+];
+const BQ2=[
+ {n:1,t:'Paralelo',q:'Conectas en paralelo una resistencia de 12 Ω y otra de 4 Ω. ¿Cuánto frenan juntas? ¿Por qué sale menos de 4?',
+  parts:[{k:'num',l:'¿Cuánto frenan juntas?',pre:'R =',u:'Ω',ans:3},
+   {k:'mc',l:'¿Por qué sale menos de 4?',o:['Porque en paralelo las resistencias se restan','Porque, en paralelo, la electricidad tiene dos caminos: es como abrir una segunda puerta','Por casualidad: con otros números podría salir más de 4'],ok:1}],
+  sol:'<p>'+mm('R = '+frH('12 · 4','12 + 4')+' = '+frH('48','16')+' = 3')+' Ω. Sale menos que la más pequeña porque, en paralelo, la electricidad tiene dos caminos: es como abrir una segunda puerta.</p>'},
+ {n:2,t:'Dos iguales',q:'Dos resistencias de 10 Ω en paralelo. ¿Cuánto frenan juntas? ¿Ves alguna regla?',
+  parts:[{k:'num',l:'¿Cuánto frenan juntas?',pre:'R =',u:'Ω',ans:5},
+   {k:'mc',l:'¿Qué regla ves?',o:['Dos resistencias iguales en paralelo frenan la mitad que una','Dos resistencias iguales en paralelo frenan el doble que una','Dos resistencias iguales en paralelo frenan lo mismo que una'],ok:0}],
+  sol:'<p>'+mm('R = '+frH('10 · 10','10 + 10')+' = '+frH('100','20')+' = 5')+' Ω. La regla: dos resistencias <b>iguales</b> en paralelo frenan la <b>mitad</b> que una.</p>'},
+ {n:3,t:'Otra tensión alterna',q:'Una tensión tiene un pico de 20 V. Calcula su valor eficaz '+mm(frH('20',R2))+' racionalizando, y da también el valor con decimales.',
+  parts:[{k:'num',l:'Racionalizado: ¿qué número va delante de '+mm(R2)+'?',pre:'V<sub>ef</sub> =',u:mm(R2)+' V',ans:10},
+   {k:'num',l:'Con decimales',pre:'V<sub>ef</sub> ≈',u:'V',ans:14.142,tol:0.05,show:'14,14'}],
+  sol:'<p>'+mm(frH('20',R2)+' = '+frH('20'+R2,'2'))+' '+mm('= 10'+R2+' ≈ 14,14')+' V.</p>'},
+ {n:4,t:'El cable del motor',q:'Una batería de 24 V alimenta un motor que necesita al menos 18 V. El cable pierde 1,5 V por metro. ¿Qué longitud máxima puede tener el cable?',
+  parts:[{k:'num',l:'Longitud máxima del cable',pre:'x ≤',u:'m',ans:4}],
+  sol:'<p>'+mm('24 − 1,5x ≥ 18')+' '+mm('⇒ −1,5x ≥ −6')+' '+mm('⇒ x ≤ 4')+' m. Al dividir entre '+mm('−1,5')+', el signo se da la vuelta.</p>'},
+ {n:5,t:'Decibelios',q:'',
+  parts:[{k:'num',l:'a) Un amplificador multiplica la potencia por 1000. ¿Cuántos dB son?',pre:'',u:'dB',ans:30},
+   {k:'num',l:'b) Pones seguidos dos amplificadores de ×10. ¿Cuántos dB en total? Hazlo de dos formas: multiplicando las veces y sumando los dB.',pre:'',u:'dB',ans:20}],
+  sol:'<p><b>a)</b> '+mm('10 · log 1000 = 10 · 3 = 30')+' dB.</p><p><b>b)</b> En veces: '+mm('10 · 10 = 100')+', y '+mm('10 · log 100 = 20')+' dB. En dB: '+mm('10 + 10 = 20')+' dB. Las dos formas dan lo mismo.</p>'},
+ {n:6,t:'Motor rápido',q:'Un motor gira a 3000 rpm. ¿Cuántos radianes por segundo son? Déjalo con '+mm('π')+' y da también el valor aproximado.',
+  parts:[{k:'num',l:'Con '+mm('π')+': ¿qué número va delante?',pre:'',u:mm('π')+' rad/s',ans:100},
+   {k:'num',l:'Valor aproximado',pre:'≈',u:'rad/s',ans:314.159,tol:0.2,show:'314'}],
+  sol:'<p>'+mm('3000 : 60 = 50')+' vueltas/s, y '+mm('50 · 2π = 100π ≈ 314')+' rad/s.</p>'},
+ {n:7,t:'Otra cinta',q:'Una cinta transportadora de 6 m está inclinada 30°. ¿A qué altura llega?',
+  parts:[{k:'num',l:'Altura',pre:'',u:'m',ans:3}],
+  sol:'<p>'+mm('6 · sin 30° = 6 · 0,5 = 3')+' m.</p>'},
+ {n:8,t:'Sensor de horno',q:'Un sensor de 4–20 mA mide de 0 a 200 °C.',
+  parts:[{k:'num',l:'a) Calcula la pendiente.',pre:'m =',u:'mA por grado',ans:0.08},
+   {k:'mc',l:'a) ¿Cuál es la ecuación de la recta?',o:[mm('I = 4 + 0,16 T'),mm('I = 4 + 0,08 T'),mm('I = 0,08 + 4 T')],ok:1},
+   {k:'num',l:'b) ¿Qué corriente da a 150 °C?',pre:'I =',u:'mA',ans:16},
+   {k:'num',l:'c) El PLC lee 8 mA. ¿Qué temperatura hay?',pre:'T =',u:'°C',ans:50}],
+  sol:'<p><b>a)</b> '+mm('m = '+frH('20 − 4','200')+' = 0,08')+' mA por grado, así que '+mm('I = 4 + 0,08 T')+'.</p><p><b>b)</b> '+mm('4 + 0,08 · 150 = 4 + 12 = 16')+' mA.</p><p><b>c)</b> '+mm('8 = 4 + 0,08 T')+' '+mm('⇒ 4 = 0,08 T')+' '+mm('⇒ T = 50')+' °C.</p>'},
+ {n:9,t:'La pelota desde el suelo',q:mm('h(t) = −5t'+SUP2+' + 30t')+'.',
+  parts:[{k:'num',l:'a) ¿Cuándo llega al punto más alto?',pre:'t =',u:'s',ans:3},
+   {k:'num',l:'b) ¿A qué altura?',pre:'h =',u:'m',ans:45},
+   {k:'mc',l:'c) Saca factor común para factorizar '+mm('h(t)')+'.',o:[mm('−5t (t + 6)'),mm('−5 (t − 6)'),mm('−5t (t − 6)')],ok:2},
+   {k:'num',l:'c) ¿Cuándo vuelve al suelo?',pre:'t =',u:'s',ans:6}],
+  sol:'<p><b>a)</b> '+mm('t = '+frH('−30','2 · (−5)')+' = 3')+' s.</p><p><b>b)</b> '+mm('h(3) = −45 + 90 = 45')+' m.</p><p><b>c)</b> '+mm('h(t) = −5t (t − 6)')+'. Vale 0 cuando '+mm('t = 0')+' (la lanzas) o '+mm('t = 6')+': vuelve al suelo a los <b>6 s</b>. Fíjate en que el punto más alto (3 s) está justo a mitad de camino.</p>'},
+ {n:10,t:'Otro condensador',q:mm('V(t) = 16 · ('+frH(1,2)+')<sup>t</sup>')+'.',
+  parts:[{k:'num',l:'a) ¿Cuánto vale a los 2 s?',pre:'V(2) =',u:'V',ans:4},
+   {k:'num',l:'b) ¿Cuándo llega a 1 V? Usa un logaritmo.',pre:'t =',u:'s',ans:4}],
+  sol:'<p><b>a)</b> '+mm('16 · '+frH(1,4)+' = 4')+' V.</p><p><b>b)</b> '+mm('16 · ('+frH(1,2)+')<sup>t</sup> = 1')+' '+mm('⇒ 2<sup>t</sup> = 16')+' '+mm('⇒ t = log<sub>2</sub> 16 = 4')+' s.</p>'}
+];
+const BQF=[BQ0,BQ1,BQ2];
+const BMETA=[
+ {tema:'Enteros y potencias en física e ingeniería',txt:'restar negativos, menos por menos, potencias con signo, valor numérico y potencias de 10'},
+ {tema:'Álgebra básica en física e ingeniería',txt:'monomios, identidades notables, ecuaciones de primer y segundo grado y sistemas de ecuaciones'},
+ {tema:'Álgebra, funciones y trigonometría en física e ingeniería',txt:'fracciones algebraicas, radicales, inecuaciones, logaritmos, ángulos, trigonometría, rectas, parábolas y exponenciales'}
+];
+/* Bonus: ejemplos en 6 partes que se revelan una a una y ejercicios con corrección, por fases */
 /* Espacio irrompible entre número y unidad («−2 A» no se parte en dos líneas) */
-const bNb=s=>typeof s==='string'?s.replace(/(\d) (?=(?:m\/s|kΩ|mA|kHz|Hz|°C|kg|Ω|A|V|W|J|m|s|€)(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9]))/g,'$1&nbsp;'):s;
-BX.forEach(e=>{ ['sit','fin','porque','hist'].forEach(k=>{ e[k]=bNb(e[k]); }); if(e.trozos) e.trozos=e.trozos.map(bNb); e.pasos=e.pasos.map(bNb); });
-BQ.forEach(x=>{ x.q=bNb(x.q); x.sol=bNb(x.sol); x.parts.forEach(p=>{ p.l=bNb(p.l); if(p.o) p.o=p.o.map(bNb); }); });
+const bNb=s=>typeof s==='string'?s.replace(/(\d) (?=(?:m\/s|kΩ|mA|kHz|Hz|°C|°F|kg|cm|dB|Ω|A|V|W|J|m|s|L|€)(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9]))/g,'$1&nbsp;'):s;
+const bDeep=v=>typeof v==='string'?bNb(v):Array.isArray(v)?v.map(bDeep):v;
+BX.forEach(e=>{ ['t','pasa','hist'].forEach(k=>{ e[k]=bNb(e[k]); }); e.datos=bDeep(e.datos); e.f5=bDeep(e.f5); e.f4.rows=bDeep(e.f4.rows); ['words','mid','post'].forEach(k=>{ if(e.f3[k]) e.f3[k]=bDeep(e.f3[k]); }); });
+BQF.forEach(qs=>qs.forEach(x=>{ x.q=bNb(x.q); x.sol=bNb(x.sol); x.parts.forEach(p=>{ p.l=bNb(p.l); if(p.o) p.o=p.o.map(bNb); }); }));
+const BXT=['1. Qué pasa','2. Los datos','3. La fórmula, en palabras','4. Las cuentas, una a una','5. ¿Tiene sentido?','6. Historia'];
+const bxIc=(ok,sm)=>'<span class="bx-ic '+(ok?'ok':'ko')+(sm?' sm':'')+'" role="img" aria-label="'+(ok?'Bien':'Mal')+'">'+ic(ok?'check':'x')+'</span>';
+const bxMarks=s=>s.replace(/ ?✅/g,' '+bxIc(true,true)).replace(/ ?❌/g,' '+bxIc(false,true));
+function bx5(x){
+  if(x.startsWith('✅ ')) return '<p class="bx-ok">'+bxIc(true)+'<span>'+bxMarks(x.slice(2))+'</span></p>';
+  if(x.startsWith('❌ ')) return '<p class="bx-ko">'+bxIc(false)+'<span>'+bxMarks(x.slice(2))+'</span></p>';
+  if(x.startsWith('• ')) return '<p class="bx-pt"><span class="bx-dot" aria-hidden="true"></span><span>'+bxMarks(x.slice(2))+'</span></p>';
+  return '<p>'+bxMarks(x)+'</p>';
+}
+const bxSec=(i,h,body)=>'<section class="bx-s" data-s="'+i+'"'+(i>1?' hidden':'')+'><h5 class="bx-sh">'+h+'</h5>'+body+'</section>';
 function bxHtml(e){
-  const n=e.pasos.length;
-  return '<div class="bx" data-bx="'+e.id+'" data-step="0">'+
-    '<p class="bx-tag">'+ic('bolt')+'Bonus · física e ingeniería</p>'+
-    '<h4 class="bx-t">'+e.t+'</h4>'+
-    '<p>'+e.sit+'</p>'+
-    '<div class="stage sm"><div class="ex-q">'+e.f+'</div></div>'+
-    (e.trozos?'<p class="ls-sub">¿Qué significa cada trozo?</p><ul class="bx-list">'+e.trozos.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
-    '<p class="ls-sub">'+e.pt+'</p>'+
-    '<ol class="ls-steps bx-steps">'+e.pasos.map(p=>'<li hidden><span>'+p+'</span></li>').join('')+'</ol>'+
-    (e.fin?'<p class="bx-fin" hidden>'+e.fin+'</p>':'')+
-    '<div class="bx-more" hidden><div class="cim-i"><p class="cim-h">'+ic('bulb')+'¿Por qué tiene que ser así?</p><p>'+e.porque+'</p></div><div class="cim-i"><p class="cim-h">'+ic('book')+'Historia</p><p>'+e.hist+'</p></div></div>'+
-    '<div class="bx-ctl"><button class="btn btn-primary btn-sm" type="button" data-bx-next>Siguiente paso</button><span class="bx-c">Paso 0 de '+n+'</span><button class="btn btn-ghost btn-sm" type="button" data-bx-all>Verlo todo</button></div>'+
+  const f3=e.f3, f4=e.f4;
+  let b3=Array.isArray(f3.words)?'<ul class="bx-words">'+f3.words.map(w=>'<li>'+w+'</li>').join('')+'</ul>':'<p class="bx-words">'+f3.words+'</p>';
+  if(f3.mid) b3+='<p>'+f3.mid+'</p>';
+  if(f3.f) b3+='<div class="stage sm bx-f">'+[].concat(f3.f).map(x=>'<div class="ex-q">'+x+'</div>').join('')+'</div>';
+  if(f3.post) b3+='<p>'+f3.post+'</p>';
+  if(f3.fig) b3+='<figure class="bx-fig">'+f3.fig+'</figure>';
+  const b4=(f4.pre?'<p>'+f4.pre+'</p>':'')+
+    '<table class="bx-tab"><thead><tr><th scope="col">Paso</th><th scope="col">Cuenta</th><th scope="col">Resultado</th></tr></thead><tbody>'+
+    f4.rows.map(r=>'<tr><th scope="row">'+r[0]+'</th><td data-l="Cuenta">'+bxMarks(r[1])+'</td><td data-l="Resultado">'+bxMarks(r[2])+'</td></tr>').join('')+'</tbody></table>';
+  const secs=[
+    bxSec(1,BXT[0],'<p>'+e.pasa+'</p>'),
+    bxSec(2,BXT[1],'<ul class="bx-dat">'+e.datos.map(d=>'<li>'+d+'</li>').join('')+'</ul>'),
+    bxSec(3,f3.h||BXT[2],b3),
+    bxSec(4,BXT[3]+(f4.h||''),b4),
+    bxSec(5,BXT[4],e.f5.map(bx5).join('')),
+    bxSec(6,BXT[5],'<p>'+e.hist+'</p>')];
+  return '<div class="bx" data-step="1">'+
+    '<p class="bx-tag">'+ic('bolt')+'Bonus de la Fase '+e.fase+' · física e ingeniería</p>'+
+    '<h4 class="bx-t">Ejemplo '+e.n+' · '+e.t+'</h4>'+secs.join('')+
+    '<div class="bx-ctl"><button class="btn btn-primary btn-sm" type="button" data-bx-next>Siguiente paso</button><span class="bx-c">Parte 1 de '+secs.length+'</span><button class="btn btn-ghost btn-sm" type="button" data-bx-all>Verlo todo</button></div>'+
   '</div>';
 }
 function bxSet(b,s){
-  const lis=[...b.querySelectorAll('.bx-steps li')], n=lis.length;
-  s=Math.max(0,Math.min(s,n+1)); b.dataset.step=s;
-  lis.forEach((li,i)=>{ li.hidden=i>=s; });
-  const fin=b.querySelector('.bx-fin'); if(fin) fin.hidden=s<n;
-  b.querySelector('.bx-more').hidden=s<=n;
-  const btn=b.querySelector('[data-bx-next]'), c=b.querySelector('.bx-c'), all=b.querySelector('[data-bx-all]');
-  if(s<n){ btn.textContent='Siguiente paso'; c.textContent='Paso '+s+' de '+n; all.hidden=false; }
-  else if(s===n){ btn.textContent='¿Por qué tiene que ser así?'; c.textContent='Paso '+n+' de '+n; all.hidden=false; }
-  else { btn.textContent='Empezar de nuevo'; c.textContent='Completo'; all.hidden=true; }
+  const secs=[...b.querySelectorAll('.bx-s')], n=secs.length;
+  s=Math.max(1,Math.min(s,n)); b.dataset.step=s;
+  secs.forEach((x,i)=>{ x.hidden=i>=s; });
+  b.querySelector('[data-bx-next]').textContent=s<n?'Siguiente paso':'Empezar de nuevo';
+  b.querySelector('.bx-c').textContent=s<n?'Parte '+s+' de '+n:'Completo';
+  b.querySelector('[data-bx-all]').hidden=s>=n;
 }
 function bonusIn(k){
-  const xs=BX.filter(e=>e.lesson===k); if(!xs.length) return '';
+  const xs=BX.filter(e=>e.lesson.includes(k)); if(!xs.length) return '';
+  const f=xs[0].fase;
   return '<div class="ls-sec"><h3>Bonus: física e ingeniería</h3>'+xs.map(bxHtml).join('')+
-    '<button class="btn btn-secondary btn-sm" type="button" data-learn="bonus0" data-go="bonusEj" style="align-self:flex-start">'+ic('pen')+'Haz los 10 ejercicios del bonus</button></div>';
+    '<button class="btn btn-secondary btn-sm" type="button" data-learn="bonus'+f+'" data-go="bonusEj" style="align-self:flex-start">'+ic('pen')+'Haz los 10 ejercicios del bonus de la Fase '+f+'</button></div>';
 }
-let BQS={}; try{ const o=JSON.parse(localStorage.getItem('mates-bonus0')||'{}'); if(o&&typeof o==='object') BQS=o; }catch(e){}
-const bqFmt=n=>(n<0?M:'')+Math.abs(n);
-function bqBadge(n){ return BQS[n]===true?'<span class="badge badge-green bq-st">'+ic('check')+'Bien</span>':BQS[n]===false?'<span class="badge badge-red bq-st">Repasar</span>':'<span class="bq-st" hidden></span>'; }
-function bqProg(){ const ok=BQ.filter(x=>BQS[x.n]===true).length, hechos=BQ.filter(x=>BQS[x.n]!==undefined).length; return hechos?'Llevas '+ok+' de '+BQ.length+' bien'+(hechos>ok?' ('+(hechos-ok)+' para repasar)':'')+'.':'Todavía no has hecho ninguno.'; }
-function bqHtml(x){
+/* Progreso de los ejercicios, aparte para cada fase (la Fase 0 conserva su clave de siempre) */
+const BQS=[0,1,2].map(f=>{ try{ const o=JSON.parse(localStorage.getItem('mates-bonus'+f)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } });
+const bqFmt=n=>(n<0?M:'')+String(Math.abs(n)).replace('.',',');
+const bqTxt=s=>String(s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/"/g,'&quot;');
+function bqBadge(f,n){ const v=BQS[f][n]; return v===true?'<span class="badge badge-green bq-st">'+ic('check')+'Bien</span>':v===false?'<span class="badge badge-red bq-st">Repasar</span>':'<span class="bq-st" hidden></span>'; }
+function bqProg(f){ const qs=BQF[f], st=BQS[f], ok=qs.filter(x=>st[x.n]===true).length, hechos=qs.filter(x=>st[x.n]!==undefined).length; return hechos?'Llevas '+ok+' de '+qs.length+' bien'+(hechos>ok?' ('+(hechos-ok)+' para repasar)':'')+'.':'Todavía no has hecho ninguno.'; }
+function bqHtml(f,x){
   const parts=x.parts.map((p,i)=>{
-    if(p.k==='num') return '<div class="bq-p" data-i="'+i+'"><span class="bq-l">'+p.l+'</span><span class="bq-f"><span class="m">'+p.pre+'</span><input class="bq-in" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+p.l+'"><button class="bq-pm" type="button" data-bq-pm aria-label="Cambiar el signo">±</button><span class="bq-u">'+p.u+'</span></span><span class="bq-v" hidden></span></div>';
-    if(p.k==='mc') return '<fieldset class="bq-p bq-mc" data-i="'+i+'"><legend class="bq-l">'+p.l+'</legend>'+p.o.map((o,j)=>'<label class="bq-o"><input type="radio" name="bq'+x.n+'-'+i+'" value="'+j+'"><span>'+o+'</span></label>').join('')+'<span class="bq-v" hidden></span></fieldset>';
-    return '<div class="bq-p"><span class="bq-l">'+ic('bulb')+'<span>'+p.l+'</span></span></div>';
+    if(p.k==='num') return '<div class="bq-p" data-i="'+i+'"><span class="bq-l">'+p.l+'</span><span class="bq-f">'+(p.pre?'<span class="m">'+p.pre+'</span>':'')+'<input class="bq-in" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+bqTxt(p.l)+'"><button class="bq-pm" type="button" data-bq-pm aria-label="Cambiar el signo">±</button>'+(p.u?'<span class="bq-u">'+p.u+'</span>':'')+'</span><span class="bq-v" hidden></span></div>';
+    if(p.k==='mc') return '<fieldset class="bq-p bq-mc" data-i="'+i+'"><legend class="bq-l">'+p.l+'</legend>'+p.o.map((o,j)=>'<label class="bq-o"><input type="radio" name="bq'+f+'-'+x.n+'-'+i+'" value="'+j+'"><span>'+o+'</span></label>').join('')+'<span class="bq-v" hidden></span></fieldset>';
+    return '<div class="bq-p"><span class="bq-l bq-th">'+ic('bulb')+'<span>'+p.l+'</span></span></div>';
   }).join('');
-  return '<div class="bq" id="bq'+x.n+'" data-bq="'+x.n+'">'+
-    '<div class="bq-h"><span class="bq-n">'+x.n+'</span><b>'+x.t+'</b>'+bqBadge(x.n)+'</div>'+
-    '<p class="bq-q">'+x.q+'</p><div class="bq-parts">'+parts+'</div>'+
+  return '<div class="bq" id="bq'+f+'-'+x.n+'" data-bf="'+f+'" data-bq="'+x.n+'">'+
+    '<div class="bq-h"><span class="bq-n">'+x.n+'</span><b>'+x.t+'</b>'+bqBadge(f,x.n)+'</div>'+
+    (x.q?'<p class="bq-q">'+x.q+'</p>':'')+'<div class="bq-parts">'+parts+'</div>'+
     '<div class="bq-ctl"><button class="btn btn-primary btn-sm" type="button" data-bq-check>'+ic('check')+'Comprobar</button><span class="bq-msg" role="status"></span></div>'+
     '<div class="bq-sol" hidden></div></div>';
 }
+/* Lee lo escrito: «−12», «15 m», «1.000», «0,08», «3/4», «100π», «10√2»… Devuelve un número o null */
 function bqNum(s){
-  s=String(s||'').trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/(°c|ºc|°|º|hz|m|w|v|j)$/i,'');
-  if(/^[+-]?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
-  return parseQ(s);
+  s=String(s||'').trim().replace(/[−–]/g,'-').replace(/\s+/g,'').toLowerCase()
+    .replace(/(°c|ºc|°f|ºf|°|º|grados|veces|vueltas\/s|rad\/s|hz|ma|ω|ohmios|ohm|m³|m3|cm²|cm2|cm|db|€|m|w|v|j|s|l)$/,'');
+  const k=t=>t===''||t==='+'?1:t==='-'?-1:Number(t.replace(',','.'));
+  let m=s.match(/^([+-]?\d*(?:[.,]\d+)?)[·*]?(?:π|pi)$/);
+  if(m){ const a=k(m[1]); return isFinite(a)?a*Math.PI:null; }
+  m=s.match(/^([+-]?\d*(?:[.,]\d+)?)[·*]?(?:√|raiz|raíz)\(?(\d+(?:[.,]\d+)?)\)?$/);
+  if(m){ const a=k(m[1]), r=Number(m[2].replace(',','.')); return isFinite(a)&&isFinite(r)?a*Math.sqrt(r):null; }
+  const q=parseQ(/^[+-]?[1-9]\d{0,2}(\.\d{3})+$/.test(s)?s.replace(/\./g,''):s); return q?q.n/q.d:null;
 }
+/* «14.142» puede ser catorce mil o catorce con decimales: se aceptan las dos lecturas */
+const bqNums=s=>{ const v=bqNum(s); if(v===null) return []; const t=String(s||'').trim().replace(/[−–]/g,'-').replace(/\s+/g,''); const q=/^[+-]?[1-9]\d{0,2}\.\d{3}$/.test(t)?parseQ(t):null; return q?[v,q.n/q.d]:[v]; };
+const bqOk=(p,v)=>Math.abs(v-p.ans)<=(p.tol||1e-9);
 function bqCheck(card){
-  const x=BQ.find(q=>q.n===+card.dataset.bq); if(!x) return;
+  const f=+card.dataset.bf, x=BQF[f]&&BQF[f].find(q=>q.n===+card.dataset.bq); if(!x) return;
   const res=[]; let missing=false;
   x.parts.forEach((p,i)=>{
-    if(p.k==='num'){ const v=bqNum(card.querySelector('.bq-p[data-i="'+i+'"] .bq-in').value); if(!v){ missing=true; return; } res[i]=eqQ(v,{n:p.ans,d:1}); }
-    else if(p.k==='mc'){ const r=card.querySelector('input[name="bq'+x.n+'-'+i+'"]:checked'); if(!r){ missing=true; return; } res[i]=(+r.value===p.ok); }
+    if(p.k==='num'){ const vs=bqNums(card.querySelector('.bq-p[data-i="'+i+'"] .bq-in').value); if(!vs.length){ missing=true; return; } res[i]=vs.some(v=>bqOk(p,v)); }
+    else if(p.k==='mc'){ const r=card.querySelector('input[name="bq'+f+'-'+x.n+'-'+i+'"]:checked'); if(!r){ missing=true; return; } res[i]=(+r.value===p.ok); }
   });
   const msg=card.querySelector('.bq-msg');
   if(missing){ msg.className='bq-msg warn'; msg.textContent='Contesta todas las partes antes de comprobar (escribe solo el número).'; return; }
@@ -3215,40 +3601,44 @@ function bqCheck(card){
     const v=box.querySelector('.bq-v'); v.hidden=false; v.className='bq-v '+(res[i]?'good':'bad');
     if(p.k==='num'){
       const inp=box.querySelector('.bq-in'); inp.classList.add(res[i]?'ok':'ko'); inp.disabled=true; box.querySelector('.bq-pm').disabled=true;
-      v.innerHTML=res[i]?ic('check')+'Bien':ic('x')+'La respuesta es '+bqFmt(p.ans)+' '+p.u;
+      v.innerHTML=res[i]?ic('check')+'Bien':ic('x')+'<span>La respuesta es '+(p.show||bqFmt(p.ans))+(p.u?' '+p.u:'')+'</span>';
     } else {
       box.querySelectorAll('.bq-o').forEach((lab,j)=>{ const r=lab.querySelector('input'); r.disabled=true; if(j===p.ok) lab.classList.add('right'); else if(r.checked) lab.classList.add('wrong'); });
       v.innerHTML=res[i]?ic('check')+'Bien':ic('x')+'Es la marcada en verde';
     }
   });
   const allOk=res.every(r=>r!==false);
-  BQS[x.n]=allOk; try{ localStorage.setItem('mates-bonus0',JSON.stringify(BQS)); }catch(e){}
+  BQS[f][x.n]=allOk; try{ localStorage.setItem('mates-bonus'+f,JSON.stringify(BQS[f])); }catch(e){}
   msg.className='bq-msg '+(allOk?'good':'bad'); msg.textContent=allOk?'¡Todo bien!':'Hay algo que repasar: lee la explicación.';
   card.querySelector('[data-bq-check]').hidden=true;
-  const st=card.querySelector('.bq-st'); if(st) st.outerHTML=bqBadge(x.n);
+  const st=card.querySelector('.bq-st'); if(st) st.outerHTML=bqBadge(f,x.n);
   const sol=card.querySelector('.bq-sol');
-  sol.innerHTML='<p class="bq-sh">'+ic('bulb')+'Solución explicada</p>'+x.sol+'<button class="btn btn-ghost btn-sm" type="button" data-bq-reset style="align-self:flex-start">Repetir este ejercicio</button>';
+  sol.innerHTML='<p class="bq-sh">'+ic('bulb')+'Solución explicada</p>'+bxMarks(x.sol)+'<button class="btn btn-ghost btn-sm" type="button" data-bq-reset style="align-self:flex-start">Repetir este ejercicio</button>';
   sol.hidden=false;
-  const pr=$('bqProg'); if(pr) pr.textContent=bqProg();
+  const pr=$('bqProg'); if(pr) pr.textContent=bqProg(f);
 }
-function bonusHtml(){
-  return '<div class="ls-head"><span style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge badge-accent">Fase 0</span><span class="badge">Bonus</span></span><h2>Bonus: física e ingeniería</h2></div>'+
-    '<p class="ls-paper">'+ic('bolt')+'<span><b>Enteros y potencias en física e ingeniería:</b> restar negativos, menos por menos, potencias con signo, valor numérico y potencias de 10. Primero, cuatro ejemplos explicados; después, diez ejercicios para ti.</span></p>'+
-    '<div class="ls-sec"><h3>Parte 1 · Ejemplos explicados</h3>'+BX.map(bxHtml).join('')+'</div>'+
-    '<div class="ls-sec" id="bonusEj"><h3>Parte 2 · Ahora tú</h3><p class="bq-intro">Hazlos en orden y en papel: escribe los pasos y <b>di por qué</b> haces cada uno. Luego pon aquí el resultado (solo el número) y pulsa «Comprobar». La explicación sale al corregir, nunca antes.</p><p class="bq-prog" id="bqProg">'+bqProg()+'</p>'+BQ.map(bqHtml).join('')+'</div>';
+const BNUM=['cero','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+function bonusHtml(f){
+  const xs=BX.filter(e=>e.fase===f), qs=BQF[f], mt=BMETA[f];
+  return '<div class="ls-head"><span style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge badge-accent">Fase '+f+'</span><span class="badge">Bonus</span></span><h2>Bonus: física e ingeniería · Fase '+f+'</h2></div>'+
+    '<p class="ls-paper">'+ic('bolt')+'<span><b>'+mt.tema+':</b> '+mt.txt+'. Primero, '+BNUM[xs.length]+' ejemplos explicados; después, '+BNUM[qs.length]+' ejercicios para ti.</span></p>'+
+    '<div class="ls-sec"><h3>Parte 1 · Ejemplos explicados</h3><p class="bq-intro">Cada ejemplo va por partes: pulsa «Siguiente paso» para ver la siguiente, o «Verlo todo».</p>'+xs.map(bxHtml).join('')+'</div>'+
+    '<div class="ls-sec" id="bonusEj"><h3>Parte 2 · Ahora tú</h3><p class="bq-intro">Hazlos en orden y en papel: escribe los pasos y <b>di por qué</b> haces cada uno. Luego pon aquí el resultado (solo el número) y pulsa «Comprobar». La explicación sale al corregir, nunca antes.</p><p class="bq-prog" id="bqProg">'+bqProg(f)+'</p>'+qs.map(x=>bqHtml(f,x)).join('')+'</div>';
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-bx-next],[data-bx-all],[data-bq-check],[data-bq-reset],[data-bq-pm]'); if(!t) return;
   if(t.hasAttribute('data-bx-next')||t.hasAttribute('data-bx-all')){
-    const b=t.closest('.bx'); const s=+b.dataset.step, n=b.querySelectorAll('.bx-steps li').length;
-    if(t.hasAttribute('data-bx-all')) bxSet(b,n+1); else bxSet(b,s>n?0:s+1);
-    const shown=s>n?null:(+b.dataset.step>n?b.querySelector('.bx-more'):b.querySelectorAll('.bx-steps li')[+b.dataset.step-1]);
-    if(shown&&shown.scrollIntoView) shown.scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'});
+    const b=t.closest('.bx'); const s=+b.dataset.step, n=b.querySelectorAll('.bx-s').length;
+    const beh=reduceMotion?'auto':'smooth';
+    if(t.hasAttribute('data-bx-all')){ bxSet(b,n); return; }
+    if(s>=n){ bxSet(b,1); if(b.scrollIntoView) b.scrollIntoView({block:'start',behavior:beh}); return; }
+    bxSet(b,s+1); const sec=b.querySelectorAll('.bx-s')[s];
+    if(sec&&sec.scrollIntoView) sec.scrollIntoView({block:'nearest',behavior:beh});
     return;
   }
   const card=t.closest('.bq'); if(!card) return;
   if(t.hasAttribute('data-bq-check')){ bqCheck(card); return; }
-  if(t.hasAttribute('data-bq-reset')){ const x=BQ.find(q=>q.n===+card.dataset.bq); card.outerHTML=bqHtml(x); const c=$('bq'+x.n); if(c){ c.scrollIntoView({block:'nearest'}); const i=c.querySelector('.bq-in,input'); if(i) i.focus({preventScroll:true}); } return; }
+  if(t.hasAttribute('data-bq-reset')){ const f=+card.dataset.bf, x=BQF[f].find(q=>q.n===+card.dataset.bq); card.outerHTML=bqHtml(f,x); const c=$('bq'+f+'-'+x.n); if(c){ c.scrollIntoView({block:'nearest'}); const i=c.querySelector('.bq-in,input'); if(i) i.focus({preventScroll:true}); } return; }
   if(t.hasAttribute('data-bq-pm')){ const inp=t.parentNode.querySelector('.bq-in'); if(!inp||inp.disabled) return; const v=inp.value.trim(); inp.value=/^[-−]/.test(v)?v.slice(1):M+v; inp.focus(); return; }
 });
 document.addEventListener('keydown',e=>{
@@ -3257,14 +3647,14 @@ document.addEventListener('keydown',e=>{
 });
 let curLesson=null;
 function firstLesson(){ const w=WEEKS[Math.max(curWeek,1)-1]; return (w&&w.gen[0]&&LESSONS[w.gen[0]])?w.gen[0]:'neg'; }
-function showLesson(k){ if(k==='bonus0'){ curLesson=k; $('lessonCard').innerHTML=bonusHtml(); renderLessonList(); return; } if(!LESSONS[k]) k=firstLesson(); curLesson=k; $('lessonCard').innerHTML=lessonHtml(k,false); renderLessonList(); }
+function showLesson(k){ if(/^bonus[012]$/.test(k)){ curLesson=k; $('lessonCard').innerHTML=bonusHtml(+k.slice(5)); renderLessonList(); return; } if(!LESSONS[k]) k=firstLesson(); curLesson=k; $('lessonCard').innerHTML=lessonHtml(k,false); renderLessonList(); }
 function renderLessonList(){
   let h='';
   [0,1,2].forEach(f=>{
     h+='<div class="tgroup"><p class="tg-h">Fase '+f+' · '+PHASES[f].name+'</p><div class="tchips">';
     topicsForFase(f).forEach(k=>{ if(!LESSONS[k]) return; const n=weekOfTopic(k);
       h+='<button class="tchip'+(curLesson===k?' on':'')+'" type="button" data-learn="'+k+'"><span>'+TOPICS[k].name+'</span><span class="tp">'+(PAPER[k]?'papel':'')+(n?' · S'+n:'')+'</span></button>'; });
-    if(f===0) h+='<button class="tchip'+(curLesson==='bonus0'?' on':'')+'" type="button" data-learn="bonus0"><span>Bonus: física e ingeniería</span><span class="tp">10 ejercicios</span></button>';
+    h+='<button class="tchip'+(curLesson==='bonus'+f?' on':'')+'" type="button" data-learn="bonus'+f+'"><span>Bonus: física e ingeniería</span><span class="tp">'+BX.filter(e=>e.fase===f).length+' ejemplos · '+BQF[f].length+' ejercicios</span></button>';
     h+='</div></div>';
   });
   h+='<div class="tgroup"><p class="tg-h">Fase 3 en adelante</p><div class="tchips"><button class="tchip" type="button" data-explain="'+Math.min(Math.max(curWeek,15),TOTAL)+'"><span style="display:inline-flex;gap:8px;align-items:center">'+ic('spark')+'Explicación con Claude</span></button></div></div>';
